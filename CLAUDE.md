@@ -330,7 +330,9 @@ locales/                        all user-facing strings, one file per language �
                                 its icon — Athom's own, shipped as files in assets/capabilities/
   drivers/settings/             the two device SETTINGS the three engine drivers `$extends`: the
                                 review screen's control choice and the Transition. Settings, not
-                                a picker capability: Homey opened the device on the picker
+                                a picker capability: Homey opened the device on the picker.
+                                And confirmOn, a schedule's "Check that lights came on" — its
+                                only setting, opt-in, stored on the plan only when true
   flow/actions/                 the three internal bridge cards, plus set_lights — the one card
                                 this app offers rather than writes
 assets/                         the app's own icon and store images, all generated — except

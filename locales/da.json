@@ -163,6 +163,10 @@
       "one": "__notResponding__ af __count__ lys svarer ikke. Tjek, at der er strøm på det.",
       "other": "__notResponding__ af __count__ lys svarer ikke. Tjek, at der er strøm på dem."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ af __count__ lys blev ikke tændt ved seneste blok. Tjek, at der er strøm på det.",
+      "other": "__missed__ af __count__ lys blev ikke tændt ved seneste blok. Tjek, at der er strøm på dem."
+    },
     "unsupportedMapping": "Lightkeeper kunne ikke bygge et Flow til __controls__. Åbn Reparér, og giv den en anden opgave.",
     "flowEdited": "Et Flow, som denne app har oprettet, er blevet redigeret manuelt. Åbn Reparér for at genopbygge det.",
     "noSchedule": "Denne tidsplan har ingen konfiguration. Reparér den for at sætte den op igen.",
@@ -754,6 +758,7 @@
     "notAControlMode": "»__mode__« er ikke en måde, Lightkeeper kan styre lys på.",
     "cannotSetBefore": "Denne enhed kan ikke opdatere lys, mens de er slukket.",
     "notATransition": "»__transition__« er ikke en overgang, Lightkeeper kender.",
+    "notAConfirmOn": "»__value__« er ikke et svar på »Tjek, at lysene blev tændt«.",
     "notALightList": "Det er ikke en liste over lys, som denne enhed kan teste."
   },
   "mappingDropped": {

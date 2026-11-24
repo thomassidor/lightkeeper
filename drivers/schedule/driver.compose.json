@@ -40,6 +40,11 @@
       }
     }
   },
+  "settings": [
+    {
+      "$extends": "confirmOn"
+    }
+  ],
   "platforms": [
     "local"
   ],

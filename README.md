@@ -199,23 +199,19 @@ is shared only if you choose. [`docs/privacy.md`](docs/privacy.md) has the full 
 
 ## Changelog
 
-**1.0.0**
+**1.1.0**
 
-- **Out of early access.** Nothing needs redoing.
-- **A minor or patch update keeps every device working as you set it up.** Anything that would need
-  Repair, re-adding a device or losing a setting comes only as a major version, and says so.
-- **Fixes:** removing a device no longer leaves your other devices asking for a new API key, and
-  "Test my lights" puts each light back as it found it — its own mode, and its own warmth on lights
-  that bring back an older setting as they switch on.
-- **Every brightness is Homey's own number** — 50% here is 50% in Homey — and the *Brightness
-  scale* setting is gone. Devices set up before are converted so their lights look exactly the same.
-- **Clearer names for how a device controls your lights:** *Keep lights updated while they're on*
-  and *Keep lights updated, even while off*.
-- **Hardened and lighter:** a Flow is deleted only when the live Flow names its device, and less
-  background work — plus a test audit, and development tools updated.
+- **Light schedules can check that their lights came on.** Tick *Check that lights came on* in the
+  schedule's Settings. When a block starts, Lightkeeper looks again after 20 seconds, 1 minute and
+  3 minutes and switches on any light that is still off.
+- **It never overrules a person.** A light seen on once is left alone, and any newer block, a pause
+  or an edit stops the check.
+- **A light that never came on is shown on the tile**, and named in the diagnostics export.
+- **Off unless you tick it**, so every schedule you already have works exactly as before.
 
 | Version | What changed |
 |---|---|
+| **1.0.0** | Out of early access, every brightness is Homey's own number, clearer names for how a device controls your lights |
 | **0.6.6** | Control and Transition in the device's Settings, Gradual / Balanced / Quick, every language Homey speaks, and the brightness scale |
 | **0.6.5** | Choose how a device controls your lights, a remote button that follows your other devices, Lightkeeper's values in your own Flows |
 

@@ -7,6 +7,42 @@ already added working as you set it up. Anything that would need Homey's **Repai
 adding a device again, or losing a setting you chose arrives only as a new major version, and its
 entry here says exactly what. [More in the FAQ](FAQ.md#is-this-finished).
 
+## 1.1.0
+
+**A light schedule can check that its lights came on.** New in the schedule's Settings: **Check
+that lights came on**, off unless you tick it. Reported from a real garden: an on boundary was one
+batch of writes, submitted and forgotten. A write that failed (a lamp at the edge of Zigbee range,
+a bridge reconnecting at 20:00) was logged and nothing more, and the lamp stayed dark until the
+next day.
+
+- **What it does.** When a block starts, the schedule looks again at 20 seconds, 1 minute and 3
+  minutes. Each look re-reads every lamp still owed from Homey and resends the block's whole on-plan
+  (power, brightness, colour or warmth) to the ones still off. A last look 20 seconds after the third
+  resend gives the verdict. Catch-up after a restart is checked the same way. A Test from the pairing
+  screen is not, because it reports its own outcome.
+- **It never fights a person.** A lamp seen on at any look leaves the check for good, so somebody
+  switching it off at the wall afterwards is not overruled. Any newer boundary, a pause, a plan change
+  and teardown all cancel it. `stop()` disarms it synchronously, before its first `await`
+  (platform §17).
+- **A lamp that never came on is said out loud.** The tile goes to *partial* ("1 of 4 lights did
+  not turn on at the last block"). It stays that way through later health checks and clears at the
+  next boundary or plan change. Diagnostics carry the last run as `confirmOn.last`: outcome, resends
+  and the lamps still off. `scripts/diagnostics.mjs` prints it, and lists a run that gave up under
+  *Worth a look*.
+- **Opt-in, and stored only when true.** `SchedulePlan.confirmOn` is read as `=== true`, the
+  `preStage` rule and not `writesLights`' `!== false`. Every schedule stored before 1.1.0 has no such
+  key and keeps behaving exactly as it did, with no migration step. Settings is its only author:
+  repair carries the stored answer across, and a value sent by a pair session is dropped.
+- **Its limit:** it reads what Homey reports. A lamp whose integration says "on" while it is dark
+  looks done.
+
+**Diagnostics show how fast a switched-on light was put right.** For a circadian light or a Colour
+Curve Light, `scripts/diagnostics.mjs` now prints how long the forced *switched on* pass took to
+complete after each lamp's own `onoff: true` (median and slowest). This came from a lamp that came on
+blue and then corrected. Lightkeeper stores no colour set by hand, so what a lamp shows before that
+pass is the lamp's own choice: a Hue-app scene, its power-on setting, or its last colour. The FAQ now
+says so, and this number says how long the wrong colour was ours to fix.
+
 ## 1.0.0
 
 **Lightkeeper leaves early access.** Nothing needs redoing. Apart from the fixes and the hardening

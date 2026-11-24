@@ -428,6 +428,43 @@ If the card says paused, the device's switch is off. Otherwise check **Recent re
 schedule's boundary arrives there like any other event, with the reason when it was ignored,
 including "not one of this schedule's days".
 
+### A schedule fired, but some of its lights stayed off
+
+The schedule sent its "on", and that light did not take it: out of range, a bridge reconnecting, a
+bulb that was briefly offline. Open the schedule's Settings (Devices → the schedule → the gear) and
+tick **Check that lights came on**. From then on, when a block starts, Lightkeeper looks again after
+20 seconds, 1 minute and 3 minutes and switches on any of its lights that is still off, with the
+block's own brightness and colour. A light that is on at one of those checks is left alone from then
+on, so somebody switching it off afterwards is not overruled.
+
+If a light still has not come on after the last check, the device says so on its tile, and the
+diagnostics export (Homey settings → Lightkeeper → **Copy for a bug report**) names it. It is off unless you tick it, because switching lights back on is a
+change in what a schedule does.
+
+**What it cannot catch:** a light Homey itself believes is on. The check reads what Homey reports, so
+a lamp whose integration says "on" while it is dark looks done.
+
+### A light comes on in an old colour for a moment, then corrects
+
+When a light comes on, it shows whatever IT decides first, and a circadian light or a Colour Curve
+Light puts it right as soon as Homey reports it on — usually well under a second. What the light
+shows in between is not something Lightkeeper chose, and it is not a colour Lightkeeper remembers:
+it never stores a colour you set by hand.
+
+It is almost always one of three things on the light's own side:
+
+- **A Philips Hue motion sensor or scene in the Hue app.** A Hue motion sensor set up in the Hue
+  app switches lights on by recalling a scene — often a different one per time of day — and a scene
+  saved while a light was blue brings back blue. Edit the scene, or let Homey and Lightkeeper switch
+  those lights instead.
+- **The light's own power-on setting** (Hue app → the light → Power-on behaviour). "Custom" brings
+  back one fixed colour every time.
+- **Its last colour**, if nothing has changed it since. Set it once to a white, and it comes on
+  white from then on.
+
+Choosing *Keep lights updated, even while off* sets lights before they come on, on lights that
+accept it — but no light obeys that over a Hue scene that turns it on.
+
 ### What does Repair fix?
 
 Open repair on the device (Devices → the device → Repair):

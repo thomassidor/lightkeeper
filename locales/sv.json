@@ -163,6 +163,10 @@
       "one": "__notResponding__ av __count__ lampa svarar inte. Kontrollera att den har ström.",
       "other": "__notResponding__ av __count__ lampor svarar inte. Kontrollera att de har ström."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ av __count__ lampa tändes inte vid senaste blocket. Kontrollera att den har ström.",
+      "other": "__missed__ av __count__ lampor tändes inte vid senaste blocket. Kontrollera att de har ström."
+    },
     "unsupportedMapping": "Lightkeeper kunde inte bygga ett Flow för __controls__. Öppna Reparera och tilldela kontrollen något annat.",
     "flowEdited": "Ett Flow som appen har skapat har redigerats för hand. Öppna Reparera för att bygga om det.",
     "noSchedule": "Det här schemat har ingen konfiguration. Reparera det för att ställa in det igen.",
@@ -755,6 +759,7 @@
     "notAControlMode": "”__mode__” är inte ett sätt som Lightkeeper kan styra lampor på.",
     "cannotSetBefore": "Den här enheten kan inte uppdatera lampor medan de är släckta.",
     "notATransition": "”__transition__” är inte en övergång som Lightkeeper känner till.",
+    "notAConfirmOn": "”__value__” är inte ett svar på ”Kontrollera att lamporna tändes”.",
     "notALightList": "Det är ingen lista över lampor som den här enheten kan testa."
   },
   "mappingDropped": {

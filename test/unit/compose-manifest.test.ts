@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 import { ALL_VALUE_CAPABILITIES, PUBLISHED_DECIMALS } from '../../lib/runtime/published-values';
 import { CONTROL_SETTING, RETIRED_CONTROL_CAPABILITY } from '../../lib/pairing/control-choice';
-import { TRANSITION_SETTING } from '../../lib/devices/device-lifecycle';
+import { TRANSITION_SETTING, CONFIRM_ON_SETTING } from '../../lib/devices/device-lifecycle';
 import { TRANSITIONS } from '../../lib/support/interpolate';
 
 /**
@@ -237,8 +237,9 @@ describe('app.json is generated from .homeycompose/', () => {
     assert.equal(manifest.capabilities[RETIRED_CONTROL_CAPABILITY], undefined);
 
     const carriers = drivers.filter(d => Array.isArray(d.settings) && d.settings.length > 0);
-    assert.deepEqual(carriers.map(d => d.id).sort(), ['circadian', 'curve', 'daylight']);
+    assert.deepEqual(carriers.map(d => d.id).sort(), ['circadian', 'curve', 'daylight', 'schedule']);
     for (const driver of carriers) {
+      if (driver.id === 'schedule') continue; // its one setting has its own test below
       const settings = driver.settings as Array<Record<string, any>>;
       assert.deepEqual(settings.map(s => s.id), [CONTROL_SETTING, TRANSITION_SETTING], driver.id);
       const [control, transition] = settings;
@@ -250,6 +251,19 @@ describe('app.json is generated from .homeycompose/', () => {
       assert.equal(transition!.value, 'balanced');
       assert.deepEqual(ids(transition!.values), [...TRANSITIONS], driver.id);
     }
+  });
+
+  /**
+   * A schedule's one setting is "Check that lights came on", OFF by default —
+   * an absent key is how every schedule paired before 1.1.0 reads, and the
+   * checkbox must say the same thing as the plan for a device never touched.
+   */
+  test('a schedule carries "Check that lights came on", unticked, and nothing else', () => {
+    const schedule = (manifest.drivers as Array<Record<string, any>>).find(d => d.id === 'schedule')!;
+    const settings = schedule.settings as Array<Record<string, any>>;
+    assert.deepEqual(settings.map(s => s.id), [CONFIRM_ON_SETTING]);
+    assert.equal(settings[0]!.type, 'checkbox');
+    assert.equal(settings[0]!.value, false);
   });
 
   /**

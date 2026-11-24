@@ -163,6 +163,10 @@
       "one": "__notResponding__ van __count__ lamp reageert niet. Controleer of hij stroom heeft.",
       "other": "__notResponding__ van __count__ lampen reageren niet. Controleer of ze stroom hebben."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ van __count__ lamp ging bij het laatste blok niet aan. Controleer of hij stroom heeft.",
+      "other": "__missed__ van __count__ lampen gingen bij het laatste blok niet aan. Controleer of ze stroom hebben."
+    },
     "unsupportedMapping": "Lightkeeper kon geen Flow bouwen voor __controls__. Open Repareren en geef die bediening een andere taak.",
     "flowEdited": "Een Flow die deze app heeft gemaakt, is met de hand aangepast. Open Repareren om hem opnieuw op te bouwen.",
     "noSchedule": "Dit schema heeft geen configuratie. Repareer het om het opnieuw in te stellen.",
@@ -754,6 +758,7 @@
     "notAControlMode": "“__mode__” is geen manier waarop Lightkeeper lampen kan bedienen.",
     "cannotSetBefore": "Dit apparaat kan lampen niet bijwerken als ze uit zijn.",
     "notATransition": "“__transition__” is geen overgang die Lightkeeper kent.",
+    "notAConfirmOn": "“__value__” is geen antwoord op “Controleren of lampen aan zijn gegaan”.",
     "notALightList": "Dat is geen lijst met lampen die dit apparaat kan testen."
   },
   "mappingDropped": {

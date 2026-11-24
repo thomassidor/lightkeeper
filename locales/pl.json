@@ -175,6 +175,12 @@
       "many": "Nie odpowiada: __notResponding__ z __count__ świateł. Sprawdź, czy są zasilane.",
       "other": "Nie odpowiada: __notResponding__ z __count__ światła. Sprawdź, czy są zasilane."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "Nie włączyło się w ostatnim bloku: __missed__ z __count__ światła. Sprawdź, czy są zasilane.",
+      "few": "Nie włączyło się w ostatnim bloku: __missed__ z __count__ świateł. Sprawdź, czy są zasilane.",
+      "many": "Nie włączyło się w ostatnim bloku: __missed__ z __count__ świateł. Sprawdź, czy są zasilane.",
+      "other": "Nie włączyło się w ostatnim bloku: __missed__ z __count__ światła. Sprawdź, czy są zasilane."
+    },
     "unsupportedMapping": "Lightkeeper nie mógł utworzyć Flow dla: __controls__. Otwórz „Napraw” i przypisz temu elementowi inną funkcję.",
     "flowEdited": "Flow wygenerowany przez tę aplikację został zmieniony ręcznie. Otwórz „Napraw”, aby go odbudować.",
     "noSchedule": "Ten harmonogram nie ma konfiguracji. Napraw go, aby skonfigurować go ponownie.",
@@ -822,6 +828,7 @@
     "notAControlMode": "„__mode__” nie jest sposobem, w jaki Lightkeeper może sterować światłami.",
     "cannotSetBefore": "To urządzenie nie może aktualizować świateł, gdy są wyłączone.",
     "notATransition": "„__transition__” nie jest przejściem, które zna Lightkeeper.",
+    "notAConfirmOn": "„__value__” nie jest odpowiedzią na „Sprawdzaj, czy światła się włączyły”.",
     "notALightList": "To nie jest lista świateł, które to urządzenie może przetestować."
   },
   "mappingDropped": {

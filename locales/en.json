@@ -163,6 +163,10 @@
       "one": "__notResponding__ of __count__ light is not responding. Check that it is powered on.",
       "other": "__notResponding__ of __count__ lights are not responding. Check that they are powered on."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ of __count__ light did not turn on at the last block. Check that it is powered on.",
+      "other": "__missed__ of __count__ lights did not turn on at the last block. Check that they are powered on."
+    },
     "unsupportedMapping": "Lightkeeper could not build a Flow for __controls__. Open Repair and assign that control to something else.",
     "flowEdited": "A Flow this app generated has been edited by hand. Open repair to rebuild it.",
     "noSchedule": "This schedule has no configuration. Repair it to set it up again.",
@@ -757,6 +761,7 @@
     "notAControlMode": "“__mode__” is not a way Lightkeeper can control lights.",
     "cannotSetBefore": "This device cannot update lights while they are off.",
     "notATransition": "“__transition__” is not a Transition Lightkeeper knows.",
+    "notAConfirmOn": "“__value__” is not an answer to “Check that lights came on”.",
     "notALightList": "That is not a list of lights this device can test."
   },
   "mappingDropped": {

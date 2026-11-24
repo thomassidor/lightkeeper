@@ -95,6 +95,41 @@ export interface ScheduleAction {
 }
 
 /**
+ * "Check that lights came on" (`SchedulePlan.confirmOn`): when, after an on
+ * boundary, each look is taken — measured from the BOUNDARY, as the Settings
+ * hint says, not from the previous look.
+ *
+ * Why this exists at all: an on boundary is one batch, submitted and forgotten.
+ * A write that fails — a garden lamp at the edge of Zigbee range, a bulb that
+ * was briefly offline at 20:00 — was logged and nothing more, and a failed
+ * `dim` standing in for `onoff` never reaches the adapter's implied-on check,
+ * which runs on SUCCESS only. Nothing tried again until tomorrow.
+ *
+ * Each look refreshes the lamps still owed, resends the window's own on-plan to
+ * every one still off, and a final look `CONFIRM_DELAYS_MS[0]` after the last
+ * resend gives the verdict. So three resends at most, and the whole thing is
+ * over inside three and a half minutes — long enough to outlast a bridge
+ * reconnecting, short enough that it is still plainly "the schedule" doing it.
+ *
+ * Twenty seconds first, not one and a half like the implied-on check: that one
+ * asks whether a write we know LANDED did what it implied, this one waits out
+ * a write that may still be queued behind a dozen others on a slow mesh.
+ */
+export const CONFIRM_DELAYS_MS: readonly number[] = [20_000, 60_000, 180_000];
+
+/** What the last confirmation found. On diagnostics, and the reason for a `partial`. */
+export interface ScheduleConfirmation {
+  at: number;
+  entryId: string;
+  /** Resends sent so far — 0 when every lamp was on at the first look. */
+  resends: number;
+  /** The lamps still owed when it ended (or now, while running). */
+  missing: string[];
+  outcome: 'running' | 'all_on' | 'gave_up' | 'cancelled';
+  reason?: string;
+}
+
+/**
  * What `diagnostics()` returns. See ControllerDiagnostics for why it is typed.
  *
  * Carries no key material — the export is meant to be attached to a bug report —
@@ -167,6 +202,12 @@ export interface ScheduleDiagnostics {
    * directly above.
    */
   staleReplacements: string[];
+  /**
+   * The last "Check that lights came on" run, or null when the option is off or
+   * no on boundary has fired since start. `gave_up` with names in `missing` is
+   * the whole answer to "why did the garden stay dark".
+   */
+  confirmOn: { enabled: boolean; last: ScheduleConfirmation | null };
   /** See ControllerDiagnostics.stateRevision. */
   stateRevision: number;
   recentFailures: readonly unknown[];
@@ -207,6 +248,29 @@ export class ScheduleRuntime {
    * continuously.
    */
   private readonly catchUpRefusals = new BoundedLog<{ at: number; entryId: string; reason: string }>(10);
+
+  /**
+   * The one confirmation in flight, or null. One per runtime rather than one
+   * per window: any later boundary replaces it (see `apply`), because the room
+   * should be showing the newer instruction and the older one's resends would
+   * fight it.
+   */
+  private confirming: {
+    record: ScheduleConfirmation;
+    entry: ScheduleEntry;
+    boundaryAt: number;
+    /** Lamps not yet SEEN on. A lamp seen on once leaves and is never resent. */
+    owed: Set<string>;
+    look: number;
+    timer: unknown;
+  } | null = null;
+  private lastConfirmation: ScheduleConfirmation | null = null;
+  /**
+   * Lamps the last confirmation gave up on. Non-empty keeps the tile `partial`
+   * — through `assessHealth`, which would otherwise report `ready` over it at
+   * the next catalogue change — until the next accepted boundary.
+   */
+  private missedOn: string[] = [];
 
   constructor(
     readonly controllerId: string,
@@ -511,6 +575,15 @@ export class ScheduleRuntime {
     const assessment = await assessTargets(
       this.deps.catalog, this.plan.target, this.adapter.unwritableTargets(),
     );
+    // Only over `ready`: anything worse already says more than this does.
+    if (assessment.state === 'ready' && this.missedOn.length > 0) {
+      this.setState('partial', {
+        key: 'state.someLightsDidNotTurnOn',
+        tokens: { missed: this.missedOn.length, count: this.targetIds.length },
+        text: `${this.missedOn.length} of ${this.targetIds.length} lights did not turn on.`,
+      });
+      return;
+    }
     this.setState(assessment.state, assessment.detail);
   }
 
@@ -711,6 +784,15 @@ export class ScheduleRuntime {
     note?: string,
   ): Promise<{ writes: number; skipped: number }> {
     const current = this.lifetime.current();
+    // Any boundary, a Test included, is a newer instruction than whatever the
+    // last on boundary is still checking for. Synchronously, before the first
+    // await, or a look could fire into the middle of this one.
+    this.cancelConfirmation('superseded by a newer boundary');
+    // A new boundary is a new chance: last time's misses no longer describe the room.
+    if (note !== 'test' && this.missedOn.length > 0) {
+      this.missedOn = [];
+      fireAndForget(this.assessHealth(), this.deps.log, 'Schedule health after a new boundary');
+    }
     if (this.targetIds.length === 0) {
       this.lastAction = { at: this.now(), entryId: entry.id, boundary, writes: 0, skipped: 0, note: 'no targets' };
       return { writes: 0, skipped: 0 };
@@ -772,6 +854,12 @@ export class ScheduleRuntime {
       writes: plan.writes.length, skipped: plan.skipped,
       ...(note ? { note } : {}),
     };
+    // Catch-up included — it is an on boundary the app was late for, and the
+    // lamps are owed exactly the same. A Test is not: it reports its own
+    // outcome on the screen that pressed it.
+    if (boundary === 'on' && note !== 'test' && this.plan.confirmOn === true) {
+      this.armConfirmation(entry);
+    }
     if (note === 'test') {
       await this.scheduler.drain();
       return { writes: acceptedTargets(await batch.completion), skipped: plan.skipped };
@@ -802,14 +890,18 @@ export class ScheduleRuntime {
    * the write queue already orders onoff before dim so the level lands on a lit
    * lamp. Brightness is stored as Homey's own `dim`, so it is written as it is.
    */
-  private planOn(entry: ScheduleEntry): { writes: PlannedWrite[]; skipped: number } {
-    const plans = [planIntent({ type: 'power', value: true }, this.targetIds, this.cache, DEFAULT_BEHAVIOR)];
+  private planOn(
+    entry: ScheduleEntry,
+    deviceIds: readonly string[] = this.targetIds,
+  ): { writes: PlannedWrite[]; skipped: number } {
+    const ids = [...deviceIds];
+    const plans = [planIntent({ type: 'power', value: true }, ids, this.cache, DEFAULT_BEHAVIOR)];
 
     const brightness = this.brightnessFor(entry);
     if (brightness !== undefined) {
       plans.push(planIntent(
         { type: 'brightness_absolute', value: brightness },
-        this.targetIds, this.cache, DEFAULT_BEHAVIOR,
+        ids, this.cache, DEFAULT_BEHAVIOR,
       ));
     }
     /**
@@ -831,9 +923,9 @@ export class ScheduleRuntime {
      */
     const colorful = entry.color !== undefined ? paletteColor(entry.color) : undefined;
     const colorCapable = colorful
-      ? this.targetIds.filter(id => this.cache.supports(id, 'light_hue'))
+      ? ids.filter(id => this.cache.supports(id, 'light_hue'))
       : [];
-    const temperatureOnly = this.targetIds.filter(id => !colorCapable.includes(id));
+    const temperatureOnly = ids.filter(id => !colorCapable.includes(id));
 
     if (colorful && colorCapable.length > 0) {
       plans.push(planIntent(
@@ -874,6 +966,92 @@ export class ScheduleRuntime {
    */
   private brightnessFor(entry: ScheduleEntry): number | undefined {
     return entry.brightness;
+  }
+
+  /**
+   * Start checking that an on boundary's lamps came on. See CONFIRM_DELAYS_MS.
+   *
+   * Every target is owed, including lamps that were already on: the first look
+   * clears those at no cost, and deciding "already on" here would read the
+   * catalogue's cached view, which `apply` has only just refreshed for a reason.
+   */
+  private armConfirmation(entry: ScheduleEntry): void {
+    if (this.targetIds.length === 0) return;
+    const record: ScheduleConfirmation = {
+      at: this.now(), entryId: entry.id, resends: 0, missing: [...this.targetIds], outcome: 'running',
+    };
+    this.lastConfirmation = record;
+    this.confirming = {
+      record, entry, boundaryAt: this.now(), owed: new Set(this.targetIds), look: 0, timer: null,
+    };
+    this.scheduleLook();
+  }
+
+  /** The looks: the three in CONFIRM_DELAYS_MS, then a verdict after the last resend. */
+  private scheduleLook(): void {
+    const confirming = this.confirming;
+    if (!confirming) return;
+    const looks = [...CONFIRM_DELAYS_MS, CONFIRM_DELAYS_MS[CONFIRM_DELAYS_MS.length - 1]! + CONFIRM_DELAYS_MS[0]!];
+    const due = confirming.boundaryAt + looks[confirming.look]!;
+    confirming.timer = this.timers.setTimeout(() => {
+      confirming.timer = null;
+      fireAndForget(this.look(confirming, confirming.look === looks.length - 1), this.deps.log, 'Schedule confirmation');
+    }, Math.max(0, due - this.now()));
+  }
+
+  private async look(confirming: NonNullable<ScheduleRuntime['confirming']>, final: boolean): Promise<void> {
+    const current = this.lifetime.current();
+    const live = () => this.confirming === confirming && current();
+
+    // A lamp that has left the plan's targets is not ours to switch on.
+    for (const id of [...confirming.owed]) if (!this.targetIds.includes(id)) confirming.owed.delete(id);
+    await Promise.all([...confirming.owed].map(id => this.adapter.refresh(id)));
+    if (!live()) return;
+
+    for (const id of [...confirming.owed]) {
+      if (this.cache.state(id).actualOn === true) confirming.owed.delete(id);
+    }
+    const missing = [...confirming.owed];
+    confirming.record.missing = missing;
+
+    if (missing.length === 0) {
+      this.endConfirmation(confirming, 'all_on');
+      return;
+    }
+    if (final || !this.scheduler) {
+      this.endConfirmation(confirming, 'gave_up');
+      this.deps.log(`Gave up on ${missing.length} light(s) that did not turn on: ${missing.join(', ')}`);
+      this.missedOn = missing;
+      await this.assessHealth();
+      return;
+    }
+
+    const resend = this.planOn(confirming.entry, missing);
+    if (resend.writes.length > 0) this.scheduler.submit(resend.writes);
+    confirming.record.resends += 1;
+    this.deps.log(
+      `Resent schedule "${confirming.entry.id}" to ${missing.length} light(s) still off `
+      + `(resend ${confirming.record.resends} of ${CONFIRM_DELAYS_MS.length})`,
+    );
+    confirming.look += 1;
+    this.scheduleLook();
+  }
+
+  private endConfirmation(
+    confirming: NonNullable<ScheduleRuntime['confirming']>,
+    outcome: Exclude<ScheduleConfirmation['outcome'], 'running'>,
+    reason?: string,
+  ): void {
+    if (confirming.timer !== null) this.timers.clearTimeout(confirming.timer);
+    confirming.timer = null;
+    confirming.record.outcome = outcome;
+    if (reason !== undefined) confirming.record.reason = reason;
+    if (this.confirming === confirming) this.confirming = null;
+  }
+
+  /** Synchronous, so `stop()` can call it before its first await (platform §17). */
+  private cancelConfirmation(reason: string): void {
+    if (this.confirming) this.endConfirmation(this.confirming, 'cancelled', reason);
   }
 
   private planOff(): { writes: PlannedWrite[]; skipped: number } {
@@ -921,6 +1099,12 @@ export class ScheduleRuntime {
   }
 
   async stop(): Promise<void> {
+    // First, and synchronously: a look firing after teardown would switch a
+    // lamp on for a schedule that has been told to stand down.
+    this.cancelConfirmation('runtime stopped');
+    // And what the last one missed: a restart is a plan change or a pause, and
+    // either makes "these did not come on" a statement about the old plan.
+    this.missedOn = [];
     this.scheduler?.stop();
     this.adapter.suspend();
     return this.lifetime.stop(async () => {
@@ -1011,6 +1195,7 @@ export class ScheduleRuntime {
       unsupported: this.unsupported,
       // Still live, still firing, and nothing else can show them.
       staleReplacements: this.staleFlows,
+      confirmOn: { enabled: this.plan.confirmOn === true, last: this.lastConfirmation },
       // How many times the VISIBLE state has moved. A device stuck on a
       // stale message with a rising revision means the device layer is not
       // rendering what it is being told.

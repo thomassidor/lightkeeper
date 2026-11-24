@@ -574,6 +574,10 @@ export function validateSchedulePlan(raw: unknown): SchedulePlan {
     entries,
     days: validateWeekdays(plan.days, `${ROOT.schedule}.days`),
     managedFlows: validateManagedFlows(plan.managedFlows, `${ROOT.schedule}.managedFlows`),
+    // Kept only when exactly `true`, and dropped rather than refused otherwise:
+    // anything else can only mean "not chosen", and quarantining a working
+    // schedule over an option that defaults off would be the worse answer.
+    ...(plan.confirmOn === true ? { confirmOn: true as const } : {}),
   };
 }
 

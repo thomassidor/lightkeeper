@@ -390,7 +390,7 @@ for (const kind of SWITCHABLE) {
      * restart quarantines the device they were meant to adjust.
      */
     test(kind.name === 'schedule'
-      ? 'it has no control or Transition setting'
+      ? 'its one setting is "Check that lights came on", and no control or Transition'
       : 'its Settings store a mode and a Transition its own validator reads back', async () => {
       const reg = registry([]);
       const instance = device(kind.Cls, `lk-${kind.name}-1`, { [kind.storeKey]: await kind.plan() },
@@ -398,10 +398,15 @@ for (const kind of SWITCHABLE) {
       await instance.onInit();
 
       if (kind.name === 'schedule') {
-        assert.deepEqual(instance.fake.settingsWrites, []);
+        assert.deepEqual(instance.fake.settingsWrites, [{ confirmOn: false }], 'a plan from before 1.1.0 reads as off');
         const plan = structuredClone(instance.getStoreValue(kind.storeKey));
         await instance.onSettings({ oldSettings: {}, newSettings: { control: 'none' }, changedKeys: ['control'] });
         assert.deepEqual(instance.getStoreValue(kind.storeKey), plan, 'a type with no choice changes nothing');
+
+        await instance.onSettings({ oldSettings: {}, newSettings: { confirmOn: true }, changedKeys: ['confirmOn'] });
+        const stored = instance.getStoreValue(kind.storeKey);
+        assert.equal(stored.confirmOn, true);
+        assert.deepEqual(instance.migrate(stored).plan, stored, 'the validator reads it back unchanged');
         return;
       }
       assert.equal(instance.fake.settings.control, 'after');
@@ -531,6 +536,26 @@ describe('a schedule device', () => {
     await instance.applyPlan({ ...stored, managedFlows: [] });
     assert.deepEqual(instance.getStoreValue('schedule').managedFlows.map((ref: { flowId: string }) => ref.flowId), ['f1']);
     assert.deepEqual(instance.rawFlowRefs().map((ref: { flowId: string }) => ref.flowId), ['f1']);
+  });
+
+  /**
+   * Settings is the only author of `confirmOn`. Repair sends a plan built from
+   * the pairing screens, which know nothing of it — so the stored answer carries
+   * across, and a value a pair session smuggled in is not taken.
+   */
+  test('repair keeps "Check that lights came on", and a screen cannot set it', async () => {
+    const reg = registry([]);
+    const chosen = { ...await plans.schedule(), confirmOn: true };
+    const instance = device(ScheduleDevice, 'lk-sched-1', { schedule: chosen }, { schedules: reg }, ['onoff']);
+    await instance.onInit();
+    const { confirmOn: _drop, ...fromScreen } = chosen;
+    await instance.applyPlan(fromScreen);
+    assert.equal(instance.getStoreValue('schedule').confirmOn, true);
+
+    const off = device(ScheduleDevice, 'lk-sched-2', { schedule: await plans.schedule() }, { schedules: registry([]) }, ['onoff']);
+    await off.onInit();
+    await off.applyPlan({ ...await plans.schedule(), confirmOn: true });
+    assert.equal('confirmOn' in off.getStoreValue('schedule'), false);
   });
 });
 
