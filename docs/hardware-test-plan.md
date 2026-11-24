@@ -91,7 +91,7 @@ four lines, on one `[verify]` schedule pointed at one lamp you can unplug.
 
 ### 1.1.0 — Check that lights came on
 
-- [ ] **T208** **Off by default, and an existing schedule is unchanged.** After the install, every
+- [x] **T208** **Off by default, and an existing schedule is unchanged.** After the install, every
       schedule that existed before reads *Check that lights came on* unticked in its Settings, and
       `node scripts/diagnostics.mjs` prints `check that lights came on: off` for each.
 - [ ] **T209** **A lamp that missed the boundary is switched on.** Tick the option on a schedule
@@ -816,6 +816,22 @@ the machine rather than of this app**, and three restarts of one build spanned 7
       no Flow, so a device that goes unavailable here means something else moved with it. Check the
       app's settings page too: the first section is headed **Light Remotes**, and a device that is
       mid-repair says "this device needs repair" rather than naming a type it is not.
+
+### Last run — 24 November 2026, firmware 13.5.5, app 1.1.0 (`6dccfca`, launch build)
+
+**108 OK, 0 failed, 2 skipped** on `full --yes` (without `--house`, so `control` tested the Studio
+test room only), against `6dccfca` as installed. The two skips are the same as last time and are
+this house, not the app: **T149** and **T180**. A plain `install` came back with
+`credential: present=true valid=true` and all twelve of the owner's devices running.
+
+**T208 OK.** Before anything was changed, the Terrace + Garden schedule's Settings read
+`confirmOn: false` and the digest said `check that lights came on: off`. Ticking it through the
+device-settings API restarted the runtime inside its 05:45–10:00 block. Catch-up re-sent "on" and
+armed a check, and the 20 s look found all four Tuya lamps on: `all_on`, 0 resends.
+**T209–T211 not run**: they need a lamp unplugged across a boundary. The case they stand for is
+already in this house's history: 16 `onoff` writes refused by `com.tuya2` with *"Could not
+refresh token"* between 19 and 23 November, one or two lamps per boundary, each of them fine at the
+next. That is what the option exists to resend.
 
 ### Last run — 25 October 2026, firmware 13.5.3, app 1.0.0 (`df878ef` + this run's fixes, launch build)
 
