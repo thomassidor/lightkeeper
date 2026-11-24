@@ -21,6 +21,12 @@ import { isTransition, type Transition } from '../support/interpolate';
 export const TRANSITION_SETTING = 'transition';
 
 /**
+ * A schedule's "Check that lights came on" checkbox — the only setting a
+ * schedule has, and the only BOOLEAN one in the app. See `SchedulePlan.confirmOn`.
+ */
+export const CONFIRM_ON_SETTING = 'confirmOn';
+
+/**
  * Everything a Lightkeeper virtual device does that is not the SDK.
  *
  * The five device types are genuinely different products — a controller listens
@@ -216,6 +222,13 @@ export interface DeviceOwner<
   transitionOf(plan: TPlan): Transition | null;
   /** A copy of the plan with the Transition moved. Never called where the above is null. */
   withTransition(plan: TPlan, transition: Transition): TPlan;
+  /**
+   * Whether the plan checks its lights came on, or null for a device type that
+   * has no such setting — every type but a schedule. The Transition's shape.
+   */
+  confirmOnOf(plan: TPlan): boolean | null;
+  /** A copy of the plan with the check switched. Never called where the above is null. */
+  withConfirmOn(plan: TPlan, confirmOn: boolean): TPlan;
 
   migrate(raw: unknown): PlanMigration<TPlan>;
   registry(): DeviceRegistry<TPlan, TRuntime>;
@@ -699,7 +712,8 @@ export class DeviceLifecycle<
 
   /**
    * The device's own Settings: "How Lightkeeper controls your lights" and the
-   * Transition, on the three engine device types.
+   * Transition, on the three engine device types, and "Check that lights came
+   * on" on a schedule.
    *
    * `setEnabled`'s shape exactly, and for the same reasons: the store first, then
    * the runtime restarted through `planForRuntime` — never with the stored plan,
@@ -731,6 +745,7 @@ export class DeviceLifecycle<
     const offersControl = this.owner.controlModes.length > 0;
     const mode = offersControl && changed.has(CONTROL_SETTING) ? newSettings[CONTROL_SETTING] : undefined;
     const transition = changed.has(TRANSITION_SETTING) ? newSettings[TRANSITION_SETTING] : undefined;
+    const confirmOn = changed.has(CONFIRM_ON_SETTING) ? newSettings[CONFIRM_ON_SETTING] : undefined;
 
     if (mode !== undefined) {
       if (!isControlMode(mode)) {
@@ -743,7 +758,12 @@ export class DeviceLifecycle<
     if (transition !== undefined && !isTransition(transition)) {
       throw new Error(this.owner.translate('errors.notATransition', { transition: String(transition) }));
     }
-    if (mode === undefined && transition === undefined) return;
+    // Refused rather than coerced, like the two above: `"false"` is truthy, and
+    // a checkbox reaches here over the Web API as readily as from the phone.
+    if (confirmOn !== undefined && typeof confirmOn !== 'boolean') {
+      throw new Error(this.owner.translate('errors.notAConfirmOn', { value: String(confirmOn) }));
+    }
+    if (mode === undefined && transition === undefined && confirmOn === undefined) return;
 
     return this.operations.run(OPS, async () => {
       // Nothing to change it ON. Refused rather than accepted, or Settings would
@@ -773,6 +793,9 @@ export class DeviceLifecycle<
       if (transition !== undefined && this.owner.transitionOf(updated) !== null) {
         updated = this.owner.withTransition(updated, transition);
       }
+      if (confirmOn !== undefined && this.owner.confirmOnOf(updated) !== null) {
+        updated = this.owner.withConfirmOn(updated, confirmOn as boolean);
+      }
       await this.owner.setStoreValue(this.owner.storeKey, updated);
 
       const runtime = this.owner.registry().get(this.deviceId);
@@ -785,6 +808,7 @@ export class DeviceLifecycle<
 
       if (mode !== undefined) this.owner.log(`Control mode set to ${mode}`);
       if (transition !== undefined) this.owner.log(`Transition set to ${transition}`);
+      if (confirmOn !== undefined) this.owner.log(`Check that lights came on: ${confirmOn ? 'on' : 'off'}`);
     });
   }
 
@@ -806,6 +830,8 @@ export class DeviceLifecycle<
     }
     const transition = this.owner.transitionOf(plan);
     if (transition !== null) wanted[TRANSITION_SETTING] = transition;
+    const confirmOn = this.owner.confirmOnOf(plan);
+    if (confirmOn !== null) wanted[CONFIRM_ON_SETTING] = confirmOn;
 
     if (Object.keys(wanted).length > 0) {
       try {

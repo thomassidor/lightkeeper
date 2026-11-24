@@ -72,6 +72,9 @@ export abstract class LightkeeperDevice<
   /** Overridden by the three engine types, whose Settings carry a Transition. */
   transitionOf(_plan: TPlan): Transition | null { return null; }
   withTransition(plan: TPlan, _transition: Transition): TPlan { return plan; }
+  /** Overridden by a schedule, whose Settings carry "Check that lights came on". */
+  confirmOnOf(_plan: TPlan): boolean | null { return null; }
+  withConfirmOn(plan: TPlan, _confirmOn: boolean): TPlan { return plan; }
   withEnabled(plan: TPlan, _enabled: boolean): TPlan { return plan; }
   /** Overridden by the two types that own Flows. See DeviceOwner.rawFlowRefs. */
   rawFlowRefs(): unknown { return []; }
@@ -115,9 +118,10 @@ export abstract class LightkeeperDevice<
   }
 
   /**
-   * The gear on the device's page. Only the three engine drivers declare any
-   * settings, so a Light Remote or a schedule never gets here — and would change
-   * nothing if it did, since neither lists a control mode or a Transition.
+   * The gear on the device's page. The three engine drivers declare a control
+   * mode and a Transition, a schedule declares "Check that lights came on", and
+   * a Light Remote declares nothing — so it never gets here, and would change
+   * nothing if it did.
    */
   override async onSettings({ newSettings, changedKeys }: {
     oldSettings: Record<string, unknown>;

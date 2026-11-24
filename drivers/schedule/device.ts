@@ -51,6 +51,16 @@ module.exports = class ScheduleDevice extends LightkeeperDevice<SchedulePlan, Sc
     return { ...plan, enabled };
   }
 
+  override confirmOnOf(plan: SchedulePlan): boolean {
+    return plan.confirmOn === true;
+  }
+
+  /** Stored only when true — see `SchedulePlan.confirmOn`. */
+  override withConfirmOn(plan: SchedulePlan, confirmOn: boolean): SchedulePlan {
+    const { confirmOn: _dropped, ...rest } = plan;
+    return confirmOn ? { ...rest, confirmOn: true } : rest;
+  }
+
   /** See the controller's: raw, because the plan may have failed validation. */
   override rawFlowRefs(): unknown {
     return (this.getStoreValue(this.storeKey) as { managedFlows?: unknown } | undefined)?.managedFlows;
@@ -60,12 +70,19 @@ module.exports = class ScheduleDevice extends LightkeeperDevice<SchedulePlan, Sc
     previous: SchedulePlan | null,
     incoming: SchedulePlan,
   ): Promise<SchedulePlan> {
+    // Settings is the only author of `confirmOn`: whatever a pair session sent
+    // for it is dropped, and the previous plan's answer is what carries.
+    const { confirmOn: _fromScreen, ...screen } = incoming;
     return {
-      ...incoming,
+      ...screen,
       // Keep the pause state across an edit: someone who paused a schedule and
       // then adjusted a time did not ask for it to start running again.
       enabled: previous ? previous.enabled : incoming.enabled,
       managedFlows: previous?.managedFlows ?? [],
+      // Nor did they ask to stop checking that the lights came on. That choice
+      // lives on the Settings page, which no pairing screen sends, so repair
+      // would otherwise drop it.
+      ...(previous?.confirmOn === true ? { confirmOn: true as const } : {}),
     };
   }
 

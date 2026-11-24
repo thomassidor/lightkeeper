@@ -42,6 +42,8 @@ interface Plan {
   writesLights?: false;
   /** Absent on a type with no Transition — see `FakeOwner.transitionOf`. */
   transition?: Transition;
+  /** A schedule's "Check that lights came on". See `FakeOwner.offersConfirmOn`. */
+  confirmOn?: true;
 }
 
 interface FakeRuntime extends DeviceRuntime {
@@ -225,6 +227,14 @@ class FakeOwner implements DeviceOwner<Plan, FakeRuntime> {
 
   transitionOf(plan: Plan): Transition | null { return plan.transition ?? null; }
   withTransition(plan: Plan, transition: Transition): Plan { return { ...plan, transition }; }
+
+  /** True for the schedule-shaped owner only, as on the real device types. */
+  offersConfirmOn = false;
+  confirmOnOf(plan: Plan): boolean | null { return this.offersConfirmOn ? plan.confirmOn === true : null; }
+  withConfirmOn(plan: Plan, confirmOn: boolean): Plan {
+    const { confirmOn: _dropped, ...rest } = plan;
+    return confirmOn ? { ...rest, confirmOn: true } : rest;
+  }
 
   async setWarning(message: string | null): Promise<void> {
     this.warning = message;
@@ -1098,6 +1108,57 @@ describe('control mode and Transition in Settings', () => {
     again.owner.settings = { control: 'after', transition: 'balanced' };
     await again.lifecycle.init();
     assert.deepEqual(again.owner.settingsWrites, [], 'compared before it is written');
+  });
+
+  describe('a schedule\'s "Check that lights came on"', () => {
+    function schedule(plan: Plan) {
+      const h = harness();
+      h.owner.offersConfirmOn = true;
+      h.owner.store.set('plan', plan);
+      return h;
+    }
+    const setConfirm = (h: ReturnType<typeof harness>, confirmOn: unknown) =>
+      h.lifecycle.applySettings({ ...h.owner.settings, confirmOn }, ['confirmOn']);
+
+    test('init shows what the plan holds, and an old plan reads as off', async () => {
+      const old = schedule({ enabled: true, value: 'v' });
+      await old.lifecycle.init();
+      assert.deepEqual(old.owner.settings, { confirmOn: false });
+
+      const chosen = schedule({ enabled: true, value: 'v', confirmOn: true });
+      await chosen.lifecycle.init();
+      assert.deepEqual(chosen.owner.settings, { confirmOn: true });
+    });
+
+    test('ticking it stores true and restarts the runtime; unticking removes the key', async () => {
+      const h = schedule({ enabled: true, value: 'v' });
+      await h.lifecycle.init();
+
+      await setConfirm(h, true);
+      assert.equal((h.owner.store.get('plan') as Plan).confirmOn, true);
+      assert.equal(h.registry.get('lk-test-1')!.plan.confirmOn, true);
+
+      await setConfirm(h, false);
+      assert.equal('confirmOn' in (h.owner.store.get('plan') as Plan), false, 'stored only when true');
+    });
+
+    test('anything but a boolean is refused, and nothing is stored', async () => {
+      const h = schedule({ enabled: true, value: 'v' });
+      await h.lifecycle.init();
+      const plan = structuredClone(h.owner.store.get('plan'));
+      for (const junk of ['true', 1, null]) {
+        await assert.rejects(setConfirm(h, junk), /errors\.notAConfirmOn/, String(junk));
+      }
+      assert.deepEqual(h.owner.store.get('plan'), plan);
+    });
+
+    test('a type with no such setting never grows the key', async () => {
+      const h = harness();
+      h.owner.store.set('plan', { enabled: true, value: 'v' });
+      await h.lifecycle.init();
+      await setConfirm(h, true);
+      assert.equal('confirmOn' in (h.owner.store.get('plan') as Plan), false);
+    });
   });
 
   test('a type with no choice and no Transition has no Settings to write', async () => {

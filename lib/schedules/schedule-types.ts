@@ -103,6 +103,20 @@ export interface SchedulePlan {
    */
   days: IsoWeekday[] | null;
   managedFlows: ManagedFlowReference[];
+  /**
+   * "Check that lights came on": after an on boundary, look again and resend to
+   * every lamp that is still off. See `CONFIRM_DELAYS_MS` in schedule-runtime.ts.
+   *
+   * Opt-IN, stored only when true, and read as `=== true` — the `preStage` rule,
+   * never `writesLights`' `!== false`. Every schedule paired before 1.1.0 has no
+   * such key, and reading an absent key as "on" would start switching lamps back
+   * on that a household had deliberately left off. No migration step: absent IS
+   * the answer for all of them.
+   *
+   * Set from the device's Settings page, never from a pairing screen, so repair
+   * has to carry it across (`prepareApply` in drivers/schedule/device.ts).
+   */
+  confirmOn?: true;
 }
 
 /**

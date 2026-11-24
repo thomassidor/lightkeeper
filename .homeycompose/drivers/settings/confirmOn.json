@@ -1,0 +1,34 @@
+{
+  "type": "checkbox",
+  "label": {
+    "en": "Check that lights came on",
+    "nl": "Controleren of lampen aan zijn gegaan",
+    "de": "Prüfen, ob die Lichter angegangen sind",
+    "fr": "Vérifier que les lumières se sont allumées",
+    "it": "Controlla che le luci si siano accese",
+    "sv": "Kontrollera att lamporna tändes",
+    "no": "Sjekk at lysene ble slått på",
+    "es": "Comprobar que las luces se han encendido",
+    "da": "Tjek, at lysene blev tændt",
+    "ru": "Проверять, что свет включился",
+    "pl": "Sprawdzaj, czy światła się włączyły",
+    "ko": "조명이 켜졌는지 확인하기",
+    "ar": "التحقق من أن الأضواء قد اشتعلت"
+  },
+  "hint": {
+    "en": "When a block starts, Lightkeeper looks again after 20 seconds, 1 minute and 3 minutes, and switches on any light that is still off. A light that is on at one of those checks is left alone from then on.",
+    "nl": "Als een blok begint, kijkt Lightkeeper na 20 seconden, 1 minuut en 3 minuten opnieuw en zet elke lamp aan die nog uit is. Een lamp die bij een van die controles aan is, blijft daarna met rust gelaten.",
+    "de": "Wenn ein Block beginnt, schaut Lightkeeper nach 20 Sekunden, 1 Minute und 3 Minuten noch einmal nach und schaltet jedes Licht ein, das noch aus ist. Ein Licht, das bei einer dieser Prüfungen an ist, bleibt danach in Ruhe.",
+    "fr": "Quand une plage commence, Lightkeeper vérifie à nouveau après 20 secondes, 1 minute et 3 minutes, et allume toute lumière encore éteinte. Une lumière allumée lors de l’une de ces vérifications n’est plus touchée ensuite.",
+    "it": "Quando inizia una fascia, Lightkeeper ricontrolla dopo 20 secondi, 1 minuto e 3 minuti e accende ogni luce ancora spenta. Una luce accesa a uno di questi controlli non viene più toccata.",
+    "sv": "När ett block börjar tittar Lightkeeper igen efter 20 sekunder, 1 minut och 3 minuter och tänder varje lampa som fortfarande är släckt. En lampa som är tänd vid någon av kontrollerna lämnas i fred därefter.",
+    "no": "Når en blokk starter, sjekker Lightkeeper igjen etter 20 sekunder, 1 minutt og 3 minutter, og slår på alle lys som fortsatt er av. Et lys som er på ved en av sjekkene, får være i fred etter det.",
+    "es": "Cuando empieza una franja, Lightkeeper vuelve a mirar a los 20 segundos, al minuto y a los 3 minutos, y enciende cualquier luz que siga apagada. Una luz que esté encendida en una de esas comprobaciones ya no se toca.",
+    "da": "Når en blok starter, kigger Lightkeeper igen efter 20 sekunder, 1 minut og 3 minutter og tænder alle lys, der stadig er slukket. Et lys, der er tændt ved et af tjekkene, får lov at være i fred derefter.",
+    "ru": "Когда начинается интервал, Lightkeeper проверяет ещё раз через 20 секунд, 1 минуту и 3 минуты и включает каждый светильник, который всё ещё выключен. Светильник, включённый при одной из проверок, после этого не трогается.",
+    "pl": "Gdy zaczyna się blok, Lightkeeper sprawdza ponownie po 20 sekundach, 1 minucie i 3 minutach i włącza każde światło, które nadal jest wyłączone. Światło włączone podczas którejś z tych kontroli nie jest już potem ruszane.",
+    "ko": "구간이 시작되면 Lightkeeper가 20초, 1분, 3분 뒤에 다시 확인하고 아직 꺼져 있는 조명을 켜요. 확인할 때 켜져 있던 조명은 그 뒤로 건드리지 않아요.",
+    "ar": "عند بدء فترة، يتحقق Lightkeeper مرة أخرى بعد 20 ثانية ودقيقة و3 دقائق، ويشغّل أي ضوء لا يزال مطفأً. أما الضوء الذي يكون مشتعلاً عند أحد هذه الفحوص فيُترك كما هو بعد ذلك."
+  },
+  "value": false
+}

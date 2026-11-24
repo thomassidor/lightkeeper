@@ -82,6 +82,32 @@ The script cannot do these. Report each by its number.
 
 ## 4. This release
 
+**1.1.0 — a light schedule can check that its lights came on.** One new option, *Check that lights
+came on* in a schedule's Settings, off by default. The suite drives it against stateful fake lamps
+with a fake clock: resends at 20 s, 1 min and 3 min, a lamp seen on once is never resent, a give-up
+goes to `partial`, and an off boundary, a plan change and `stop()` all leave nothing armed. What it
+cannot see is a real lamp missing a real boundary, and a person at the wall switch. Those are these
+four lines, on one `[verify]` schedule pointed at one lamp you can unplug.
+
+### 1.1.0 — Check that lights came on
+
+- [ ] **T208** **Off by default, and an existing schedule is unchanged.** After the install, every
+      schedule that existed before reads *Check that lights came on* unticked in its Settings, and
+      `node scripts/diagnostics.mjs` prints `check that lights came on: off` for each.
+- [ ] **T209** **A lamp that missed the boundary is switched on.** Tick the option on a schedule
+      whose block starts in two minutes, and unplug (or otherwise take offline) its lamp just before
+      the block starts. Plug it back in about 30 s later. Within the next look (1 min, or 3 min) the
+      lamp comes on at the block's brightness and colour, and diagnostics shows `all_on` with one or
+      two resends.
+- [ ] **T210** **A person switching it off is not overruled.** Same schedule, lamp plugged in: let
+      the block start, wait until the lamp is on, then switch it off in the Homey app within the
+      first minute. It stays off for the next five minutes. Diagnostics shows `all_on` with
+      0 resends.
+- [ ] **T211** **A lamp that never comes on is reported.** Leave the lamp unplugged through the
+      whole block start. After about 3½ minutes the device tile reads "1 of 1 light did not turn on
+      at the last block", diagnostics lists it under *Worth a look*, and no further write reaches
+      it. Pausing the schedule and resuming it clears the tile.
+
 **1.0.0 — out of early access, the install, and the brightness scale gone.** Beyond the fixes in its
 changelog, 1.0.0 is 0.6.6's code with updated development tools and one product change: every
 brightness is Homey's own number, and the *Brightness scale* setting is gone. So its four lines are

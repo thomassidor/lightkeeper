@@ -169,6 +169,11 @@
       "many": "__notResponding__ de __count__ luces no responden. Comprueba que están encendidas.",
       "other": "__notResponding__ de __count__ luces no responden. Comprueba que están encendidas."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ de __count__ luz no se encendió en la última franja. Comprueba que tiene corriente.",
+      "many": "__missed__ de __count__ luces no se encendieron en la última franja. Comprueba que tienen corriente.",
+      "other": "__missed__ de __count__ luces no se encendieron en la última franja. Comprueba que tienen corriente."
+    },
     "unsupportedMapping": "Lightkeeper no ha podido crear un Flow para __controls__. Abre Reparar y asigna ese control a otra cosa.",
     "flowEdited": "Un Flow generado por esta app se ha editado a mano. Abre Reparar para volver a crearlo.",
     "noSchedule": "Este horario no tiene configuración. Repáralo para configurarlo de nuevo.",
@@ -788,6 +793,7 @@
     "notAControlMode": "“__mode__” no es una forma en que Lightkeeper pueda controlar las luces.",
     "cannotSetBefore": "Este dispositivo no puede actualizar las luces mientras están apagadas.",
     "notATransition": "“__transition__” no es una transición que Lightkeeper conozca.",
+    "notAConfirmOn": "“__value__” no es una respuesta a “Comprobar que las luces se han encendido”.",
     "notALightList": "Eso no es una lista de luces que este dispositivo pueda probar."
   },
   "mappingDropped": {

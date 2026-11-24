@@ -131,6 +131,41 @@ function catalogueActivity(diagnostics, now) {
 }
 
 /**
+ * How long a curve-driven device took to put a lamp right after it came on.
+ *
+ * A lamp switched on restores whatever IT last held — or whatever a Hue scene,
+ * a vendor app or its own power-on setting says — and the forced `switched on`
+ * pass is what corrects it. So "it came on blue, then fixed itself" is this
+ * number: the gap from the lamp's own `onoff: true` report to the completion
+ * of the pass it provoked. A few hundred milliseconds is the queue; seconds is
+ * worth asking about. `null` when no switch-on is in the history.
+ *
+ * @param {any} runtime
+ * @returns {string | null}
+ */
+function switchOnLatency(runtime) {
+  const events = (runtime.recentControlEvents ?? [])
+    .filter((/** @type {any} */ e) => e.type === 'power' && e.value === true);
+  /** @type {Array<{ ms: number, deviceId: string }>} */
+  const gaps = [];
+  for (const action of runtime.recentActions ?? []) {
+    if (action.reason !== 'switched on' || typeof action.completedAt !== 'number') continue;
+    const deviceId = action.targets?.find((/** @type {any} */ t) => t.commands > 0)?.deviceId;
+    // The latest power-on of that lamp at or before the pass, within ten seconds.
+    const power = events
+      .filter((/** @type {any} */ e) => e.deviceId === deviceId && e.at <= action.at && action.at - e.at < 10_000)
+      .at(-1);
+    if (power) gaps.push({ ms: action.completedAt - power.at, deviceId });
+  }
+  if (gaps.length === 0) return null;
+  gaps.sort((a, b) => a.ms - b.ms);
+  const median = gaps[Math.floor(gaps.length / 2)];
+  const slowest = gaps[gaps.length - 1];
+  return `${gaps.length} switch-on(s) put right, median ${median?.ms} ms,`
+    + ` slowest ${slowest?.ms} ms (${String(slowest?.deviceId).slice(0, 8)})`;
+}
+
+/**
  * The lines worth looking twice at, across every device.
  *
  * Deliberately a flat list rather than a per-device tree: the question this
@@ -155,6 +190,10 @@ function notable(/** @type {any} */ diagnostics) {
     const name = nameOf(runtime);
     if (runtime.state !== 'ready' && runtime.enabled !== false) lines.push(`${name}: state is ${runtime.state}`);
     if (runtime.recentFailures?.length) lines.push(`${name}: ${runtime.recentFailures.length} recent write failure(s)`);
+    if (runtime.confirmOn?.last?.outcome === 'gave_up') {
+      lines.push(`${name}: ${runtime.confirmOn.last.missing.length} light(s) did not come on ${age(now, runtime.confirmOn.last.at)},`
+        + ` after ${runtime.confirmOn.last.resends} resend(s)`);
+    }
     if (runtime.feedbackObservations > 0) {
       lines.push(`${name}: ${runtime.feedbackObservations} feedback observation(s) — its lamps may be driving their own sensor`);
     }
@@ -231,6 +270,17 @@ function digest(/** @type {any} */ diagnostics) {
     if (runtime.section === 'daylight') {
       out.push(`   holding ${Number(runtime.now?.brightness).toFixed(2)} from ${runtime.now?.source}`
         + (runtime.feedbackRisk ? `; feedback risk armed, ${runtime.feedbackObservations} seen` : ''));
+    }
+    if (runtime.section === 'schedule') {
+      // "Check that lights came on": the answer to a garden that stayed dark.
+      const last = runtime.confirmOn?.last;
+      out.push(`   check that lights came on: ${runtime.confirmOn?.enabled ? 'on' : 'off'}`
+        + (last ? `; last ${age(now, last.at)} ${last.outcome}, ${last.resends} resend(s)`
+          + (last.missing?.length ? `, still off: ${last.missing.join(', ')}` : '') : ''));
+    }
+    if (runtime.section === 'circadian' || runtime.section === 'curve') {
+      const latency = switchOnLatency(runtime);
+      if (latency) out.push(`   ${latency}`);
     }
     if (runtime.section === 'controller') {
       out.push(`   ${runtime.managedFlows?.length ?? 0} managed Flow(s), ${runtime.mappings?.length ?? 0} button(s),`

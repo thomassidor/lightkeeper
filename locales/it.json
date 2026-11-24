@@ -169,6 +169,11 @@
       "many": "__notResponding__ luci su __count__ non rispondono. Controlla che siano alimentate.",
       "other": "__notResponding__ luci su __count__ non rispondono. Controlla che siano alimentate."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ luce su __count__ non si è accesa all'ultima fascia. Controlla che sia alimentata.",
+      "many": "__missed__ luci su __count__ non si sono accese all'ultima fascia. Controlla che siano alimentate.",
+      "other": "__missed__ luci su __count__ non si sono accese all'ultima fascia. Controlla che siano alimentate."
+    },
     "unsupportedMapping": "Lightkeeper non è riuscito a creare un Flow per __controls__. Apri Ripara e assegna quel comando a qualcos'altro.",
     "flowEdited": "Un Flow generato da questa app è stato modificato a mano. Apri Ripara per ricostruirlo.",
     "noSchedule": "Questa programmazione non ha alcuna configurazione. Riparala per configurarla di nuovo.",
@@ -789,6 +794,7 @@
     "notAControlMode": "“__mode__” non è un modo in cui Lightkeeper può controllare le luci.",
     "cannotSetBefore": "Questo dispositivo non può aggiornare le luci mentre sono spente.",
     "notATransition": "“__transition__” non è una transizione che Lightkeeper conosce.",
+    "notAConfirmOn": "“__value__” non è una risposta a “Controlla che le luci si siano accese”.",
     "notALightList": "Questo non è un elenco di luci che questo dispositivo può provare."
   },
   "mappingDropped": {

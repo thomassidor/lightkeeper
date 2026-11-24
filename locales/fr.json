@@ -169,6 +169,11 @@
       "many": "__notResponding__ lumières sur __count__ ne répondent pas. Vérifiez qu'elles sont sous tension.",
       "other": "__notResponding__ lumières sur __count__ ne répondent pas. Vérifiez qu'elles sont sous tension."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ lumière sur __count__ ne s'est pas allumée à la dernière plage. Vérifiez qu'elle est sous tension.",
+      "many": "__missed__ lumières sur __count__ ne se sont pas allumées à la dernière plage. Vérifiez qu'elles sont sous tension.",
+      "other": "__missed__ lumières sur __count__ ne se sont pas allumées à la dernière plage. Vérifiez qu'elles sont sous tension."
+    },
     "unsupportedMapping": "Lightkeeper n'a pas pu créer de Flow pour __controls__. Ouvrez Réparer et attribuez cette commande à autre chose.",
     "flowEdited": "Un Flow généré par cette app a été modifié à la main. Ouvrez Réparer pour le reconstruire.",
     "noSchedule": "Ce programme n'a aucune configuration. Réparez-le pour le configurer à nouveau.",
@@ -789,6 +794,7 @@
     "notAControlMode": "« __mode__ » n'est pas une façon dont Lightkeeper peut contrôler des lumières.",
     "cannotSetBefore": "Cet appareil ne peut pas mettre à jour les lumières éteintes.",
     "notATransition": "« __transition__ » n'est pas une transition connue de Lightkeeper.",
+    "notAConfirmOn": "« __value__ » n'est pas une réponse à « Vérifier que les lumières se sont allumées ».",
     "notALightList": "Ce n'est pas une liste de lumières que cet appareil peut tester."
   },
   "mappingDropped": {

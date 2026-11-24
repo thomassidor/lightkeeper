@@ -163,6 +163,10 @@
       "one": "__notResponding__ von __count__ Licht reagiert nicht. Prüfe, ob es Strom hat.",
       "other": "__notResponding__ von __count__ Lichtern reagieren nicht. Prüfe, ob sie Strom haben."
     },
+    "someLightsDidNotTurnOn": {
+      "one": "__missed__ von __count__ Licht ist beim letzten Block nicht angegangen. Prüfe, ob es Strom hat.",
+      "other": "__missed__ von __count__ Lichtern sind beim letzten Block nicht angegangen. Prüfe, ob sie Strom haben."
+    },
     "unsupportedMapping": "Lightkeeper konnte für __controls__ keinen Flow erstellen. Öffne Reparieren und gib diesem Bedienelement eine andere Aufgabe.",
     "flowEdited": "Ein Flow, den diese App erstellt hat, wurde von Hand bearbeitet. Öffne Reparieren, um ihn neu aufzubauen.",
     "noSchedule": "Dieser Zeitplan hat keine Konfiguration. Repariere ihn, um ihn neu einzurichten.",
@@ -754,6 +758,7 @@
     "notAControlMode": "„__mode__“ ist keine Art, wie Lightkeeper Lichter steuern kann.",
     "cannotSetBefore": "Dieses Gerät kann Lichter nicht anpassen, während sie aus sind.",
     "notATransition": "„__transition__“ ist kein Übergang, den Lightkeeper kennt.",
+    "notAConfirmOn": "„__value__“ ist keine Antwort auf „Prüfen, ob die Lichter angegangen sind“.",
     "notALightList": "Das ist keine Liste von Lichtern, die dieses Gerät testen kann."
   },
   "mappingDropped": {

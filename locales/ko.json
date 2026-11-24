@@ -157,6 +157,9 @@
     "someTargetsNotResponding": {
       "other": "조명 __count__개 중 __notResponding__개가 응답하지 않아요. 전원이 켜져 있는지 확인하세요."
     },
+    "someLightsDidNotTurnOn": {
+      "other": "마지막 구간에서 조명 __count__개 중 __missed__개가 켜지지 않았어요. 전원이 켜져 있는지 확인하세요."
+    },
     "unsupportedMapping": "Lightkeeper가 __controls__에 대한 Flow를 만들지 못했어요. 복구를 열어 그 컨트롤에 다른 역할을 할당하세요.",
     "flowEdited": "이 앱이 만든 Flow가 직접 수정되었어요. 복구를 열어 다시 만드세요.",
     "noSchedule": "이 일정에 구성이 없어요. 복구해서 다시 설정하세요.",
@@ -720,6 +723,7 @@
     "notAControlMode": "“__mode__”은(는) Lightkeeper가 조명을 제어하는 방법이 아니에요.",
     "cannotSetBefore": "이 기기는 꺼져 있는 조명을 업데이트할 수 없어요.",
     "notATransition": "“__transition__”은(는) Lightkeeper가 아는 전환이 아니에요.",
+    "notAConfirmOn": "“__value__”은(는) “조명이 켜졌는지 확인하기”에 대한 답이 아니에요.",
     "notALightList": "이 기기가 테스트할 수 있는 조명 목록이 아니에요."
   },
   "mappingDropped": {
