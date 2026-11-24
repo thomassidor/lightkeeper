@@ -276,7 +276,11 @@ function digest(/** @type {any} */ diagnostics) {
       const last = runtime.confirmOn?.last;
       out.push(`   check that lights came on: ${runtime.confirmOn?.enabled ? 'on' : 'off'}`
         + (last ? `; last ${age(now, last.at)} ${last.outcome}, ${last.resends} resend(s)`
-          + (last.missing?.length ? `, still off: ${last.missing.join(', ')}` : '') : ''));
+          // While running, `missing` is every lamp not yet SEEN on — before the
+          // first look that is all of them, which is not the same as "off".
+          + (last.missing?.length
+            ? `, ${last.outcome === 'running' ? 'not yet seen on' : 'still off'}: ${last.missing.join(', ')}`
+            : '') : ''));
     }
     if (runtime.section === 'circadian' || runtime.section === 'curve') {
       const latency = switchOnLatency(runtime);
