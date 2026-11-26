@@ -467,7 +467,7 @@ const LightkeeperAppImpl = class LightkeeperApp extends Homey.App {
         this.sourceRegistry(), args?.colour?.id, args?.brightness?.id,
       );
 
-      // Absent on every card built before 1.1.0, and absent means respect: see
+      // Absent on every card built before 1.1.1, and absent means respect: see
       // `ManualChoice` for why the gap cannot mean the old behaviour.
       const manual = manualChoiceOf(args?.manual);
 

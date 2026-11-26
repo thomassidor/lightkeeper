@@ -199,20 +199,18 @@ is shared only if you choose. [`docs/privacy.md`](docs/privacy.md) has the full 
 
 ## Changelog
 
-**1.1.0**
+**1.1.1**
 
-- **Light schedules can check that their lights came on.** Tick *Check that lights came on* in the
-  schedule's Settings. When a block starts, Lightkeeper looks again after 20 seconds, 1 minute and
-  3 minutes and switches on any light that is still off.
-- **It never overrules a person.** A light seen on once is left alone, and any newer block, a pause
-  or an edit stops the check.
-- **A light that never came on is shown on the tile**, and named in the diagnostics export.
-- **Off unless you tick it**, so every schedule you already have works exactly as before.
-- **The *Set lights the Lightkeeper way* card leaves a light you changed by hand alone** until it is
-  switched off, or for four hours. A new choice on the card overrules that for Flows that should always win.
+- **The *Set lights the Lightkeeper way* card leaves a light you changed by hand alone**, so a
+  motion Flow no longer puts it back seconds later.
+- **It stays that way until the light is switched off**, or for four hours.
+- **A new choice on the card overrules it**, for a Flow that should always win, like a good-night
+  button.
+- **Cards you already have get the new behaviour** without being edited.
 
 | Version | What changed |
 |---|---|
+| **1.1.0** | Light schedules can check that their lights came on, and say when one never did |
 | **1.0.0** | Out of early access, every brightness is Homey's own number, clearer names for how a device controls your lights |
 | **0.6.6** | Control and Transition in the device's Settings, Gradual / Balanced / Quick, every language Homey speaks, and the brightness scale |
 | **0.6.5** | Choose how a device controls your lights, a remote button that follows your other devices, Lightkeeper's values in your own Flows |

@@ -695,7 +695,7 @@ describe('the card leaves a light changed by hand alone', () => {
     assert.match(after.refused ?? '', /changed by hand/);
   });
 
-  test('a card with no value for the choice — every card built before 1.1.0 — respects', () => {
+  test('a card with no value for the choice — every card built before 1.1.1 — respects', () => {
     assert.equal(manualChoiceOf(undefined), 'respect');
     assert.equal(manualChoiceOf(''), 'respect');
     assert.equal(manualChoiceOf('respect'), 'respect');
