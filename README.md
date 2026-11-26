@@ -208,6 +208,8 @@ is shared only if you choose. [`docs/privacy.md`](docs/privacy.md) has the full 
   or an edit stops the check.
 - **A light that never came on is shown on the tile**, and named in the diagnostics export.
 - **Off unless you tick it**, so every schedule you already have works exactly as before.
+- **The *Set lights the Lightkeeper way* card leaves a light you changed by hand alone** until it is
+  switched off, or for four hours. A new choice on the card overrules that for Flows that should always win.
 
 | Version | What changed |
 |---|---|

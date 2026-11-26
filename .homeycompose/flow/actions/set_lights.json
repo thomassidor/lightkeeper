@@ -15,34 +15,34 @@
     "ar": "ضبط الأضواء بطريقة Lightkeeper"
   },
   "titleFormatted": {
-    "en": "Set [[lights]] — colour from [[colour]], brightness from [[brightness]], [[power]]",
-    "nl": "Stel [[lights]] in — kleur van [[colour]], helderheid van [[brightness]], [[power]]",
-    "de": "[[lights]] einstellen – Farbe von [[colour]], Helligkeit von [[brightness]], [[power]]",
-    "fr": "Régler [[lights]] — couleur depuis [[colour]], luminosité depuis [[brightness]], [[power]]",
-    "it": "Imposta [[lights]] — colore da [[colour]], luminosità da [[brightness]], [[power]]",
-    "sv": "Ställ in [[lights]] – färg från [[colour]], ljusstyrka från [[brightness]], [[power]]",
-    "no": "Still inn [[lights]] — farge fra [[colour]], lysstyrke fra [[brightness]], [[power]]",
-    "es": "Ajustar [[lights]]: color de [[colour]], brillo de [[brightness]], [[power]]",
-    "da": "Indstil [[lights]] — farve fra [[colour]], lysstyrke fra [[brightness]], [[power]]",
-    "ru": "Настроить [[lights]] — цвет из [[colour]], яркость из [[brightness]], [[power]]",
-    "pl": "Ustaw [[lights]] — barwa z [[colour]], jasność z [[brightness]], [[power]]",
-    "ko": "[[lights]] 설정 — 색상은 [[colour]]에서, 밝기는 [[brightness]]에서, [[power]]",
-    "ar": "ضبط [[lights]] — اللون من [[colour]]، والسطوع من [[brightness]]، [[power]]"
+    "en": "Set [[lights]] — colour from [[colour]], brightness from [[brightness]], [[power]], [[manual]]",
+    "nl": "Stel [[lights]] in — kleur van [[colour]], helderheid van [[brightness]], [[power]], [[manual]]",
+    "de": "[[lights]] einstellen – Farbe von [[colour]], Helligkeit von [[brightness]], [[power]], [[manual]]",
+    "fr": "Régler [[lights]] — couleur depuis [[colour]], luminosité depuis [[brightness]], [[power]], [[manual]]",
+    "it": "Imposta [[lights]] — colore da [[colour]], luminosità da [[brightness]], [[power]], [[manual]]",
+    "sv": "Ställ in [[lights]] – färg från [[colour]], ljusstyrka från [[brightness]], [[power]], [[manual]]",
+    "no": "Still inn [[lights]] — farge fra [[colour]], lysstyrke fra [[brightness]], [[power]], [[manual]]",
+    "es": "Ajustar [[lights]]: color de [[colour]], brillo de [[brightness]], [[power]], [[manual]]",
+    "da": "Indstil [[lights]] — farve fra [[colour]], lysstyrke fra [[brightness]], [[power]], [[manual]]",
+    "ru": "Настроить [[lights]] — цвет из [[colour]], яркость из [[brightness]], [[power]], [[manual]]",
+    "pl": "Ustaw [[lights]] — barwa z [[colour]], jasność z [[brightness]], [[power]], [[manual]]",
+    "ko": "[[lights]] 설정 — 색상은 [[colour]]에서, 밝기는 [[brightness]]에서, [[power]], [[manual]]",
+    "ar": "ضبط [[lights]] — اللون من [[colour]]، والسطوع من [[brightness]]، [[power]]، [[manual]]"
   },
   "hint": {
-    "en": "Puts lights where your Lightkeeper devices want them right now, in one go. Use it when something else decides the moment — motion, a door, a button — and you want Lightkeeper to decide the light. The colour and the brightness can come from two different Lightkeeper devices, so a Room-sensing Light can set the level while a Circadian Light sets the white.",
-    "nl": "Zet lampen in één keer waar je Lightkeeper-apparaten ze nu willen hebben. Gebruik dit als iets anders het moment bepaalt — beweging, een deur, een knop — en je Lightkeeper het licht wilt laten bepalen. De kleur en de helderheid kunnen van twee verschillende Lightkeeper-apparaten komen, zodat een ruimtebewust licht het niveau kan bepalen terwijl een circadiaans licht het wit bepaalt.",
-    "de": "Stellt Lichter in einem Schritt so ein, wie deine Lightkeeper-Geräte sie gerade haben möchten. Verwende das, wenn etwas anderes den Moment bestimmt – Bewegung, eine Tür, eine Taste – und Lightkeeper das Licht bestimmen soll. Farbe und Helligkeit können von zwei verschiedenen Lightkeeper-Geräten kommen, sodass ein raumsensitives Licht die Helligkeit festlegt, während ein zirkadianes Licht das Weiß festlegt.",
-    "fr": "Met les lumières là où vos appareils Lightkeeper les veulent en ce moment, en une seule fois. Utilisez-la quand autre chose décide du moment — un mouvement, une porte, un bouton — et que vous voulez que Lightkeeper décide de la lumière. La couleur et la luminosité peuvent venir de deux appareils Lightkeeper différents : un éclairage selon la pièce peut régler le niveau pendant qu'un éclairage circadien règle le blanc.",
-    "it": "Porta le luci dove i tuoi dispositivi Lightkeeper le vogliono in questo momento, in un colpo solo. Usala quando qualcos'altro decide il momento (un movimento, una porta, un pulsante) e vuoi che sia Lightkeeper a decidere la luce. Colore e luminosità possono venire da due dispositivi Lightkeeper diversi, così una luce sensibile all'ambiente può impostare il livello mentre una luce circadiana imposta il bianco.",
-    "sv": "Ställer lamporna där dina Lightkeeper-enheter vill ha dem just nu, i ett svep. Använd det när något annat bestämmer ögonblicket – rörelse, en dörr, en knapp – och du vill att Lightkeeper ska bestämma ljuset. Färgen och ljusstyrkan kan komma från två olika Lightkeeper-enheter, så ett rumskännande ljus kan ställa in nivån medan ett dygnsrytmsljus ställer in det vita.",
-    "no": "Setter lysene der Lightkeeper-enhetene dine vil ha dem akkurat nå, i én operasjon. Bruk det når noe annet bestemmer øyeblikket — bevegelse, en dør, en knapp — og du vil at Lightkeeper skal bestemme lyset. Fargen og lysstyrken kan komme fra to forskjellige Lightkeeper-enheter, så et Romfølende lys kan bestemme nivået mens et døgnrytmelys bestemmer det hvite lyset.",
-    "es": "Pone las luces como las quieren ahora mismo tus dispositivos de Lightkeeper, de una vez. Úsala cuando otra cosa decide el momento (movimiento, una puerta, un botón) y quieres que Lightkeeper decida la luz. El color y el brillo pueden venir de dos dispositivos de Lightkeeper distintos, así que una Luz que percibe la habitación puede fijar el nivel mientras una luz circadiana fija el blanco.",
-    "da": "Sætter lys, hvor dine Lightkeeper-enheder vil have dem lige nu, i ét hug. Brug det, når noget andet bestemmer tidspunktet — bevægelse, en dør, en knap — og du vil have Lightkeeper til at bestemme lyset. Farven og lysstyrken kan komme fra to forskellige Lightkeeper-enheder, så et Rumfølende lys kan bestemme niveauet, mens et døgnrytmelys bestemmer det hvide lys.",
-    "ru": "Выставляет светильники так, как этого прямо сейчас хотят ваши устройства Lightkeeper, за один раз. Используйте, когда момент определяет что-то другое — движение, дверь, кнопка, — а свет пусть выбирает Lightkeeper. Цвет и яркость можно брать из двух разных устройств Lightkeeper: например, свет по освещённости комнаты задаёт уровень, а циркадный свет — оттенок белого.",
-    "pl": "Ustawia światła tak, jak twoje urządzenia Lightkeeper chcą ich teraz, za jednym razem. Użyj tej karty, gdy o chwili decyduje coś innego — ruch, drzwi, przycisk — a o świetle ma zdecydować Lightkeeper. Barwa i jasność mogą pochodzić z dwóch różnych urządzeń Lightkeeper, więc światło czujące pomieszczenie może ustawiać poziom, a światło okołodobowe odcień bieli.",
-    "ko": "Lightkeeper 기기가 지금 원하는 상태로 조명을 한 번에 맞춰요. 동작 감지, 문, 버튼처럼 다른 무언가가 시점을 정하고 조명은 Lightkeeper가 정하게 하고 싶을 때 사용하세요. 색상과 밝기는 서로 다른 Lightkeeper 기기에서 가져올 수 있어서, 실내 감지 조명이 밝기를 정하고 생체리듬 조명이 흰색을 정할 수 있어요.",
-    "ar": "يضع الأضواء حيث تريدها أجهزة Lightkeeper الآن، دفعة واحدة. استخدمها حين يحدد شيء آخر اللحظة — حركة أو باب أو زر — وتريد أن يحدد Lightkeeper الإضاءة. يمكن أن يأتي اللون والسطوع من جهازَي Lightkeeper مختلفين، فتضبط الإضاءة التي تستشعر الغرفة المستوى بينما تضبط إضاءة الإيقاع اليومي درجة البياض."
+    "en": "Puts lights where your Lightkeeper devices want them right now, in one go. Use it when something else decides the moment — motion, a door, a button — and you want Lightkeeper to decide the light. The colour and the brightness can come from two different Lightkeeper devices, so a Room-sensing Light can set the level while a Circadian Light sets the white. If somebody changes a light by hand after the card has set it, the card leaves that light alone until it is switched off, or for four hours — choose \"Set them even if changed by hand\" for a Flow that should always win, like a good-night button.",
+    "nl": "Zet lampen in één keer waar je Lightkeeper-apparaten ze nu willen hebben. Gebruik dit als iets anders het moment bepaalt — beweging, een deur, een knop — en je Lightkeeper het licht wilt laten bepalen. De kleur en de helderheid kunnen van twee verschillende Lightkeeper-apparaten komen, zodat een ruimtebewust licht het niveau kan bepalen terwijl een circadiaans licht het wit bepaalt. Als iemand een lamp met de hand aanpast nadat de kaart hem heeft ingesteld, laat de kaart die lamp met rust tot hij uit wordt gezet, of vier uur lang — kies \"Ook instellen als ze met de hand zijn aangepast\" voor een Flow die altijd moet winnen, zoals een welterusten-knop.",
+    "de": "Stellt Lichter in einem Schritt so ein, wie deine Lightkeeper-Geräte sie gerade haben möchten. Verwende das, wenn etwas anderes den Moment bestimmt – Bewegung, eine Tür, eine Taste – und Lightkeeper das Licht bestimmen soll. Farbe und Helligkeit können von zwei verschiedenen Lightkeeper-Geräten kommen, sodass ein raumsensitives Licht die Helligkeit festlegt, während ein zirkadianes Licht das Weiß festlegt. Ändert jemand ein Licht von Hand, nachdem die Karte es eingestellt hat, lässt die Karte dieses Licht in Ruhe, bis es ausgeschaltet wird, oder vier Stunden lang – wähle „Auch einstellen, wenn von Hand geändert“ für einen Flow, der immer gewinnen soll, etwa eine Gute-Nacht-Taste.",
+    "fr": "Met les lumières là où vos appareils Lightkeeper les veulent en ce moment, en une seule fois. Utilisez-la quand autre chose décide du moment — un mouvement, une porte, un bouton — et que vous voulez que Lightkeeper décide de la lumière. La couleur et la luminosité peuvent venir de deux appareils Lightkeeper différents : un éclairage selon la pièce peut régler le niveau pendant qu'un éclairage circadien règle le blanc. Si quelqu'un modifie une lumière à la main après que la carte l'a réglée, la carte n'y touche plus jusqu'à ce qu'elle soit éteinte, ou pendant quatre heures — choisissez « Les régler même si elles ont été modifiées à la main » pour un Flow qui doit toujours l'emporter, comme un bouton bonne nuit.",
+    "it": "Porta le luci dove i tuoi dispositivi Lightkeeper le vogliono in questo momento, in un colpo solo. Usala quando qualcos'altro decide il momento (un movimento, una porta, un pulsante) e vuoi che sia Lightkeeper a decidere la luce. Colore e luminosità possono venire da due dispositivi Lightkeeper diversi, così una luce sensibile all'ambiente può impostare il livello mentre una luce circadiana imposta il bianco. Se qualcuno cambia una luce a mano dopo che la scheda l'ha impostata, la scheda lascia stare quella luce finché non viene spenta, o per quattro ore: scegli «Impostale anche se cambiate a mano» per un Flow che deve sempre avere la meglio, come un pulsante della buonanotte.",
+    "sv": "Ställer lamporna där dina Lightkeeper-enheter vill ha dem just nu, i ett svep. Använd det när något annat bestämmer ögonblicket – rörelse, en dörr, en knapp – och du vill att Lightkeeper ska bestämma ljuset. Färgen och ljusstyrkan kan komma från två olika Lightkeeper-enheter, så ett rumskännande ljus kan ställa in nivån medan ett dygnsrytmsljus ställer in det vita. Om någon ändrar en lampa för hand efter att kortet har ställt in den låter kortet lampan vara tills den släcks, eller i fyra timmar – välj ”Ställ in dem även om de ändrats för hand” för ett Flow som alltid ska gälla, som en godnattknapp.",
+    "no": "Setter lysene der Lightkeeper-enhetene dine vil ha dem akkurat nå, i én operasjon. Bruk det når noe annet bestemmer øyeblikket — bevegelse, en dør, en knapp — og du vil at Lightkeeper skal bestemme lyset. Fargen og lysstyrken kan komme fra to forskjellige Lightkeeper-enheter, så et Romfølende lys kan bestemme nivået mens et døgnrytmelys bestemmer det hvite lyset. Hvis noen endrer et lys for hånd etter at kortet har stilt det inn, lar kortet det lyset være til det slås av, eller i fire timer — velg «Still dem inn selv om de er endret for hånd» for en Flow som alltid skal vinne, som en god natt-knapp.",
+    "es": "Pone las luces como las quieren ahora mismo tus dispositivos de Lightkeeper, de una vez. Úsala cuando otra cosa decide el momento (movimiento, una puerta, un botón) y quieres que Lightkeeper decida la luz. El color y el brillo pueden venir de dos dispositivos de Lightkeeper distintos, así que una Luz que percibe la habitación puede fijar el nivel mientras una luz circadiana fija el blanco. Si alguien cambia una luz a mano después de que la tarjeta la haya ajustado, la tarjeta no la toca hasta que se apague, o durante cuatro horas; elige «Ajustarlas aunque se hayan cambiado a mano» para un Flow que deba ganar siempre, como un botón de buenas noches.",
+    "da": "Sætter lys, hvor dine Lightkeeper-enheder vil have dem lige nu, i ét hug. Brug det, når noget andet bestemmer tidspunktet — bevægelse, en dør, en knap — og du vil have Lightkeeper til at bestemme lyset. Farven og lysstyrken kan komme fra to forskellige Lightkeeper-enheder, så et Rumfølende lys kan bestemme niveauet, mens et døgnrytmelys bestemmer det hvide lys. Hvis nogen ændrer et lys manuelt, efter at kortet har indstillet det, lader kortet lyset være, indtil det slukkes, eller i fire timer — vælg »Indstil dem, selv om de er ændret manuelt« til en Flow, der altid skal vinde, som en godnat-knap.",
+    "ru": "Выставляет светильники так, как этого прямо сейчас хотят ваши устройства Lightkeeper, за один раз. Используйте, когда момент определяет что-то другое — движение, дверь, кнопка, — а свет пусть выбирает Lightkeeper. Цвет и яркость можно брать из двух разных устройств Lightkeeper: например, свет по освещённости комнаты задаёт уровень, а циркадный свет — оттенок белого. Если кто-то изменит светильник вручную после того, как карточка его настроила, карточка не трогает его, пока его не выключат, или четыре часа. Выберите «Настроить, даже если изменены вручную» для Flow, который должен срабатывать всегда, — например, для кнопки «Спокойной ночи».",
+    "pl": "Ustawia światła tak, jak twoje urządzenia Lightkeeper chcą ich teraz, za jednym razem. Użyj tej karty, gdy o chwili decyduje coś innego — ruch, drzwi, przycisk — a o świetle ma zdecydować Lightkeeper. Barwa i jasność mogą pochodzić z dwóch różnych urządzeń Lightkeeper, więc światło czujące pomieszczenie może ustawiać poziom, a światło okołodobowe odcień bieli. Jeśli ktoś zmieni światło ręcznie po tym, jak karta je ustawiła, karta nie rusza go, dopóki nie zostanie wyłączone, albo przez cztery godziny — wybierz „Ustaw je, nawet jeśli zmieniono je ręcznie” dla Flow, który ma zawsze wygrywać, jak przycisk na dobranoc.",
+    "ko": "Lightkeeper 기기가 지금 원하는 상태로 조명을 한 번에 맞춰요. 동작 감지, 문, 버튼처럼 다른 무언가가 시점을 정하고 조명은 Lightkeeper가 정하게 하고 싶을 때 사용하세요. 색상과 밝기는 서로 다른 Lightkeeper 기기에서 가져올 수 있어서, 실내 감지 조명이 밝기를 정하고 생체리듬 조명이 흰색을 정할 수 있어요. 카드가 설정한 뒤 누군가 조명을 직접 바꾸면, 카드는 그 조명이 꺼질 때까지 또는 4시간 동안 그대로 둬요. 잘 자요 버튼처럼 항상 우선해야 하는 Flow에는 \"직접 바꿨어도 설정하기\"를 선택하세요.",
+    "ar": "يضع الأضواء حيث تريدها أجهزة Lightkeeper الآن، دفعة واحدة. استخدمها حين يحدد شيء آخر اللحظة — حركة أو باب أو زر — وتريد أن يحدد Lightkeeper الإضاءة. يمكن أن يأتي اللون والسطوع من جهازَي Lightkeeper مختلفين، فتضبط الإضاءة التي تستشعر الغرفة المستوى بينما تضبط إضاءة الإيقاع اليومي درجة البياض. إذا غيّر أحدهم ضوءًا يدويًا بعد أن ضبطته البطاقة، تتركه البطاقة كما هو حتى يُطفأ، أو لمدة أربع ساعات — اختر «اضبطها حتى لو غُيّرت يدويًا» لتدفق يجب أن تكون له الكلمة الأخيرة دائمًا، مثل زر تصبح على خير."
   },
   "args": [
     {
@@ -200,6 +200,64 @@
             "pl": "Tylko światła już włączone",
             "ko": "이미 켜진 조명만",
             "ar": "الأضواء المضاءة فقط"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "manual",
+      "required": false,
+      "title": {
+        "en": "Lights changed by hand",
+        "nl": "Met de hand aangepaste lampen",
+        "de": "Von Hand geänderte Lichter",
+        "fr": "Lumières modifiées à la main",
+        "it": "Luci cambiate a mano",
+        "sv": "Lampor ändrade för hand",
+        "no": "Lys endret for hånd",
+        "es": "Luces cambiadas a mano",
+        "da": "Lys ændret manuelt",
+        "ru": "Светильники, изменённые вручную",
+        "pl": "Światła zmienione ręcznie",
+        "ko": "직접 바꾼 조명",
+        "ar": "الأضواء التي غُيّرت يدويًا"
+      },
+      "values": [
+        {
+          "id": "respect",
+          "title": {
+            "en": "Leave lights changed by hand alone",
+            "nl": "Laat met de hand aangepaste lampen met rust",
+            "de": "Von Hand geänderte Lichter in Ruhe lassen",
+            "fr": "Ne pas toucher aux lumières modifiées à la main",
+            "it": "Lascia stare le luci cambiate a mano",
+            "sv": "Låt lampor ändrade för hand vara",
+            "no": "La lys endret for hånd være",
+            "es": "No tocar las luces cambiadas a mano",
+            "da": "Lad lys ændret manuelt være",
+            "ru": "Не трогать светильники, изменённые вручную",
+            "pl": "Nie ruszaj świateł zmienionych ręcznie",
+            "ko": "직접 바꾼 조명은 그대로 두기",
+            "ar": "اترك الأضواء التي غُيّرت يدويًا كما هي"
+          }
+        },
+        {
+          "id": "overrule",
+          "title": {
+            "en": "Set them even if changed by hand",
+            "nl": "Ook instellen als ze met de hand zijn aangepast",
+            "de": "Auch einstellen, wenn von Hand geändert",
+            "fr": "Les régler même si elles ont été modifiées à la main",
+            "it": "Impostale anche se cambiate a mano",
+            "sv": "Ställ in dem även om de ändrats för hand",
+            "no": "Still dem inn selv om de er endret for hånd",
+            "es": "Ajustarlas aunque se hayan cambiado a mano",
+            "da": "Indstil dem, selv om de er ændret manuelt",
+            "ru": "Настроить, даже если изменены вручную",
+            "pl": "Ustaw je, nawet jeśli zmieniono je ręcznie",
+            "ko": "직접 바꿨어도 설정하기",
+            "ar": "اضبطها حتى لو غُيّرت يدويًا"
           }
         }
       ]

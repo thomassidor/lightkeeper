@@ -87,7 +87,9 @@ came on* in a schedule's Settings, off by default. The suite drives it against s
 with a fake clock: resends at 20 s, 1 min and 3 min, a lamp seen on once is never resent, a give-up
 goes to `partial`, and an off boundary, a plan change and `stop()` all leave nothing armed. What it
 cannot see is a real lamp missing a real boundary, and a person at the wall switch. Those are these
-four lines, on one `[verify]` schedule pointed at one lamp you can unplug.
+four lines, on one `[verify]` schedule pointed at one lamp you can unplug. The same release changes
+the *Set lights the Lightkeeper way* card to leave a light changed by hand alone; T212-T214 are its
+three lines.
 
 ### 1.1.0 — Check that lights came on
 
@@ -107,6 +109,22 @@ four lines, on one `[verify]` schedule pointed at one lamp you can unplug.
       whole block start. After about 3½ minutes the device tile reads "1 of 1 light did not turn on
       at the last block", diagnostics lists it under *Worth a look*, and no further write reaches
       it. Pausing the schedule and resuming it clears the tile.
+
+### 1.1.0 — The *Set lights* card leaves a light changed by hand alone
+
+Run by hand, on a Flow of your own: the suite fires reports through fakes, and what it cannot see is
+how a real lamp reports a change made in the vendor app, and whether a card built before the new
+argument existed still runs.
+
+- [ ] **T212** **An existing card still runs, and now respects.** Leave a motion Flow built before
+      this install untouched (its card has no value for *Lights changed by hand*). Trigger it: the
+      lamps are set as before. Then dim one lamp in the Homey app and trigger motion again. That
+      lamp stays where you put it and the others are set. The app log reads `1 left alone after a
+      change by hand`.
+- [ ] **T213** **Switching it off ends it.** Same lamp: switch it off and on, then trigger motion.
+      It is set again.
+- [ ] **T214** **Overrule wins.** Copy the Flow, choose *Set them even if changed by hand*, dim a
+      lamp by hand and run the copy. The lamp is set, and the original motion Flow then sets it too.
 
 **1.0.0 — out of early access, the install, and the brightness scale gone.** Beyond the fixes in its
 changelog, 1.0.0 is 0.6.6's code with updated development tools and one product change: every

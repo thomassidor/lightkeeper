@@ -105,3 +105,26 @@ export function eligibleTargets(
   if (power === 'on') return [...deviceIds];
   return deviceIds.filter(isOn);
 }
+
+/**
+ * What the card does about a lamp somebody has changed by hand since the card
+ * last set it.
+ *
+ * `respect` is the default, and an ABSENT argument means it too: the argument
+ * arrived in 1.1.0, so every card a household built before that carries no
+ * value for it at all. Those cards were exactly the ones overwriting people —
+ * a motion Flow re-firing every few seconds put a room back where the card
+ * wanted it each time somebody reached for the Hue app, until the household
+ * disabled the Flow (Activity Room, 26 November 2026). Reading the gap as
+ * `overrule` would keep that behaviour for everybody who never opens the card
+ * again, which is everybody.
+ *
+ * `overrule` is the deliberate way past, for a Flow that is itself a person's
+ * decision — a "Good night" button, a scene — rather than a sensor guessing
+ * at one.
+ */
+export type ManualChoice = 'respect' | 'overrule';
+
+export function manualChoiceOf(value: unknown): ManualChoice {
+  return value === 'overrule' ? 'overrule' : 'respect';
+}
