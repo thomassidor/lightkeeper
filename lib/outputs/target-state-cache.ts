@@ -902,7 +902,7 @@ function actualOf(state: TargetRuntimeState, capability: Capability): unknown {
  * 0.87 has not moved. Hue is measured the short way round the wheel, where the
  * distance from 0.99 to 0.01 is two hundredths rather than ninety-eight.
  */
-function sameReportedValue(capability: Capability, a: unknown, b: unknown): boolean {
+export function sameReportedValue(capability: Capability, a: unknown, b: unknown): boolean {
   if (a === undefined || b === undefined) return false;
   if (typeof a !== 'number' || typeof b !== 'number') return a === b;
   let delta = Math.abs(a - b);

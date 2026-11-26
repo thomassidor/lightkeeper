@@ -36,6 +36,28 @@ next day.
 - **Its limit:** it reads what Homey reports. A lamp whose integration says "on" while it is dark
   looks done.
 
+**The "Set lights the Lightkeeper way" card leaves a light changed by hand alone.** Reported from
+a real room: a motion Flow ran the card on every report from a Hue motion sensor, which restates
+motion every few seconds while somebody is in the room, so a lamp set by hand was put back within
+seconds. The household's only way out was disabling the Flow.
+
+- **What it does now.** After the card sets a lamp, it watches it. A change nobody here wrote holds
+  that lamp back from the card until it is switched off, or for four hours counted from the change.
+  The forgiveness rules are the cache's own `overrideSuppression()`, the same ones every runtime
+  uses: our own echo, a lamp still settling, ignoring a write or fading towards it, and the first
+  report after power-on are not a person. An axis the card did not write has no anchor, so a colour
+  picked by hand on a lamp the card only gave a white counts. A lamp that is off carries no record,
+  so "Switch them on" still lights a room somebody dimmed and then left.
+- **A new choice on the card, *Lights changed by hand*:** *Leave lights changed by hand alone*, or
+  *Set them even if changed by hand* for a Flow that is itself a person's decision, like a
+  good-night button. Overruling ends the record. `required: false`, and an absent value means
+  *leave alone*. That covers every card built before this change, which are exactly the cards that
+  were overwriting people.
+- **Its own record, not a runtime's.** `FlowLightWriter` keeps it, because the card can name lights
+  no device owns. **Its limits** are both the right way round: only a change made after the card has
+  set a lamp is seen, and the record is in memory, so the first run after a restart sets the lamps
+  as before.
+
 **Diagnostics show how fast a switched-on light was put right.** For a circadian light or a Colour
 Curve Light, `scripts/diagnostics.mjs` now prints how long the forced *switched on* pass took to
 complete after each lamp's own `onoff: true` (median and slowest). This came from a lamp that came on

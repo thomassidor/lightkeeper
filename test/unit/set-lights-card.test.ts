@@ -5,6 +5,7 @@ import {
   eligibleTargets,
   intentsFor,
   isPowerChoice,
+  manualChoiceOf,
   planSetLights,
   settingsFrom,
   LEAVE_ALONE,
@@ -503,5 +504,201 @@ describe('the card\'s writer, torn down', () => {
     assert.equal(started.length, 1, 'nothing queued behind it was sent after destroy()');
     assert.equal(timers.pending, 0);
     assert.equal(replacements.size, 0);
+  });
+});
+
+describe('the card leaves a light changed by hand alone', () => {
+  /**
+   * The Activity Room case (26 November 2026): a motion Flow re-fired this card
+   * every few seconds, and every time somebody set a lamp by hand the next
+   * motion report put it back. The writer now watches what it set, and a
+   * change nobody here wrote holds that lamp back until it is switched off,
+   * for four hours, or until a card set to "even if changed by hand" runs.
+   *
+   * The reports are fired through the real subscription the writer makes, and
+   * through the real cache, so the forgiveness rules under test are the ones
+   * the runtimes use rather than a copy.
+   */
+  type Listener = (value: unknown) => void;
+
+  function rig(ids: string[]) {
+    const timers = new FakeTimers();
+    const written: Array<{ id: string; capability: string; value: unknown }> = [];
+    const listeners = new Map<string, Listener>();
+    const logs: string[] = [];
+
+    const devices: CatalogDevice[] = ids.map(id => ({
+      id, name: id, class: 'light', virtualClass: null, zone: 'z1', zoneName: 'Living room',
+      driverId: null, ownerUri: null, ownerName: 'Test', available: true,
+      capabilities: ['onoff', 'dim', 'light_temperature', 'light_hue', 'light_saturation'],
+      capabilitiesObj: {
+        onoff: { value: true },
+        dim: { value: 0.5, min: 0, max: 1, decimals: 2 },
+        light_temperature: { value: 0.5, min: 0, max: 1, decimals: 2 },
+        light_hue: { value: 0.1, min: 0, max: 1, decimals: 2 },
+        light_saturation: { value: 0.5, min: 0, max: 1, decimals: 2 },
+      },
+    }));
+    const handles = new Map(devices.map(device => [device.id, {
+      capabilitiesObj: device.capabilitiesObj,
+      async setCapabilityValue({ capabilityId, value }: any) {
+        written.push({ id: device.id, capability: capabilityId, value });
+      },
+      makeCapabilityInstance: (capability: string, listener: Listener) => {
+        listeners.set(`${device.id}:${capability}`, listener);
+        return { destroy: () => listeners.delete(`${device.id}:${capability}`) };
+      },
+    }]));
+    const catalog = {
+      device: async (id: string) => devices.find(d => d.id === id),
+      devicesInZone: async () => devices,
+      lightsInZone: zoneLights(async () => devices),
+      isOwnDevice: ownsNothing,
+    } as unknown as DeviceCatalog;
+    const api = {
+      async read() { return { devices: { getDevice: async ({ id }: any) => handles.get(id) } }; },
+      track: (unsubscribe: Unsubscribe) => unsubscribe,
+    } as unknown as HomeyApiService;
+    const writer = new FlowLightWriter({ api, catalog, log: (...args) => logs.push(args.join(' ')), timers });
+
+    const plan = planSetLights({
+      colour: curve({ [VALUE_CAPABILITIES.temperature]: 0.86 }),
+      brightness: source({ [VALUE_CAPABILITIES.brightness]: 0.26 }),
+      missing: [],
+    }, 'on');
+
+    /** One card run, with the fake clock moving until the queue has drained. */
+    async function fire(manual?: 'respect' | 'overrule') {
+      written.length = 0;
+      let done = false;
+      const running = writer.apply(SPEC, plan, 'on', manual).finally(() => { done = true; });
+      while (!done) await timers.advanceAsync(50);
+      return running;
+    }
+
+    /** A lamp reporting, well after any settle window of our own write. */
+    async function report(id: string, capability: string, value: unknown, afterMs = 5_000) {
+      await timers.advanceAsync(afterMs);
+      const listener = listeners.get(`${id}:${capability}`);
+      assert.ok(listener, `${id} should be watched for ${capability}`);
+      listener(value);
+    }
+
+    const lampsWritten = () => [...new Set(written.map(w => w.id))].sort();
+    return { writer, fire, report, timers, lampsWritten, logs };
+  }
+
+  const SPEC = { kind: 'zone', zoneId: 'z1', includeSubzones: true } as const;
+
+  test('a lamp dimmed by hand is left alone by the next run; the others are still set', async () => {
+    const { writer, fire, report, lampsWritten } = rig(['a', 'b']);
+    await fire();
+    assert.deepEqual(lampsWritten(), ['a', 'b']);
+
+    await report('a', 'dim', 0.8);
+    // A new value from the source, so lamp b has something to be written.
+    const result = await fire();
+    await writer.destroy();
+
+    assert.deepEqual(lampsWritten().filter(id => id === 'a'), [], 'lamp a was changed by hand');
+    assert.equal(result.held, 1);
+  });
+
+  test('and when every lamp that is on was changed by hand, the run writes nothing and says why', async () => {
+    const { writer, fire, report, lampsWritten } = rig(['a']);
+    await fire();
+    await report('a', 'light_temperature', 0.2);
+
+    const result = await fire();
+    await writer.destroy();
+
+    assert.deepEqual(lampsWritten(), []);
+    assert.match(result.refused ?? '', /changed by hand/);
+  });
+
+  test('a colour picked by hand on a lamp the card only gave a white still counts', async () => {
+    // The card never wrote `light_hue`, so there is no value to compare with;
+    // any change the cache calls external is a person.
+    const { writer, fire, report } = rig(['a']);
+    await fire();
+    await report('a', 'light_hue', 0.6);
+
+    const result = await fire();
+    await writer.destroy();
+    assert.match(result.refused ?? '', /changed by hand/);
+  });
+
+  test('the echo of our own write, and a bridge rounding it, are not a person', async () => {
+    const { writer, fire, report, timers } = rig(['a']);
+    await fire();
+    await report('a', 'dim', 0.26);
+    await report('a', 'dim', 0.25);
+    timers.advance(1);
+
+    assert.deepEqual(writer.heldLamps(), []);
+    await writer.destroy();
+  });
+
+  test('a report inside our own write\'s settle window is not a person', async () => {
+    const { writer, fire, report } = rig(['a']);
+    await fire();
+    // A second after the burst: the lamp is still on its way to the write we
+    // just sent, and a Hue transition reports where it is on the way.
+    await report('a', 'dim', 0.4, 1_000);
+    assert.deepEqual(writer.heldLamps(), []);
+
+    // The same report five seconds later is a person.
+    await report('a', 'dim', 0.8);
+    assert.deepEqual(writer.heldLamps(), ['a']);
+    await writer.destroy();
+  });
+
+  test('switching the lamp off ends it: the next run sets it again', async () => {
+    const { writer, fire, report, lampsWritten } = rig(['a']);
+    await fire();
+    await report('a', 'dim', 0.8);
+    await report('a', 'onoff', false);
+    await report('a', 'onoff', true);
+
+    await fire();
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['a']);
+  });
+
+  test('and so do four hours, counted from the change', async () => {
+    const { writer, fire, report, timers, lampsWritten } = rig(['a']);
+    await fire();
+    await report('a', 'dim', 0.8);
+    // Restating the change does not push the deadline out.
+    await timers.advanceAsync(3 * 60 * 60 * 1000);
+    await report('a', 'dim', 0.7);
+    await timers.advanceAsync(60 * 60 * 1000);
+
+    await fire();
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['a']);
+  });
+
+  test('"even if changed by hand" sets the lamp, and ends the record for the next run', async () => {
+    const { writer, fire, report, lampsWritten } = rig(['a']);
+    await fire();
+    await report('a', 'dim', 0.8);
+
+    const overruled = await fire('overrule');
+    assert.deepEqual(lampsWritten(), ['a']);
+    assert.equal(overruled.held, undefined);
+
+    await report('a', 'dim', 0.8);
+    // That was a fresh change by hand after the overrule, so it holds again.
+    const after = await fire();
+    await writer.destroy();
+    assert.match(after.refused ?? '', /changed by hand/);
+  });
+
+  test('a card with no value for the choice — every card built before 1.1.0 — respects', () => {
+    assert.equal(manualChoiceOf(undefined), 'respect');
+    assert.equal(manualChoiceOf(''), 'respect');
+    assert.equal(manualChoiceOf('respect'), 'respect');
+    assert.equal(manualChoiceOf('overrule'), 'overrule');
   });
 });

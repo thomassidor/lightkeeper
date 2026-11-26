@@ -28,7 +28,7 @@ import { messageOf } from './lib/support/homey-errors';
 import { markPhase, sampleHeap } from './lib/support/heap-report';
 import { timezoneOf } from './lib/time/local-clock';
 import { FlowLightWriter } from './lib/flow/light-writer';
-import { isPowerChoice, planSetLights } from './lib/flow/set-lights';
+import { isPowerChoice, manualChoiceOf, planSetLights } from './lib/flow/set-lights';
 import { resolveSources, sourceRegistryOver, type SourceRegistry } from './lib/outputs/lightkeeper-settings';
 import { lightChoices, matching, parseTargetChoice, sourceChoices } from './lib/flow/flow-arguments';
 import { isDarkEnough } from './lib/flow/darkness-condition';
@@ -467,12 +467,17 @@ const LightkeeperAppImpl = class LightkeeperApp extends Homey.App {
         this.sourceRegistry(), args?.colour?.id, args?.brightness?.id,
       );
 
-      const result = await this.lights.apply(spec, planSetLights(sources, power), power);
+      // Absent on every card built before 1.1.0, and absent means respect: see
+      // `ManualChoice` for why the gap cannot mean the old behaviour.
+      const manual = manualChoiceOf(args?.manual);
+
+      const result = await this.lights.apply(spec, planSetLights(sources, power), power, manual);
       if (result.refused) {
         this.log(`Ignoring set_lights: ${result.refused}`);
         return false;
       }
-      this.log(`set_lights: ${result.writes} write(s), ${result.skipped} skipped`);
+      this.log(`set_lights: ${result.writes} write(s), ${result.skipped} skipped`
+        + (result.held ? `, ${result.held} left alone after a change by hand` : ''));
       return true;
     });
   }

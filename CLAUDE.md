@@ -1266,6 +1266,16 @@ Load-bearing product guarantees, not implementation details:
   `ScheduleRuntime.apply()` does: the catalogue is cached, so a lamp switched off by hand a minute
   ago can still read as on. There is deliberately no third "leave the switch alone" option — it
   would be the same behaviour under a name that promised something it could not do.
+- **The `set_lights` card never undoes a change made by hand, unless the card says so.** After
+  the card sets a lamp, `FlowLightWriter` watches it. A change nobody here wrote (judged by the
+  cache's own `overrideSuppression()`, then within `OVERRIDE_TOLERANCE` of what the card sent) holds
+  that lamp back until either edge of `onoff`, or `OVERRIDE_EXPIRY_MS` from the FIRST report. A
+  motion Flow is why: a Hue sensor restates motion every few seconds, and without this a household
+  disabled the Flow to get its room back (Activity Room, 26 November 2026). The card's
+  `manual: 'overrule'` is the way past, and ends the record. **An absent argument means `respect`**
+  (`manualChoiceOf`), because every card built before 1.1.0 has none and those were the cards
+  overwriting people. The record is in memory and only covers lamps the card has set, and both
+  limits fail towards the card doing what it was asked.
 - **A Flow card whose source device is gone writes nothing at all.** `planSetLights` refuses the
   whole pass and names the id. Half a set of settings — the right brightness in last week's colour —
   is what an untrusted Flow argument can produce and nothing would report. Same rule as the bridge
