@@ -1273,7 +1273,7 @@ Load-bearing product guarantees, not implementation details:
   motion Flow is why: a Hue sensor restates motion every few seconds, and without this a household
   disabled the Flow to get its room back (Activity Room, 26 November 2026). The card's
   `manual: 'overrule'` is the way past, and ends the record. **An absent argument means `respect`**
-  (`manualChoiceOf`), because every card built before 1.1.0 has none and those were the cards
+  (`manualChoiceOf`), because every card built before 1.1.1 has none and those were the cards
   overwriting people. The record is in memory and only covers lamps the card has set, and both
   limits fail towards the card doing what it was asked.
 - **A Flow card whose source device is gone writes nothing at all.** `planSetLights` refuses the

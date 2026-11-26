@@ -87,9 +87,11 @@ came on* in a schedule's Settings, off by default. The suite drives it against s
 with a fake clock: resends at 20 s, 1 min and 3 min, a lamp seen on once is never resent, a give-up
 goes to `partial`, and an off boundary, a plan change and `stop()` all leave nothing armed. What it
 cannot see is a real lamp missing a real boundary, and a person at the wall switch. Those are these
-four lines, on one `[verify]` schedule pointed at one lamp you can unplug. The same release changes
-the *Set lights the Lightkeeper way* card to leave a light changed by hand alone; T212-T214 are its
-three lines.
+four lines, on one `[verify]` schedule pointed at one lamp you can unplug.
+
+**1.1.1 — the *Set lights the Lightkeeper way* card leaves a light changed by hand alone.** One new
+optional card argument, and an absent value means the new behaviour. T212-T214 are its three lines,
+listed below the 1.1.0 block.
 
 ### 1.1.0 — Check that lights came on
 
@@ -110,7 +112,7 @@ three lines.
       at the last block", diagnostics lists it under *Worth a look*, and no further write reaches
       it. Pausing the schedule and resuming it clears the tile.
 
-### 1.1.0 — The *Set lights* card leaves a light changed by hand alone
+### 1.1.1 — The *Set lights* card leaves a light changed by hand alone
 
 Run by hand, on a Flow of your own: the suite fires reports through fakes, and what it cannot see is
 how a real lamp reports a change made in the vendor app, and whether a card built before the new

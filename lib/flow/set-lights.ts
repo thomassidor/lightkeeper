@@ -111,7 +111,7 @@ export function eligibleTargets(
  * last set it.
  *
  * `respect` is the default, and an ABSENT argument means it too: the argument
- * arrived in 1.1.0, so every card a household built before that carries no
+ * arrived in 1.1.1, so every card a household built before that carries no
  * value for it at all. Those cards were exactly the ones overwriting people —
  * a motion Flow re-firing every few seconds put a room back where the card
  * wanted it each time somebody reached for the Hue app, until the household
