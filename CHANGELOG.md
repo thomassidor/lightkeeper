@@ -7,6 +7,31 @@ already added working as you set it up. Anything that would need Homey's **Repai
 adding a device again, or losing a setting you chose arrives only as a new major version, and its
 entry here says exactly what. [More in the FAQ](FAQ.md#is-this-finished).
 
+## 1.1.2
+
+**The "Set lights the Lightkeeper way" card stops turning a light back down while you turn it up.**
+Reported from the same room as 1.1.1: once that was installed and running, the card still put the
+lights back. Insights and the Flow itself (28 November) showed why, and each of these was enough on
+its own:
+
+- **The room's "Cieling Lamp" is a Homey group of three Hue spots**, and the card wrote and watched
+  the group. A spot turned up in the Hue app reports on the spot. A group is now expanded into the
+  lamps in it, so each spot is watched, and one spot turned up does not stop the other two
+  following. A room chosen as a zone, which offers the group and its spots, writes each spot once.
+- **The card rewrote every lamp on every run**, values unchanged. Each write opens the cache's 3 s
+  settle window, in which a person reads as our echo, and a motion Flow re-firing a few times a
+  minute held it open much of the time. A lamp already showing everything the card would send is
+  now left out of the burst. That is decided per device, so `light_mode` still goes with the value
+  it enables.
+- **One report set aside was final.** A change inside a settle window, or as the first report after
+  the card switched a lamp on (which `POWER_RESTORE_MS` forgives for 15 s, exactly when somebody
+  walking into a dim room reaches for the dimmer), was never looked at again. The next run's live
+  read made it the baseline and wrote over it. Each run now checks first: a lamp **seen** holding
+  the card's value that now shows something else was moved by somebody. The one exception is a
+  lamp back where it stood before the card wrote, which is the lamp restoring or ignoring us. That
+  exception has a cost: a person who sets a lamp back exactly where it started, within those
+  seconds, gets it set once more. Their next change is seen as it happens.
+
 ## 1.1.1
 
 **The "Set lights the Lightkeeper way" card leaves a light changed by hand alone.** Reported from
@@ -30,7 +55,6 @@ seconds. The household's only way out was disabling the Flow.
   no device owns. **Its limits** are both the right way round: only a change made after the card has
   set a lamp is seen, and the record is in memory, so the first run after a restart sets the lamps
   as before.
-
 ## 1.1.0
 
 **A light schedule can check that its lights came on.** New in the schedule's Settings: **Check

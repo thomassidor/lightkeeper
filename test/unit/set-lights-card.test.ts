@@ -702,3 +702,248 @@ describe('the card leaves a light changed by hand alone', () => {
     assert.equal(manualChoiceOf('overrule'), 'overrule');
   });
 });
+
+describe('the card still sees a change by hand that no report delivered', () => {
+  /**
+   * The same room two days on (28 November 2026): 1.1.1 was installed, and the
+   * card still turned the lights down while somebody turned them up. Three
+   * gaps, one test group each — the card rewrote unchanged lamps on every run
+   * and so held its own settle window open; a change set aside inside one of
+   * the cache's windows was never looked at again, because the next run's live
+   * read made it the baseline; and the room's "Cieling Lamp" is a Homey GROUP,
+   * which the card wrote and watched in place of the three spots in it.
+   *
+   * These lamps behave like lamps: a write moves the live value and echoes
+   * 250 ms later, and a hand can move one with or without a report.
+   */
+  type Listener = (value: unknown) => void;
+  const ECHO_MS = 250;
+
+  function rig(
+    lamps: Record<string, { on: boolean; dim: number }>,
+    groups: Record<string, string[]> = {},
+  ) {
+    const timers = new FakeTimers();
+    const written: Array<{ id: string; capability: string; value: unknown }> = [];
+    const listeners = new Map<string, Listener>();
+    const live = new Map<string, Record<string, unknown>>();
+
+    const lamp = (id: string, values: Record<string, unknown>, groupMembers?: string[]): CatalogDevice => {
+      live.set(id, { ...values });
+      return {
+        id, name: id, class: 'light', virtualClass: null, zone: 'z1', zoneName: 'Activity room',
+        driverId: groupMembers ? 'homey:virtualdrivergroup:driver' : null,
+        ownerUri: null, ownerName: 'Test', available: true,
+        capabilities: ['onoff', 'dim', 'light_temperature'],
+        capabilitiesObj: {
+          onoff: { value: values.onoff },
+          dim: { value: values.dim, min: 0, max: 1, decimals: 2 },
+          light_temperature: { value: values.light_temperature, min: 0, max: 1, decimals: 2 },
+        },
+        ...(groupMembers ? { groupMembers } : {}),
+      };
+    };
+    const devices: CatalogDevice[] = [
+      ...Object.entries(lamps).map(([id, s]) => lamp(id, { onoff: s.on, dim: s.dim, light_temperature: 0.5 })),
+      ...Object.entries(groups).map(([id, members]) =>
+        lamp(id, { onoff: true, dim: 0.5, light_temperature: 0.5 }, members)),
+    ];
+
+    const fireListener = (id: string, capability: string, value: unknown) =>
+      listeners.get(`${id}:${capability}`)?.(value);
+
+    const handles = new Map(devices.map(device => [device.id, {
+      get capabilitiesObj() {
+        const values = live.get(device.id)!;
+        return Object.fromEntries(Object.entries(values).map(([k, v]) => [k, { value: v }]));
+      },
+      async setCapabilityValue({ capabilityId, value }: any) {
+        written.push({ id: device.id, capability: capabilityId, value });
+        live.get(device.id)![capabilityId] = value;
+        timers.setTimeout(() => fireListener(device.id, capabilityId, value), ECHO_MS);
+      },
+      makeCapabilityInstance: (capability: string, listener: Listener) => {
+        listeners.set(`${device.id}:${capability}`, listener);
+        return { destroy: () => listeners.delete(`${device.id}:${capability}`) };
+      },
+    }]));
+    const catalog = {
+      device: async (id: string) => devices.find(d => d.id === id),
+      devicesInZone: async () => devices,
+      lightsInZone: zoneLights(async () => devices),
+      isOwnDevice: ownsNothing,
+    } as unknown as DeviceCatalog;
+    const api = {
+      async read() { return { devices: { getDevice: async ({ id }: any) => handles.get(id) } }; },
+      track: (unsubscribe: Unsubscribe) => unsubscribe,
+    } as unknown as HomeyApiService;
+    const writer = new FlowLightWriter({ api, catalog, log: () => {}, timers });
+
+    /** One card run, "switch them on", and the echoes it provokes delivered. */
+    async function fire(spec: { kind: 'devices'; deviceIds: string[] } | typeof ZONE, brightness = 0.26) {
+      written.length = 0;
+      const plan = planSetLights({
+        colour: curve({ [VALUE_CAPABILITIES.temperature]: 0.86 }),
+        brightness: source({ [VALUE_CAPABILITIES.brightness]: brightness }),
+        missing: [],
+      }, 'on');
+      let done = false;
+      const running = writer.apply(spec, plan, 'on').finally(() => { done = true; });
+      while (!done) await timers.advanceAsync(50);
+      await timers.advanceAsync(ECHO_MS * 2);
+      return running;
+    }
+
+    /** Somebody moves a lamp. `report: false` is a change no listener heard. */
+    function hand(id: string, capability: string, value: unknown, { report = true } = {}) {
+      live.get(id)![capability] = value;
+      if (report) fireListener(id, capability, value);
+    }
+
+    /** The lamp itself says something, as a Hue bulb does seconds after coming on. */
+    const lampSays = (id: string, capability: string, value: unknown) => hand(id, capability, value);
+
+    const lampsWritten = () => [...new Set(written.map(w => w.id))].sort();
+    return { writer, fire, hand, lampSays, timers, written, lampsWritten, live };
+  }
+
+  const ZONE = { kind: 'zone', zoneId: 'z1', includeSubzones: true } as const;
+  const lamps = (...ids: string[]) => ({ kind: 'devices' as const, deviceIds: ids });
+
+  test('a run that would change nothing writes nothing', async () => {
+    // Every write opens a settle window in which a person reads as our echo,
+    // so rewriting unchanged values on every motion report kept the card blind.
+    const { writer, fire, written, timers } = rig({ a: { on: true, dim: 0.5 } });
+    const first = await fire(lamps('a'));
+    assert.ok(first.writes > 0);
+
+    await timers.advanceAsync(10_000);
+    const second = await fire(lamps('a'));
+    await writer.destroy();
+
+    assert.deepEqual(written, []);
+    assert.equal(second.writes, 0);
+    assert.equal(second.unchanged, 1);
+    assert.equal(second.refused, undefined, 'the lights are where the card wants them: that is success');
+  });
+
+  test('a lamp already right on the first run is watched all the same', async () => {
+    const { writer, fire, hand, timers, lampsWritten } = rig({ a: { on: true, dim: 0.26 } });
+    // The temperature differs, so the lamp is written whole the first time...
+    await fire(lamps('a'));
+    await timers.advanceAsync(10_000);
+    // ...and now matches, so it is left out — and a hand on it still counts.
+    await fire(lamps('a'));
+    await timers.advanceAsync(10_000);
+    hand('a', 'dim', 0.8);
+
+    await timers.advanceAsync(10_000);
+    const result = await fire(lamps('a'), 0.2);
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), []);
+    assert.match(result.refused ?? '', /changed by hand/);
+  });
+
+  test('turned up seconds after motion switched it on: caught on the next run', async () => {
+    // The commonest gesture in the room. The report lands inside the cache's
+    // power-settle window — or is the first report after power-on, which it
+    // forgives for fifteen seconds — and is set aside. Before, the next run's
+    // live read made 0.8 the baseline and wrote 0.26 straight over it.
+    const { writer, fire, hand, timers, lampsWritten, live } = rig({ a: { on: false, dim: 0.26 } });
+    await fire(lamps('a'));
+    assert.equal(live.get('a')!.onoff, true);
+
+    await timers.advanceAsync(1_500);
+    hand('a', 'dim', 0.8);
+    assert.deepEqual(writer.heldLamps(), [], 'set aside inside the window, as the runtimes do');
+
+    await timers.advanceAsync(20_000);
+    const result = await fire(lamps('a'));
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), []);
+    assert.equal(live.get('a')!.dim, 0.8);
+    assert.match(result.refused ?? '', /changed by hand/);
+  });
+
+  test('a change no report delivered is caught on the next run', async () => {
+    const { writer, fire, hand, timers, lampsWritten } = rig({ a: { on: true, dim: 0.5 }, b: { on: true, dim: 0.5 } });
+    await fire(lamps('a', 'b'));
+    await timers.advanceAsync(10_000);
+    hand('a', 'dim', 0.8, { report: false });
+
+    await timers.advanceAsync(10_000);
+    // A new brightness, so lamp b has something to be written.
+    const result = await fire(lamps('a', 'b'), 0.2);
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['b']);
+    assert.equal(result.held, 1);
+  });
+
+  test('a lamp that restored its own level after coming on is set again, not left alone', async () => {
+    // Measured on the reference Homey: a Hue bulb reports the level it was
+    // left at seconds after coming on. That is the lamp, not a person.
+    const { writer, fire, lampSays, timers, lampsWritten } = rig({ a: { on: false, dim: 0.6 } });
+    await fire(lamps('a'));
+    await timers.advanceAsync(4_400);
+    lampSays('a', 'dim', 0.6);
+
+    await timers.advanceAsync(20_000);
+    await fire(lamps('a'));
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['a']);
+  });
+
+  test('a lamp switched off forgets what it was seen holding', async () => {
+    // Switched off and back on at the wall: it comes on at its own level, and
+    // that is the lamp's power-on, not a hand.
+    const { writer, fire, hand, lampSays, timers, lampsWritten } = rig({ a: { on: true, dim: 0.5 } });
+    await fire(lamps('a'));
+    await timers.advanceAsync(10_000);
+    hand('a', 'onoff', false);
+    await timers.advanceAsync(10_000);
+    hand('a', 'onoff', true);
+    lampSays('a', 'dim', 1);
+
+    await timers.advanceAsync(20_000);
+    await fire(lamps('a'));
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['a']);
+  });
+
+  test('a Homey group is written and watched as the lamps in it', async () => {
+    const { writer, fire, hand, timers, lampsWritten } = rig(
+      { s1: { on: true, dim: 0.5 }, s2: { on: true, dim: 0.5 } },
+      { ceiling: ['s1', 's2'] },
+    );
+    await fire(lamps('ceiling'));
+    assert.deepEqual(lampsWritten(), ['s1', 's2'], 'the spots, never the group itself');
+
+    await timers.advanceAsync(10_000);
+    // Turned up in the Hue app: the report is the SPOT's.
+    hand('s1', 'dim', 0.8);
+
+    await timers.advanceAsync(10_000);
+    const result = await fire(lamps('ceiling'), 0.2);
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['s2'], 'one spot turned up does not stop the other following');
+    assert.equal(result.held, 1);
+  });
+
+  test('a room that offers the group AND its spots writes each spot once', async () => {
+    const { writer, fire, written } = rig(
+      { s1: { on: true, dim: 0.5 }, s2: { on: true, dim: 0.5 } },
+      { ceiling: ['s1', 's2'] },
+    );
+    await fire(ZONE);
+    await writer.destroy();
+    const dims = written.filter(w => w.capability === 'dim').map(w => w.id).sort();
+    assert.deepEqual(dims, ['s1', 's2']);
+  });
+
+  test('a group whose members are all gone is written as itself', async () => {
+    const { writer, fire, lampsWritten } = rig({}, { ceiling: ['gone-1', 'gone-2'] });
+    await fire(lamps('ceiling'));
+    await writer.destroy();
+    assert.deepEqual(lampsWritten(), ['ceiling']);
+  });
+});

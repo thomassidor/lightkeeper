@@ -1276,6 +1276,13 @@ Load-bearing product guarantees, not implementation details:
   (`manualChoiceOf`), because every card built before 1.1.1 has none and those were the cards
   overwriting people. The record is in memory and only covers lamps the card has set, and both
   limits fail towards the card doing what it was asked.
+  **Reports alone were not enough** (same room, 28 November), and three rules in
+  `light-writer.ts` hold the property up now. A Homey group is expanded into its members, because
+  a hand on a spot reports on the spot. A lamp already showing everything the card would send is
+  not rewritten (per device), because every write reopens the settle window that hides a person.
+  And each run compares the live read with what the lamp was SEEN holding (`noticeMissedChanges`)
+  before that read becomes the baseline, so a report the cache set aside is not lost. Remove any
+  one of the three and the card overwrites people again.
 - **A Flow card whose source device is gone writes nothing at all.** `planSetLights` refuses the
   whole pass and names the id. Half a set of settings — the right brightness in last week's colour —
   is what an untrusted Flow argument can produce and nothing would report. Same rule as the bridge
