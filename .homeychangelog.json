@@ -1,4 +1,19 @@
 {
+  "1.1.2": {
+    "en": "The “Set lights the Lightkeeper way” Flow card now also leaves alone a light you turned up right after it switched the light on, and treats a Homey group as the lights in it, so turning up one light in a group no longer gets undone.",
+    "nl": "De Flow-kaart “Lampen instellen op de Lightkeeper-manier” laat nu ook een lamp met rust die je feller zet vlak nadat de kaart hem aanzette, en behandelt een Homey-groep als de lampen erin. Eén lamp in een groep feller zetten wordt dus niet meer teruggedraaid.",
+    "de": "Die Flow-Karte „Lichter auf die Lightkeeper-Art einstellen“ lässt jetzt auch ein Licht in Ruhe, das du direkt nach dem Einschalten durch die Karte heller stellst, und behandelt eine Homey-Gruppe als die Lichter darin. Ein einzelnes Licht in einer Gruppe heller zu stellen wird also nicht mehr rückgängig gemacht.",
+    "fr": "La carte Flow « Régler les lumières à la façon Lightkeeper » laisse désormais aussi tranquille une lumière que vous avez augmentée juste après qu’elle l’a allumée, et traite un groupe Homey comme les lumières qu’il contient : augmenter une lumière d’un groupe n’est plus annulé.",
+    "it": "La scheda Flow “Imposta le luci alla maniera di Lightkeeper” ora lascia stare anche una luce che hai alzato subito dopo che la scheda l’ha accesa, e tratta un gruppo Homey come le luci che contiene: alzare una luce di un gruppo non viene più annullato.",
+    "sv": "Flow-kortet ”Ställ in lamporna på Lightkeepers sätt” låter nu också en lampa vara som du skruvar upp direkt efter att kortet tände den, och behandlar en Homey-grupp som lamporna i den. Att skruva upp en lampa i en grupp ändras alltså inte längre tillbaka.",
+    "no": "Flow-kortet «Still inn lys på Lightkeeper-måten» lar nå også et lys være som du skrur opp rett etter at kortet slo det på, og behandler en Homey-gruppe som lysene i den. Å skru opp ett lys i en gruppe blir altså ikke lenger endret tilbake.",
+    "es": "La tarjeta de Flow «Ajustar las luces al estilo Lightkeeper» ahora tampoco toca una luz que subiste justo después de que la encendiera, y trata un grupo de Homey como las luces que contiene, así que subir una luz de un grupo ya no se deshace.",
+    "da": "Flow-kortet »Indstil lys på Lightkeeper-måden« lader nu også et lys være, som du skruer op lige efter, at kortet tændte det, og behandler en Homey-gruppe som lysene i den. At skrue op for ét lys i en gruppe bliver altså ikke længere ændret tilbage.",
+    "ru": "Карточка Flow «Настроить свет по правилам Lightkeeper» теперь не трогает и светильник, который вы сделали ярче сразу после того, как она его включила, а группу Homey считает светильниками, из которых она состоит. Поэтому яркость одного светильника в группе больше не возвращается обратно.",
+    "pl": "Karta Flow „Ustaw światła według Lightkeeper” nie rusza teraz także światła rozjaśnionego zaraz po tym, jak je włączyła, a grupę Homey traktuje jak światła, które do niej należą. Rozjaśnienie jednego światła w grupie nie jest już cofane.",
+    "ko": "“Lightkeeper 방식으로 조명 설정” Flow 카드가 켠 직후에 밝기를 올린 조명도 이제 그대로 둬요. Homey 그룹은 그 안의 조명들로 다루기 때문에, 그룹 안의 조명 하나를 밝게 해도 더 이상 되돌려지지 않아요.",
+    "ar": "أصبحت بطاقة التدفق «ضبط الأضواء بطريقة Lightkeeper» تترك أيضًا الضوء الذي رفعت سطوعه مباشرةً بعد أن شغّلته، وتعامل مجموعة Homey على أنها الأضواء التي فيها، فلم يعد رفع سطوع ضوء واحد في مجموعة يُلغى."
+  },
   "1.1.1": {
     "en": "The “Set lights the Lightkeeper way” Flow card no longer undoes a light you changed by hand: it leaves that light alone until it is switched off, or for four hours. Choose “Set them even if changed by hand” on the card for a Flow that should always win.",
     "nl": "De Flow-kaart “Lampen instellen op de Lightkeeper-manier” draait een lamp die je met de hand hebt aangepast niet meer terug: hij laat die lamp met rust tot hij uit wordt gezet, of vier uur lang. Kies “Ook instellen als ze met de hand zijn aangepast” op de kaart voor een Flow die altijd moet winnen.",

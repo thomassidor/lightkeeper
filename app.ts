@@ -477,6 +477,7 @@ const LightkeeperAppImpl = class LightkeeperApp extends Homey.App {
         return false;
       }
       this.log(`set_lights: ${result.writes} write(s), ${result.skipped} skipped`
+        + (result.unchanged ? `, ${result.unchanged} already set` : '')
         + (result.held ? `, ${result.held} left alone after a change by hand` : ''));
       return true;
     });

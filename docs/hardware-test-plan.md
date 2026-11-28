@@ -93,6 +93,9 @@ four lines, on one `[verify]` schedule pointed at one lamp you can unplug.
 optional card argument, and an absent value means the new behaviour. T212-T214 are its three lines,
 listed below the 1.1.0 block.
 
+**1.1.2 — the same card, made to see what 1.1.1 missed.** No new setting. T215-T217 are run in the
+room that reported it, with its own motion Flow, and are listed below the 1.1.1 block.
+
 ### 1.1.0 — Check that lights came on
 
 - [x] **T208** **Off by default, and an existing schedule is unchanged.** After the install, every
@@ -127,6 +130,23 @@ argument existed still runs.
       It is set again.
 - [ ] **T214** **Overrule wins.** Copy the Flow, choose *Set them even if changed by hand*, dim a
       lamp by hand and run the copy. The lamp is set, and the original motion Flow then sets it too.
+
+### 1.1.2 — The *Set lights* card sees what 1.1.1 missed
+
+Run by hand, in a room whose motion Flow uses the card on a Homey GROUP and on single lamps. The
+suite drives lamps that obey and echo; what it cannot see is a Hue bulb's own timing after power-on,
+and how quickly a person reaches for the dimmer.
+
+- [ ] **T215** **Turned up straight after motion.** With the room's lights off, walk in. As soon as
+      the card has switched them on, turn one lamp up in the Hue app within ten seconds. Keep
+      moving so motion fires again. The lamp stays up, and the app log reads `found on the next
+      run` for it.
+- [ ] **T216** **One spot of a group.** Turn up one spot of the group the card names, in the Hue
+      app. Trigger motion again. That spot stays up and the other spots are still set. The app log
+      names the spot's id, never the group's.
+- [ ] **T217** **Nothing to change, nothing written.** Leave the room alone and let motion fire
+      twice in a minute. The second run's log reads `0 write(s)` with `already set`, and no lamp
+      flickers.
 
 **1.0.0 — out of early access, the install, and the brightness scale gone.** Beyond the fixes in its
 changelog, 1.0.0 is 0.6.6's code with updated development tools and one product change: every
