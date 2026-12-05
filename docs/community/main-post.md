@@ -6,9 +6,9 @@ Use this thread for questions, bugs and ideas.
 
 **Lightkeeper makes your lights and remotes smarter, without you building any Flows.**
 
-[App Store](https://homey.app/a/com.thomassidor.lightkeeper/) · [GitHub](https://github.com/thomassidor/lightkeeper) · [FAQ](https://github.com/thomassidor/lightkeeper/blob/main/FAQ.md) · [Issues](https://github.com/thomassidor/lightkeeper/issues)
+## :point_right: [Get Lightkeeper in the Homey App Store](https://homey.app/a/com.thomassidor.lightkeeper/)
 
-**Version 1.1.2.** Updates won't break a device you've set up. Only a major version could, and it would say so.
+[GitHub](https://github.com/thomassidor/lightkeeper) · [FAQ](https://github.com/thomassidor/lightkeeper/blob/main/FAQ.md) · [Issues](https://github.com/thomassidor/lightkeeper/issues)
 
 ### Five device types
 
