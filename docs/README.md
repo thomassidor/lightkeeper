@@ -17,6 +17,7 @@ Every document in this repository, and who it is for. None of `docs/` is bundled
 | [`../FAQ.md`](../FAQ.md) | Troubleshooting, the limits in full, what Repair fixes, and how to remove it |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | Every release in full. The README has the short version |
 | [`privacy.md`](privacy.md) | What the app reads, what it stores, what it never transmits, and for how long |
+| [`community/`](community) | The Homey Community thread's first post and release replies, with the images they link to |
 
 ## If you work on the app
 
