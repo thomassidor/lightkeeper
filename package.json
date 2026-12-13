@@ -30,6 +30,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:website": "node website/build.mjs",
+    "deploy:website": "node website/deploy.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
     "sync:views": "node scripts/sync-views.mjs",

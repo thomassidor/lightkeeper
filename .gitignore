@@ -61,3 +61,9 @@ __pycache__/
 
 # Present = build the seven-day evidence recorder in. See scripts/build.mjs.
 .dev-build
+
+# The website's built folder (`npm run build:website`), and where `npm run
+# deploy:website` reads the real address and deploy command: this public repo
+# names no host.
+/website/_site/
+/website/local.env

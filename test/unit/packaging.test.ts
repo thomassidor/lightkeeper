@@ -30,6 +30,8 @@ const NOT_PACKAGING_CONCERNS: Record<string, string> = {
   '/env.json': 'consumed by the CLI before packing',
   '/test/fixtures/raw/': 'under /test, which is already ignored wholesale',
   '/scripts/hardware-env.json': 'under /scripts, which is already ignored wholesale',
+  '/website/_site/': 'under /website, which is already ignored wholesale',
+  '/website/local.env': 'under /website, which is already ignored wholesale',
   '.claude/settings.local.json': 'editor/tooling config, not an artefact of this app',
   '.vscode/': 'editor config',
   '.idea/': 'editor config',

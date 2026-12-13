@@ -1,0 +1,30 @@
+# The website
+
+Lightkeeper's one-page website, published at its own address by `npm run deploy:website`. Not
+bundled into the app (`.homeyignore` keeps `/website` out).
+
+```sh
+npm run build:website            # website/_site, open index.html in a browser
+npm run deploy:website           # build for the real address, then run the deploy command
+npm run deploy:website -- --dry-run
+```
+
+- `index.html`, `site.css` and `images/` are the site. No generator: what is here is what is
+  published. English only.
+- **No script, no inline style, nothing from another site.** The host serves it under a strict
+  Content-Security-Policy; `test/unit/website.test.ts` fails if the page grows any of those, or
+  names a picture the built folder lacks.
+- **The pictures are web copies of the repo's own artwork**, made smaller once:
+  `banner.webp` and `social-preview.jpg` from `artwork/readme/banner.png`, `device-*.webp` from
+  `drivers/*/assets/images/large.png`, `screen-*.webp` from `docs/community/images/`, `mark.svg`
+  from `artwork/masters/logo-mark-master.svg`. When those change, re-export (Pillow: WebP q78-85,
+  devices at 400px) rather than pointing the page at the originals, which are ten times the size.
+- The address and the deploy command are not in this public repo. Put them in `website/local.env`
+  (gitignored) or the environment:
+
+  ```sh
+  LK_WEBSITE_URL=https://lightkeeper.example.com/
+  LK_WEBSITE_DEPLOY=node ../sitekeeper/bin/hostctl deploy lightkeeper.example.com --dir {dir}
+  ```
+
+  `{dir}` becomes the built folder.
