@@ -374,7 +374,7 @@ describe('the redacted report', () => {
     schema: 1,
     startedAt: '2026-09-03T19:30:00.000Z',
     finishedAt: '2026-09-03T19:45:00.000Z',
-    homey: { address: 'http://192.168.5.16', softwareVersion: '13.5.0-rc.4', id: 'homey-abc' },
+    homey: { address: 'http://192.168.1.20', softwareVersion: '13.5.0-rc.4', id: 'homey-abc' },
     environment: { node: 'v22.12.0', tz: 'Europe/Copenhagen', localTime: 'Thu Sep 03 2026 21:30' },
     lights: [
       {
@@ -403,7 +403,7 @@ describe('the redacted report', () => {
     const serialised = JSON.stringify(redacted);
     assert.ok(!serialised.includes('Marie-Louise'));
     assert.ok(!serialised.includes('Bedroom'));
-    assert.ok(!serialised.includes('192.168.5.16'));
+    assert.ok(!serialised.includes('192.168.1.20'));
     assert.ok(!serialised.includes('Europe/Copenhagen'));
   });
 
@@ -533,7 +533,7 @@ describe('the report describes its own coverage', () => {
     const raw = {
       schema: 1,
       startedAt: '2026-09-03T19:30:00.000Z',
-      homey: { address: 'http://192.168.5.16' },
+      homey: { address: 'http://192.168.1.20' },
       lights: [{
         ref: { id: 'device-1', name: 'Hallway', zoneId: 'zone-1', zoneName: 'Hall' },
         observations: [], findings: [], restore: { complete: true },
