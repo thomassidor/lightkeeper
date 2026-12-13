@@ -15,6 +15,9 @@ npm run deploy:website -- --dry-run
   serves it under a strict Content-Security-Policy and proxies `/_ek/*` on the site's own address
   to its first-party analytics; `test/unit/website.test.ts` fails if the page grows any other
   script, inline style or outside file, or names a picture the built folder lacks.
+- **The build adds what only the address can make**: absolute preview and canonical links, a
+  JSON-LD `SoftwareApplication` block (a data block, which the CSP does not block; its
+  `softwareVersion` is read from `app.json`), `robots.txt` and `sitemap.xml`.
 - **The pictures are web copies of the repo's own artwork**, made smaller once:
   `banner.webp` and `social-preview.jpg` from `artwork/readme/banner.png`, `device-*.webp` from
   `drivers/*/assets/images/large.png`, `screen-*.webp` from `docs/community/images/`, `mark.svg`

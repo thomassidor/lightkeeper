@@ -4,7 +4,8 @@
  * is in the built folder, and the page loads nothing from another site — no
  * inline script or style either, because the host serves it under a CSP of
  * `default-src 'self'` with no 'unsafe-inline'. Its one script is the host's
- * first-party analytics (/_ek/script.js, from the site's own address).
+ * first-party analytics (/_ek/script.js, from the site's own address); the built page adds one
+ * `application/ld+json` data block, which a browser does not run.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,6 +35,18 @@ describe('the website', () => {
       const built = readFileSync(join(out, 'index.html'), 'utf8');
       assert.match(built, /content="https:\/\/example\.com\/images\/social-preview\.jpg"/);
       assert.match(built, /<meta property="og:url" content="https:\/\/example\.com\/">/);
+
+      const scripts = [...built.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/gi)];
+      assert.deepEqual(scripts.map(m => m[1]), [' defer src="/_ek/script.js" data-outbound data-downloads', ' type="application/ld+json"']);
+      const ld = JSON.parse(scripts[1]![2]!);
+      const app = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
+      assert.equal(ld['@type'], 'SoftwareApplication');
+      assert.equal(ld.url, 'https://example.com/');
+      assert.equal(ld.image, 'https://example.com/images/social-preview.jpg');
+      assert.equal(ld.softwareVersion, app.version);
+
+      assert.equal(readFileSync(join(out, 'robots.txt'), 'utf8'), 'User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml\n');
+      assert.match(readFileSync(join(out, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/example\.com\/<\/loc>/);
     } finally {
       rmSync(out, { recursive: true, force: true });
     }
@@ -48,6 +61,11 @@ describe('the website', () => {
       assert.fail(`loads ${m[1]}`);
     assert.doesNotMatch(css, /url\("?https?:/);
     assert.doesNotMatch(css, /@import/);
+  });
+
+  test('every picture but the one beside the name says what it shows', () => {
+    const empty = [...html.matchAll(/<img\b[^>]*\salt=""[^>]*>/g)].map(m => /src="([^"]+)"/.exec(m[0])![1]);
+    assert.deepEqual(empty, ['images/favicon.svg']);
   });
 
   test('every outbound link is https', () => {
