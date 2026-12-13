@@ -369,6 +369,10 @@ artwork/                        NOT bundled. Every graphic's source, and its own
   export-assets.py              builds every shipped icon and image from those
   asset-spec.md                 the brief: what to draw, at what size, and why
   provenance.md                 where it came from, the rights register, the recorded gaps
+website/                        NOT bundled. The one-page website: index.html, site.css and
+                                web copies of the artwork, no script. `npm run deploy:website`
+                                builds it and runs the command in its gitignored local.env.
+                                website/README.md says how
 README.md  FAQ.md  CHANGELOG.md  CONTRIBUTING.md
                                 the four end-user / contributor documents, none bundled
 ```

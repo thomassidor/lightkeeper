@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightkeeper: easy control for the lights you already have</title>
+<meta name="description" content="A Homey Pro app. Control any lights from any remote, put them on a timer, let them follow the colour of the day, and let them dim as daylight comes up, without building a single Flow.">
+<meta name="theme-color" content="#2a1958">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<meta property="og:title" content="Lightkeeper for Homey Pro">
+<meta property="og:description" content="Easy control for the lights you already have. Remotes, schedules, the colour of the day and the light in the room, without building a single Flow.">
+<meta property="og:image" content="images/social-preview.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#">
+      <img src="images/favicon.svg" alt="" width="32" height="32">
+      <span>Lightkeeper</span>
+    </a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#devices">Devices</a>
+      <a href="#flows">Your own Flows</a>
+      <a href="#start">Get started</a>
+      <a href="https://github.com/thomassidor/lightkeeper/blob/main/FAQ.md">FAQ</a>
+    </nav>
+    <a class="button button-small" href="https://homey.app/a/com.thomassidor.lightkeeper/">Install</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">A Homey Pro app</p>
+    <h1>Easy control for the lights you already have.</h1>
+    <p class="lede">Control any lights from any remote, put them on a timer, let them follow the
+      colour of the day, and let them dim as daylight comes up. Without building a single Flow.</p>
+    <div class="actions">
+      <a class="button" href="https://homey.app/a/com.thomassidor.lightkeeper/">Get it in the Homey App Store</a>
+      <a class="button button-ghost" href="https://github.com/thomassidor/lightkeeper">Source on GitHub</a>
+    </div>
+    <p class="hero-note">Free. Runs on your Homey. Nothing leaves it.</p>
+  </div>
+</section>
+
+<section class="intro wrap">
+  <h2>Normally a remote drives a lamp through Flows.</h2>
+  <p>One per button, per lamp, per action, and every one of them yours to fix when the house
+    changes. Lightkeeper asks a few questions instead, one per screen, writes the Flows it needs,
+    and keeps them correct. Every setup has a <strong>Test</strong> button that drives your real
+    lights before you save.</p>
+</section>
+
+<section id="devices" class="devices">
+  <div class="wrap">
+    <p class="eyebrow">Five device types</p>
+    <h2>Add them like any Homey device.</h2>
+    <p class="section-lede"><strong>Devices → Add → Lightkeeper</strong>, pick a type, and answer
+      one question per screen. The last screen shows everything before it saves.</p>
+
+    <article class="device">
+      <div class="device-text">
+        <img class="device-mark" src="images/device-controller.webp" alt="" width="96" height="96">
+        <h3>Light Remote</h3>
+        <p>Turns a remote, switch or dial you have <strong>already paired</strong> into a
+          controller for the lights you choose. Say what each press, hold or turn does (on, off,
+          brighter, dimmer, warmer, cooler, a set brightness or a colour) for all the lights or
+          just some. A button can also turn lights on with the colour and brightness your other
+          Lightkeeper devices want right now.</p>
+        <p class="tag tag-key">Needs a Personal API Key, because it writes Flows</p>
+      </div>
+      <figure class="screen">
+        <img src="images/screen-controller-buttons.webp" alt="The buttons screen: each thing the remote can do, and the job it is given" width="542" height="480" loading="lazy">
+        <figcaption>What each button does</figcaption>
+      </figure>
+    </article>
+
+    <article class="device device-flip">
+      <div class="device-text">
+        <img class="device-mark" src="images/device-schedule.webp" alt="" width="96" height="96">
+        <h3>Light schedule</h3>
+        <p>Puts lights on a timer. Each <strong>block</strong> switches them on at a time, and off
+          after a number of minutes or at a second time, on the weekdays you tick, optionally with
+          a colour and brightness. Up to twelve blocks, one switch on the tile pauses them all, and
+          it can check that the lights really came on.</p>
+        <p class="tag tag-key">Needs a Personal API Key too</p>
+      </div>
+      <figure class="screen">
+        <img src="images/screen-schedule-blocks.webp" alt="The blocks screen: when the lights come on and go off, by weekday" width="542" height="592" loading="lazy">
+        <figcaption>When the lights are on</figcaption>
+      </figure>
+    </article>
+
+    <article class="device">
+      <div class="device-text">
+        <img class="device-mark" src="images/device-circadian.webp" alt="" width="96" height="96">
+        <h3>Circadian light</h3>
+        <p>Moves lights through the colours of the day. Set how warm <strong>morning</strong>,
+          <strong>midday</strong> and <strong>evening</strong> should be, and the boundaries follow
+          your own sunrise and sunset through the year. Brightness is optional.</p>
+        <p class="tag">No key, no Flows</p>
+      </div>
+      <figure class="screen">
+        <img src="images/screen-circadian-day.webp" alt="The day screen: morning, midday and evening warmth around sunrise and sunset" width="542" height="893" loading="lazy">
+        <figcaption>Colour through the day</figcaption>
+      </figure>
+    </article>
+
+    <article class="device device-flip">
+      <div class="device-text">
+        <img class="device-mark" src="images/device-curve.webp" alt="" width="96" height="96">
+        <h3>Colour Curve Light</h3>
+        <p>The detailed version: draw the day yourself as two to eight <strong>points</strong>,
+          each a time, a warmth or one of 34 colours, and optionally a brightness. White-only lamps
+          use the warmth, so every lamp follows the same day.</p>
+        <p class="tag">No key, no Flows</p>
+      </div>
+      <figure class="screen">
+        <img src="images/screen-curve-curve.webp" alt="The curve screen: points of colour and brightness across the day" width="542" height="706" loading="lazy">
+        <figcaption>Your own day</figcaption>
+      </figure>
+    </article>
+
+    <article class="device">
+      <div class="device-text">
+        <img class="device-mark" src="images/device-daylight.webp" alt="" width="96" height="96">
+        <h3>Room-sensing Light</h3>
+        <p>Sets brightness from how light the room already is, from <strong>a light sensor you
+          own</strong> or from <strong>how high the sun is</strong>. You choose the brightness for
+          a dark room and for a bright one; setup draws the sensor's last week so you can pick
+          sensible thresholds.</p>
+        <p class="tag">No key, no Flows</p>
+      </div>
+      <figure class="screen">
+        <img src="images/screen-daylight-response.webp" alt="The response screen: the sensor's last week behind the dark and bright thresholds" width="542" height="613" loading="lazy">
+        <figcaption>The sensor's last week</figcaption>
+      </figure>
+    </article>
+
+    <p class="devices-note">The last three adjust lights directly and never switch one on or off.
+      In each one's Settings you choose how it controls your lights (kept updated while they are
+      on, kept updated even while off, or not at all) and its <strong>Transition</strong>:
+      Gradual, Balanced or Quick.</p>
+  </div>
+</section>
+
+<section id="flows" class="wrap flows">
+  <p class="eyebrow">Optional</p>
+  <h2>Use Lightkeeper in your own Flows.</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Tags</h3>
+      <p>Every device shows what it wants the lights to be: brightness, colour temperature, colour,
+        how light it is outside. Each value is a Flow tag and an Insights graph.</p>
+    </div>
+    <div class="card">
+      <h3>Set lights the Lightkeeper way</h3>
+      <p>One card, one write: the colour from one Lightkeeper device, the brightness from another.
+        It switches lights on only if you ask it to, and leaves a light you changed by hand alone.</p>
+    </div>
+    <div class="card">
+      <h3>It is dark enough</h3>
+      <p>A condition that asks a Room-sensing Light, so you keep one threshold instead of two. When
+        it cannot tell, the answer is no.</p>
+    </div>
+  </div>
+</section>
+
+<section class="promises">
+  <div class="wrap">
+    <p class="eyebrow">What you can rely on</p>
+    <h2>Promises it keeps.</h2>
+    <ul class="promise-list">
+      <li><strong>A ramp stops after 10 seconds, always.</strong> "Button released" gets lost on
+        Zigbee, Matter and Thread, so a held-button ramp ends by itself.</li>
+      <li><strong>A Flow you have edited is never overwritten.</strong> The device asks for Repair
+        instead.</li>
+      <li><strong>Deleting a device deletes only the Flows it created.</strong> And a Flow you have
+        moved stays where you put it.</li>
+      <li><strong>It never overrides what you just did.</strong> Change a lamp by hand and it is left
+        alone until it is switched off and on, or for four hours.</li>
+      <li><strong>An update keeps your setup working.</strong> From 1.0 Lightkeeper follows semantic
+        versioning: only a major version may ever ask anything of you.</li>
+      <li><strong>Nothing leaves your Homey.</strong> No telemetry, no cloud, no analytics.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="start" class="wrap start">
+  <p class="eyebrow">Get started</p>
+  <h2>Three steps.</h2>
+  <ol class="steps">
+    <li>
+      <h3>Install it</h3>
+      <p>From the <a href="https://homey.app/a/com.thomassidor.lightkeeper/">Homey App Store</a>,
+        on a Homey Pro (2023) or newer, firmware 12.9.0 or newer.</p>
+    </li>
+    <li>
+      <h3>Make a key, if you need one</h3>
+      <p>Only for a Light Remote or a light schedule, and only once. At
+        <a href="https://my.homey.app">my.homey.app</a>: Settings → API Keys → New API Key, tick
+        the <strong>Flow</strong> permissions, and paste it in when setup asks.
+        <a href="https://github.com/thomassidor/lightkeeper/blob/main/FAQ.md#why-does-it-need-a-personal-api-key">Why?</a></p>
+    </li>
+    <li>
+      <h3>Add a device</h3>
+      <p><strong>Devices → Add → Lightkeeper</strong>. Tell your Homey where it is, too: that is
+        where sunrise, sunset and the sun's height come from.</p>
+    </li>
+  </ol>
+  <p class="languages">In all thirteen languages Homey speaks.</p>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <img src="images/mark.svg" alt="" width="72" height="72">
+    <h2>Your lights, kept.</h2>
+    <div class="actions">
+      <a class="button" href="https://homey.app/a/com.thomassidor.lightkeeper/">Get it in the Homey App Store</a>
+      <a class="button button-ghost" href="https://community.homey.app/t/app-pro-lightkeeper/159938">Community thread</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <nav aria-label="Links">
+      <a href="https://github.com/thomassidor/lightkeeper">GitHub</a>
+      <a href="https://github.com/thomassidor/lightkeeper/blob/main/FAQ.md">FAQ</a>
+      <a href="https://github.com/thomassidor/lightkeeper/issues">Report a problem</a>
+      <a href="https://github.com/thomassidor/lightkeeper/blob/main/docs/privacy.md">Privacy</a>
+      <a href="https://github.com/thomassidor/lightkeeper/blob/main/CHANGELOG.md">Changelog</a>
+    </nav>
+    <p>Built with AI (Claude) and tested on real hardware by a human.
+      <a href="https://github.com/thomassidor/lightkeeper/blob/main/LICENSE">MIT</a> © Thomas René Sidor.
+      Not affiliated with Athom; Homey is their trademark.</p>
+  </div>
+</footer>
+
+</body>
+</html>
