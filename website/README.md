@@ -11,9 +11,10 @@ npm run deploy:website -- --dry-run
 
 - `index.html`, `site.css` and `images/` are the site. No generator: what is here is what is
   published. English only.
-- **No script, no inline style, nothing from another site.** The host serves it under a strict
-  Content-Security-Policy; `test/unit/website.test.ts` fails if the page grows any of those, or
-  names a picture the built folder lacks.
+- **No script but the analytics tag, no inline style, nothing from another site.** The host
+  serves it under a strict Content-Security-Policy and proxies `/_ek/*` on the site's own address
+  to its first-party analytics; `test/unit/website.test.ts` fails if the page grows any other
+  script, inline style or outside file, or names a picture the built folder lacks.
 - **The pictures are web copies of the repo's own artwork**, made smaller once:
   `banner.webp` and `social-preview.jpg` from `artwork/readme/banner.png`, `device-*.webp` from
   `drivers/*/assets/images/large.png`, `screen-*.webp` from `docs/community/images/`, `mark.svg`

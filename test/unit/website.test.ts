@@ -3,7 +3,8 @@
  * look in a browser would not catch: every file the page or its stylesheet names
  * is in the built folder, and the page loads nothing from another site — no
  * inline script or style either, because the host serves it under a CSP of
- * `default-src 'self'` with no 'unsafe-inline'.
+ * `default-src 'self'` with no 'unsafe-inline'. Its one script is the host's
+ * first-party analytics (/_ek/script.js, from the site's own address).
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,7 +40,8 @@ describe('the website', () => {
   });
 
   test('loads nothing from another site, and nothing inline', () => {
-    assert.doesNotMatch(html, /<script/i);
+    const scripts = [...html.matchAll(/<script\b[^>]*>[^]*?<\/script>/gi)].map(m => m[0]);
+    assert.deepEqual(scripts, ['<script defer src="/_ek/script.js" data-outbound data-downloads></script>']);
     assert.doesNotMatch(html, /\sstyle="/i);
     assert.doesNotMatch(html, /<style/i);
     for (const m of html.matchAll(/<(?:img|link)[^>]+(?:src|href)="(https?:[^"]+)"/g))
