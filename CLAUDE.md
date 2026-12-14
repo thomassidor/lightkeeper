@@ -581,7 +581,10 @@ Nothing else in the reference has been re-checked.
   Node 22 locally. A review once recommended downgrading to `3.17.3` purely on the strength of that
   field — **do not**, on that evidence alone: it swaps a version proven on real hardware for one
   that never has been.
-- **CI runs Node 22**, to stay near current firmware. The CLI is a devDependency at exactly
+- **CI runs Node 22 for the tests and Node 24 for the CLI.** Homey runs apps on Node 22 on every
+  platform since firmware 12.9.0 (the SDK docs' *Node.js* section), so install, checks and tests
+  stay on 22; the Homey CLI requires Node >= 24 since `homey` 4.4.1, so CI switches to 24 just before
+  `validate` (it never runs on a Homey). The CLI is a devDependency at exactly
   `homey@4.6.1` and `validate` runs it from the lockfile: an unpinned `npx homey` changes what
   "publish-level valid" means between two runs of one commit, and even a pinned `npx homey@4.6.1`
   leaves the CLI's own transitive tree free to move.

@@ -28,9 +28,12 @@ jobs:
       # Deliberately naming no version here: this text outlived `v4`.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # 22, to stay close to what current Homey Pro firmware runs. homey-api
-      # declares engines.node >= 24, which npm only warns about — 3.21.0 is the
-      # version verified on real hardware and is pinned exactly in package.json.
+      # 22 for install, checks and tests: Homey runs apps on Node 22 on every
+      # platform since firmware 12.9.0 (apps.developer.homey.app, "Node.js").
+      # homey-api 3.21.0 declares engines.node >= 24, which npm only warns
+      # about — it is the version verified on real hardware and is pinned
+      # exactly in package.json. The CLI is another matter: see the switch to
+      # 24 before "Validate Homey app".
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -96,6 +99,14 @@ jobs:
       # valid" means between two runs of the same commit, so a green build
       # stops being evidence of anything. It also means `npm ci` above is the
       # only thing that reaches the network for it.
+      # The Homey CLI requires Node >= 24 since homey 4.4.1 (its engines field,
+      # and the SDK's Getting Started), so validation and everything after it
+      # runs on 24. It runs on the developer's machine, never on a Homey; the
+      # tests above stay on the Homey's 22.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
       - name: Validate Homey app
         run: npm run validate
 
