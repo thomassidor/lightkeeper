@@ -383,7 +383,7 @@ README.md  FAQ.md  CHANGELOG.md  CONTRIBUTING.md
 
 Eighteen numbered sections on how Homey actually behaves — every one established against real
 hardware (Homey Pro 2023, firmware 13.4.0, homey-api 3.19.2; the full pass re-run on 13.5.3 with
-homey-api 3.21.0) and documented nowhere else. **Read it
+homey-api 3.21.0; the app has since moved to 3.21.3, not yet re-run) and documented nowhere else. **Read it
 before changing anything that talks to Homey.** It used to be the middle of this file; it moved out
 so that a human developer could find it under a name that says what it is.
 
@@ -569,8 +569,10 @@ gone stale (`cron:every` is now `cron:every_nth`, with a different shape); the c
 depends on, `cron:time_exactly`, is unchanged and is still the only card matching the shape match.
 Nothing else in the reference has been re-checked.
 
-- **`homey-api` is pinned exactly at `3.21.0`** — no caret. Taken from dependabot on
-  25 October 2026 with a full hardware pass on firmware 13.5.3 (122 OK, 0 failed — the same as
+- **`homey-api` is pinned exactly at `3.21.3`** — no caret. **3.21.3 has not had its hardware
+  pass yet:** dependabot's bump was merged on 14 December 2026 on green CI alone (Thomas chose to
+  keep it), so the next release's step 5 owes it the full pass on hardware before it ships. 3.21.0
+  was taken from dependabot on 25 October 2026 with a full hardware pass on firmware 13.5.3 (122 OK, 0 failed — the same as
   3.19.2 that morning, including T35-T41, the credential lines). The diff from 3.19.2 that
   touches this app: a non-JSON error body now lands in `message` rather than `error` (the visible
   `err.message` is unchanged, and nothing here reads `err.error`), and reconnect handlers are
@@ -588,7 +590,7 @@ Nothing else in the reference has been re-checked.
   `homey@4.6.1` and `validate` runs it from the lockfile: an unpinned `npx homey` changes what
   "publish-level valid" means between two runs of one commit, and even a pinned `npx homey@4.6.1`
   leaves the CLI's own transitive tree free to move.
-  **That CLI depends on `homey-api` too, and today it is the same 3.21.0, deduped.** While the app
+  **That CLI depends on `homey-api` too, and today it is the same 3.21.3, deduped.** While the app
   was on 3.19.2 the CLI's newer copy hoisted to the top of `node_modules` and pushed ours, and its
   `socket.io-client`, `socket.io-parser` and `debug`, down into a nested folder, so `npm ls
   homey-api` showed two and a lockfile diff read like a runtime change. It was not one — the CLI

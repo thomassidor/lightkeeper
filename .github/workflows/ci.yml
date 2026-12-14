@@ -30,9 +30,9 @@ jobs:
 
       # 22 for install, checks and tests: Homey runs apps on Node 22 on every
       # platform since firmware 12.9.0 (apps.developer.homey.app, "Node.js").
-      # homey-api 3.21.0 declares engines.node >= 24, which npm only warns
-      # about — it is the version verified on real hardware and is pinned
-      # exactly in package.json. The CLI is another matter: see the switch to
+      # homey-api 3.21.3 declares engines.node >= 24, which npm only warns
+      # about. It is pinned exactly in package.json; 3.21.0 before it was
+      # verified on real hardware, 3.21.3 is not yet (CLAUDE.md). The CLI is another matter: see the switch to
       # 24 before "Validate Homey app".
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
