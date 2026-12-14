@@ -4,7 +4,7 @@
  * is in the built folder, and the page loads nothing from another site — no
  * inline script or style either, because the host serves it under a CSP of
  * `default-src 'self'` with no 'unsafe-inline'. Its one script is the host's
- * first-party analytics (/_ek/script.js, from the site's own address); the built page adds one
+ * first-party analytics (/_tk/script.js, from the site's own address); the built page adds one
  * `application/ld+json` data block, which a browser does not run.
  */
 import { describe, test } from 'node:test';
@@ -37,7 +37,7 @@ describe('the website', () => {
       assert.match(built, /<meta property="og:url" content="https:\/\/example\.com\/">/);
 
       const scripts = [...built.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/gi)];
-      assert.deepEqual(scripts.map(m => m[1]), [' defer src="/_ek/script.js" data-outbound data-downloads', ' type="application/ld+json"']);
+      assert.deepEqual(scripts.map(m => m[1]), [' defer src="/_tk/script.js" data-outbound data-downloads', ' type="application/ld+json"']);
       const ld = JSON.parse(scripts[1]![2]!);
       const app = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8'));
       assert.equal(ld['@type'], 'SoftwareApplication');
@@ -54,7 +54,7 @@ describe('the website', () => {
 
   test('loads nothing from another site, and nothing inline', () => {
     const scripts = [...html.matchAll(/<script\b[^>]*>[^]*?<\/script>/gi)].map(m => m[0]);
-    assert.deepEqual(scripts, ['<script defer src="/_ek/script.js" data-outbound data-downloads></script>']);
+    assert.deepEqual(scripts, ['<script defer src="/_tk/script.js" data-outbound data-downloads></script>']);
     assert.doesNotMatch(html, /\sstyle="/i);
     assert.doesNotMatch(html, /<style/i);
     for (const m of html.matchAll(/<(?:img|link)[^>]+(?:src|href)="(https?:[^"]+)"/g))

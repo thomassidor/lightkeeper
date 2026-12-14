@@ -12,7 +12,7 @@ npm run deploy:website -- --dry-run
 - `index.html`, `site.css` and `images/` are the site. No generator: what is here is what is
   published. English only.
 - **No script but the analytics tag, no inline style, nothing from another site.** The host
-  serves it under a strict Content-Security-Policy and proxies `/_ek/*` on the site's own address
+  serves it under a strict Content-Security-Policy and proxies `/_tk/*` on the site's own address
   to its first-party analytics; `test/unit/website.test.ts` fails if the page grows any other
   script, inline style or outside file, or names a picture the built folder lacks.
 - **The build adds what only the address can make**: absolute preview and canonical links, a
