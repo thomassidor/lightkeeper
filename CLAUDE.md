@@ -618,6 +618,13 @@ Nothing else in the reference has been re-checked.
   our single runtime dependency. There is no upstream fix to take, the endpoint being parsed is the
   fixed `http://127.0.0.1:80` from `getLocalUrl()`, and npm's suggested remediation is a downgrade
   of `homey-api` itself. Leave it, and re-check at each dependency bump.
+  **A HIGH in that same tree is a different matter, and usually a lockfile refresh.** In December
+  2026 `ws` 7.5.13 (GHSA-37g9-w4hg-h9qr, unbounded pong responses), nested under homey-api's
+  `engine.io-client` 3.5.6, failed CI on main. `engine.io-client` asks for `ws ~7.5.10` and the fix
+  shipped as 7.5.14 on the 7.x line, so the lock moved to 7.5.15 inside that range — no override,
+  no `package.json` change, no new `homey-api`. `npm audit fix --force`'s offer of `homey-api@3.14.16`
+  is a DOWNGRADE from the pin and fixes none of the moderates either: 3.21.3, the newest, still
+  depends on `engine.io-client ^3.5.5` and `socket.io-client ^2.5.0`.
 - **`package.json` carries two scoped `overrides` inside the CLI's tree, and one of them is a
   DOWNGRADE on purpose.** `external-editor`'s `tmp` 0.0.33 → `^0.2.7` (two advisories, fixed in
   0.2.6; it only calls `tmpNameSync`, unchanged). `homey-lib`'s `image-size` 0.6.3 → **0.6.2**:

@@ -32,6 +32,10 @@ its own:
   exception has a cost: a person who sets a lamp back exactly where it started, within those
   seconds, gets it set once more. Their next change is seen as it happens.
 
+- **`ws`, inside `homey-api`'s socket client, moves from 7.5.13 to 7.5.15** for a high-severity
+  advisory (a peer could exhaust memory with pings that each force a pong). A patch release within
+  the range `homey-api` already asks for; `homey-api` itself stays at 3.21.0.
+
 ## 1.1.1
 
 **The "Set lights the Lightkeeper way" card leaves a light changed by hand alone.** Reported from
