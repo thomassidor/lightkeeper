@@ -23,6 +23,7 @@ as your home changes.
 - [When something is wrong](#when-something-is-wrong)
 - [Privacy](#privacy)
 - [Changelog](#changelog)
+- [Related projects](#related-projects)
 - [Built with AI](#built-with-ai)
 - [Contributing](#contributing)
 
@@ -215,6 +216,21 @@ is shared only if you choose. [`docs/privacy.md`](docs/privacy.md) has the full 
 | **0.6.5** | Choose how a device controls your lights, a remote button that follows your other devices, Lightkeeper's values in your own Flows |
 
 **[CHANGELOG.md](CHANGELOG.md) has every release.**
+
+## Related projects
+
+More free Homey apps by the same maker, for the same home.
+
+<table>
+<tr>
+<td width="96"><a href="https://widgetkeeper.thomassidor.com/"><img src="website/images/related-widgetkeeper.svg" width="80" alt="Widgetkeeper"></a></td>
+<td><a href="https://widgetkeeper.thomassidor.com/"><b>Widgetkeeper</b></a>: Extra dashboard widgets for Homey Pro, made to sit naturally next to Homey's own: energy, climate, lights, cameras and more, on Homey's dashboards or on web dashboards in any browser.<br><i>Widgetkeeper's light tiles and shortcuts put the lights Lightkeeper looks after on your dashboard.</i></td>
+</tr>
+<tr>
+<td width="96"><a href="https://panelkeeper.thomassidor.com/"><img src="website/images/related-panelkeeper.svg" width="80" alt="Panelkeeper"></a></td>
+<td><a href="https://panelkeeper.thomassidor.com/"><b>Panelkeeper</b></a>: Self-hosted management for wall-mounted tablets: set a tablet up once, then run it from a web page and from Homey, without a cloud service.<br><i>Hang a tablet on the wall with Panelkeeper, and the room's lights get a screen of their own.</i></td>
+</tr>
+</table>
 
 ## Built with AI
 

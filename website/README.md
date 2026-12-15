@@ -21,7 +21,8 @@ npm run deploy:website -- --dry-run
 - **The pictures are web copies of the repo's own artwork**, made smaller once:
   `banner.webp` and `social-preview.jpg` from `artwork/readme/banner.png`, `device-*.webp` from
   `drivers/*/assets/images/large.png`, `screen-*.webp` from `docs/community/images/`, `mark.svg`
-  from `artwork/masters/logo-mark-master.svg`. When those change, re-export (Pillow: WebP q78-85,
+  from `artwork/masters/logo-mark-master.svg`. The *Works well with* cards' pictures are
+  copies from the other apps' repos (`related-*.webp`, 760px wide; their marks as `related-*.svg`). When those change, re-export (Pillow: WebP q78-85,
   devices at 400px) rather than pointing the page at the originals, which are ten times the size.
 - The address and the deploy command are not in this public repo. Put them in `website/local.env`
   (gitignored) or the environment:
