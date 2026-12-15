@@ -55,6 +55,20 @@ strong { color: var(--ink); font-weight: 600; }
 .button-small { padding: 8px 18px; font-size: .92rem; background: var(--accent); color: #fff; }
 .button-small:hover { color: #fff; box-shadow: 0 6px 18px rgba(42, 25, 88, .3); }
 
+/* The bar back to the maker's site, at the top of each of their sites. It sits above the sticky
+   header and scrolls away under it; the card tint keeps it apart from the header's page colour. */
+.ts-bar { background: var(--accent-tint); border-bottom: 1px solid var(--edge); font-size: 13px; line-height: 1; }
+.ts-bar a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 0;
+  color: var(--muted); text-decoration: none;
+}
+.ts-bar a:hover { color: var(--muted); }
+.ts-bar em { font-style: normal; }
+.ts-bar strong { color: var(--ink); font-weight: 600; }
+.ts-bar span { transition: transform .15s ease; }
+.ts-bar a:hover strong { color: var(--accent-strong); }
+.ts-bar a:hover span { transform: translateX(-2px); }
+
 /* Header */
 .top {
   position: sticky; top: 0; z-index: 10; background: rgba(251, 250, 248, .9);
@@ -210,6 +224,6 @@ strong { color: var(--ink); font-weight: 600; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button, .rel { transition: none; }
+  .button, .rel, .ts-bar span { transition: none; }
   .button:hover, .rel:hover { transform: none; }
 }
