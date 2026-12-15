@@ -168,7 +168,48 @@ strong { color: var(--ink); font-weight: 600; }
 .foot nav a:hover { color: var(--ink); text-decoration: underline; }
 .foot p { margin: 0; }
 
+/* Works well with: each card in the look of the app it points to (Widgetkeeper's purple glow and
+   white button, Panelkeeper's teal, mint and square-ish button), with a web copy of its picture. */
+.related { padding: 8px 0 96px; }
+.related h2 { margin-bottom: .3em; }
+.related h2 { text-align: center; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.rel {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; text-decoration: none;
+  background: var(--rel-bg); color: var(--rel-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 18px 40px -20px rgba(20, 12, 42, .45);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.rel:hover { color: var(--rel-text); transform: translateY(-3px); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 24px 48px -20px rgba(20, 12, 42, .55); }
+.rel:focus-visible { outline: 3px solid var(--rel-accent); outline-offset: 3px; }
+.rel-art { height: 210px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding: 26px 28px 0; }
+.rel-body { display: flex; flex-direction: column; flex: 1; padding: 22px 26px 26px; }
+.rel-body p { margin: 0 0 12px; font-size: .97rem; color: var(--rel-muted); }
+.rel-body .rel-name { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: var(--rel-text); }
+.rel-name img { border-radius: 8px; }
+.rel-body .rel-why { color: var(--rel-text); padding-inline-start: 12px; border-inline-start: 3px solid var(--rel-accent); }
+.rel-go {
+  margin-top: auto; align-self: flex-start; padding: 10px 20px; font-weight: 600; font-size: .95rem;
+  border-radius: var(--rel-radius); background: var(--rel-accent); color: var(--rel-on-accent);
+}
+.rel-go::after { content: " \2192"; }
+
+.rel-wk {
+  --rel-bg: radial-gradient(700px 300px at 80% 0%, #4b2fa0 0%, transparent 60%), linear-gradient(180deg, #2a1958 0%, #1a0f38 100%);
+  --rel-text: #fff; --rel-muted: #cfc6ee; --rel-accent: #fff; --rel-on-accent: #2a1958; --rel-radius: 999px;
+}
+.rel-dashboard { width: 100%; max-width: 400px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
+
+.rel-pk {
+  --rel-bg: radial-gradient(120% 90% at 85% 0%, #2a6577 0%, transparent 60%), #1f4e5f;
+  --rel-text: #fff; --rel-muted: #cfe3e2; --rel-accent: #7fe7cf; --rel-on-accent: #0b181d; --rel-radius: 8px;
+}
+.rel-tablet {
+  width: 100%; max-width: 330px; border: 9px solid #0b181d; border-bottom-width: 0; border-radius: 16px 16px 0 0;
+  box-shadow: 0 -10px 40px -10px rgba(127, 231, 207, .35);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .button { transition: none; }
-  .button:hover { transform: none; }
+  .button, .rel { transition: none; }
+  .button:hover, .rel:hover { transform: none; }
 }
