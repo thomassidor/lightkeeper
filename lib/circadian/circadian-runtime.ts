@@ -195,7 +195,7 @@ const PRE_STAGE_CHECK_MS = 1500;
  * held value a few hundred milliseconds AFTER acking the `onoff` write. A
  * warmth sent 0 or 300 ms after the ack was overwritten every time; 600, 1000
  * and 2500 ms all landed. So the restore put the test's own warmth back on
- * three of four Terrace lamps, and the lamps the test exists to pass were
+ * three of four Porch lamps, and the lamps the test exists to pass were
  * exactly the ones it left changed. Twice the longest failing gap, and paid
  * once per lamp in parallel, so the whole test stays well inside the 20 s a
  * pair view waits.
@@ -255,7 +255,7 @@ const PRE_STAGE_DECLINES_BEFORE_SKIP = 3;
  * looks. The inner streak is cleared by the rising edge of `onoff`, on the
  * argument that each off-period should re-test once — which is sound in a room
  * somebody enters twice an evening and worthless in one on a motion sensor.
- * Measured on the reference Homey, 17 September 2026: an Activity Room with 100
+ * Measured on the reference Homey, 17 September 2026: a living room with 100
  * power transitions in 11 071 s, one every ~112 s, five lamps, every one of them
  * answering `is "soft off"` to every colour it was ever offered. The inner bound
  * held each off-period to three futile writes and the room's duty cycle then
@@ -928,7 +928,7 @@ export class CircadianRuntime {
      * is a colour sent to it while off, and in this app that is pre-staging:
      * another Lightkeeper device doing it to lamps they share, or "Test my
      * lights" on a review screen. Measured on the reference Homey, 23 September
-     * 2026: one house-wide test left the household's own Studio curve with three
+     * 2026: one house-wide test left the household's own Office curve with three
      * of its spots "overridden" at `light_hue` 0.1, within 200 ms of each other —
      * and the same test run from Repair does it to the very device being
      * repaired. This used to apply to `dim` alone, which is the one axis nothing

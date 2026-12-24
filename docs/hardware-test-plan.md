@@ -29,7 +29,7 @@ prompt. Create `scripts/hardware-env.json` (gitignored):
   "address": "http://192.168.1.23",
   "key": "the key you made for the script",
   "appKey": "the key the app holds — omit this line to skip T35-T41",
-  "room": "Studio"
+  "room": "Office"
 }
 ```
 
@@ -304,7 +304,7 @@ and the one-lamp test they exercised moved to the review screen, and T166–T168
       only follow. If brightness is also right on arrival, something is pre-staging `dim` and that is
       a defect, not an improvement.
 - [ ] **T141** A lamp that ignores a write is not read as a person. Needs a lamp that snaps to a
-      coarser step than it declares — on the reference Homey the Garage lamps take `dim` in tenths
+      coarser step than it declares — on the reference Homey the Dining room lamps take `dim` in tenths
       while declaring hundredths. Drive one to a level that quantises away (a Room-sensing Light at
       its dark end will), leave it an hour, then read `/diagnostics`: the target must show
       `overridden: false` and an `ignoredWrites` count, and `recentControlEvents` must carry
@@ -469,7 +469,7 @@ nothing in this app did before.
 - [ ] **T173** The test is not a person, to any device. After T167, no Lightkeeper device that drives
       a tested lamp may list it as overridden. `node scripts/verify-hardware.mjs control --yes` checks
       this for the lamps in `room`; add `--house` for every room and then the whole house at once. *23 Sep 2026: the first run of it FAILED — the household's
-      own Studio curve filed three off spots as overridden at `light_hue` 0.1 within 200 ms of the
+      own Office curve filed three off spots as overridden at `light_hue` 0.1 within 200 ms of the
       test's colour write, and Repair would have done the same to the device being repaired. Fixed:
       no report on an OFF lamp is an override, on any axis (it had been `dim` only).* A lamp another
       device drives may come back from the test in THAT device's colour rather than its old one —
@@ -859,14 +859,14 @@ the machine rather than of this app**, and three restarts of one build spanned 7
 
 ### Last run — 24 November 2026, firmware 13.5.5, app 1.1.0 (`6dccfca`, launch build)
 
-**108 OK, 0 failed, 2 skipped** on `full --yes` (without `--house`, so `control` tested the Studio
+**108 OK, 0 failed, 2 skipped** on `full --yes` (without `--house`, so `control` tested the Office
 test room only), against `6dccfca` as installed. The two skips are the same as last time and are
 this house, not the app: **T149** and **T180**. A plain `install` came back with
 `credential: present=true valid=true` and all twelve of the owner's devices running.
 
-**T208 OK.** Before anything was changed, the Terrace + Garden schedule's Settings read
+**T208 OK.** Before anything was changed, the Porch schedule's Settings read
 `confirmOn: false` and the digest said `check that lights came on: off`. Ticking it through the
-device-settings API restarted the runtime inside its 05:45–10:00 block. Catch-up re-sent "on" and
+device-settings API restarted the runtime inside its morning block. Catch-up re-sent "on" and
 armed a check, and the 20 s look found all four Tuya lamps on: `all_on`, 0 resends.
 **T209–T211 not run**: they need a lamp unplugged across a boundary. The case they stand for is
 already in this house's history: 16 `onoff` writes refused by `com.tuya2` with *"Could not
@@ -876,15 +876,15 @@ next. That is what the option exists to resend.
 ### Last run — 25 October 2026, firmware 13.5.3, app 1.0.0 (`df878ef` + this run's fixes, launch build)
 
 **122 OK, 0 failed, 2 skipped** on `full --yes --house`, against `df878ef` as installed. The two
-skips are this house, not the app: **T149** wants a dimmable lamp in Studio that none of the
-owner's devices drives, and Studio has none; **T180** needs a Homey with no Flow-owning device
+skips are this house, not the app: **T149** wants a dimmable lamp in Office that none of the
+owner's devices drives, and Office has none; **T180** needs a Homey with no Flow-owning device
 left. `control --house` tested **29 lamps in seven rooms**, then all 29 at once in 6.4 s — 19 stay
 off when set, 10 fall back. All four motion sensors in the house were judged usable (T171).
 
 **T204 OK, T205 OK.** A plain `install` (no `× Missing File` this time) came back with
 `credential: present=true valid=true` and no evidence recorder, and all eleven of the owner's
 devices returned in exactly the state they held before — eight `ready` or deliberately disabled,
-the Terrace schedule and Terrace Room-sensing Light `partial` for the reason below, before and after.
+the Porch schedule and Porch Room-sensing Light `partial` for the reason below, before and after.
 
 `memory`: **60.9 MB PSS** at **9.0% free, 538 MB swap**, 66.3 MB after the pass; app heap 29.2 MB
 of 70 MB, 10.1 MB of it at modules-loaded. A reading about this Homey this hour (platform §15).
@@ -899,39 +899,39 @@ PSS at 10.7% free, heap 20.8 MB — lower than the morning's reading, and not co
 different hour, and a restart between.
 
 **And once more that evening, on the build that retires the brightness scale — in three rooms
-only.** Studio ran `full --yes` (107 OK), and Garage and Terrace + Garden ran `pair control flowcards
+only.** Office ran `full --yes` (107 OK), and Dining room and Porch ran `pair control flowcards
 teardown`; the household asked for those three rooms and no others, and the whole-house run started
 first was stopped. Killed mid-pass, the script's undo stack did **not** run on Windows: its five
-`[verify]` devices were left driving Studio lamps until `teardown --yes` removed them. Read a killed
+`[verify]` devices were left driving Office lamps until `teardown --yes` removed them. Read a killed
 pass as needing that, every time.
 
 The migration crossed on the household's own devices with nothing visible (T206, by the numbers):
-all five Room-sensing Lights' ends came back as exactly `p^2.2` to a thousandth (Garage 0.438 → 0.163,
-0.907 → 0.807), the Terrace lamps held 0.07 through the install, no override was raised, and
+all five Room-sensing Lights' ends came back as exactly `p^2.2` to a thousandth (Dining room 0.438 → 0.163,
+0.907 → 0.807), the Porch lamps held 0.07 through the install, no override was raised, and
 diagnostics say `brightness: dim_0_1`. The curves and circadian lights follow no brightness, so had
 nothing to convert. T207 is still a person's: the lamp's own slider against the curve's 50%.
 
 Three script defects, all fixed, none the app's:
 
 1. **The lamp chooser picked a plug.** The app's light picker offers anything with `onoff`, and in
-   Garage the pass handed "Aircon Plug" to its remote and its Room-sensing Light. Nothing was written
+   Dining room the pass handed "Wall plug" to its remote and its Room-sensing Light. Nothing was written
    to it that run — the Room-sensing Light came up `needs_repair` on a lamp that cannot dim, and no
    step that switches lights ran — but `bridge` would have switched an appliance. `chooseLamps` now
    takes only lamps with `dim`. The same plug is why T151 met an answer it could not read: the
    condition threw, and `conditionResult` now reports a thrown card as a failure with its message.
 2. **T169 failed a device paired that afternoon.** It read every device of yours with pre-staging
-   chosen as one carried across from before the per-lamp test, and "Terrace + Garden circadian" had
+   chosen as one carried across from before the per-lamp test, and "Porch circadian" had
    been tested and had proved its three lamps. A non-empty `preStageLights` is evidence the test ran;
    only an empty one is the state T169 checks.
-3. **T167 read a light group as not put back.** "Cieling Lamp (Garage)" is a group of Ceiling 1 and
-   2, which Garage circadian took at switch-on; the excuse looked for an owner of the group's own id.
+3. **T167 read a light group as not put back.** "Ceiling lamp (Dining room)" is a group of Lamp 1 and
+   2, which Dining room circadian took at switch-on; the excuse looked for an owner of the group's own id.
    It now looks through the group to its members, as `chooseLamps` already did.
 
-Garage again with all three fixed: **45 OK, 0 failed, 2 skipped** (T149 and T180, the house).
+Dining room again with all three fixed: **45 OK, 0 failed, 2 skipped** (T149 and T180, the house).
 
 **1. "Test my lights" left three Tuya bulbs at its own warmth — and they are the lights it passes.**
 The pass's T167 said every lamp was back "except where another device drives it", and excused the
-three Terrace bulbs (`com.tuya2`) as their Room-sensing Light "doing its job at switch-on". A
+three Porch bulbs (`com.tuya2`) as their Room-sensing Light "doing its job at switch-on". A
 Room-sensing Light writes only `dim`; what had moved was `light_temperature`, 1.000 → 0.210, the
 test's own value. Reproduced by hand on one bulb: it keeps a warmth written while off — which is
 why it passes the test — and applies it a few hundred ms **after** acking the switch-on, over
@@ -940,11 +940,11 @@ and 2500 ms all landed. `restoreLamp` now waits `RESTORE_SETTLE_MS` (1 s) after 
 back on, and the re-run on this build left all three where they were found — checked against a
 starting warmth of 1.0, because at 0.21 the test's own value would have hidden the bug.
 `probe-lights.mjs` had the same race in its own restore (`RESTORE_FAILED light_temperature
-1.000 → 0.500` on Cyren) and waits the same second now; verified on that bulb. And the hardware
+1.000 → 0.500` on one bulb) and waits the same second now; verified on that bulb. And the hardware
 script now excuses drift only on an axis the owning device can write, which is what hid this.
 
 **2. A Room-sensing Light wrote to an offline lamp once a minute, all morning.** "Light 1"
-(Terrace, Tuya) is unavailable in Homey. Its Room-sensing Light sent it a `dim` every tick, each
+(Porch, Tuya) is unavailable in Homey. Its Room-sensing Light sent it a `dim` every tick, each
 refused by Homey in ~10 ms with "This device is currently unavailable." — 388 refusals had pushed
 every real write out of the device's 30-entry write log. The curve-driven types and the Room-sensing
 Light now pass over a lamp Homey marks unavailable (status `unavailable` in a pass's targets) and
@@ -955,16 +955,16 @@ stays `partial`, "1 of 4 lights unavailable", which is true.
 written while off and stay off (`OFF_DIM_STAYS_OFF`) — the opposite of Hue, where a `dim` turns
 the lamp on. Nothing in the app depends on that: no engine writes a `dim` to a lamp that is off,
 and `impliesOn`'s fallback sends the second write that finding names. Those findings came out
-`inconclusive` because the household's Terrace Room-sensing Light took the bulbs' brightness back
+`inconclusive` because the household's Porch Room-sensing Light took the bulbs' brightness back
 each time the probe switched them on, which is that device working. `--driver` was documented as
 repeatable and kept only the first value; it keeps all of them now. The probe was deliberately
 NOT run with `--all`: that selection includes nine devices that are not lamps — the NAS, the
 dishwasher, plugs, a tablet — and the probe switches each one off for twenty seconds.
 
 **What a run does to a household, recorded so the next one plans for it.** The install's catch-up
-switched the Terrace lamps back on at 09:42 inside their 05:45–10:00 window, twenty minutes after
+switched the Porch lamps back on inside their window, after
 somebody had switched them off — designed behaviour, and one a restart repeats. The schedule's
-10:00 off then failed on one bulb ("Could not refresh token", the Tuya integration's own) and a
+off then failed on one bulb ("Could not refresh token", the Tuya integration's own) and a
 boundary write is never retried, so that bulb stayed on until put back by hand. The trigger-card
 catalogue was read **7.5 times an hour** through a probe's worth of device updates, against 28.6 on
 the build before `b888042`; both reads were the pass pairing its own remotes.
@@ -974,7 +974,7 @@ the 0.6.6, 0.6.5 and 0.6.0 blocks above — those were covered by testing by han
 
 ### Last run — 22 September 2026, firmware 13.5.0, app 0.6.5 (`ee09fa6`, launch build)
 
-**75 OK, 0 failed, 0 skipped**, in **Studio**, after four earlier runs the same morning that failed
+**75 OK, 0 failed, 0 skipped**, in **Office**, after four earlier runs the same morning that failed
 between one and two lines each. **Every one of those failures was the script, not the app** — three
 distinct defects in the harness, all now fixed, all with the evidence written into the code that
 carries them. A run before those fixes is not comparable with one after.
@@ -994,8 +994,8 @@ new in 0.6.5, which is why T25 passed on 2 September and not now.
 `HAND_SET_AFTER_POWER_ON_MS` waits it out.
 
 **2. A Homey light GROUP is invisible overlap, and it had this pass fighting itself.** T24 and T29
-kept reporting a lamp that "did not take" a value. `Cieling Lamp (Studio)` is a **group of Spot C, L
-and R**; `Cieling Lamp (Garage)` is a **group of Ceiling 1 and Ceiling 2** — ordinary devices with
+kept reporting a lamp that "did not take" a value. `Ceiling lamp (Office)` is a **group of Spot C, L
+and R**; `Ceiling lamp (Dining room)` is a **group of Lamp 1 and Lamp 2** — ordinary devices with
 their own ids, whose membership lives only in `settings.deviceIds`. The chooser picked by index and
 handed the group to one device type and a member to another, so two devices this pass built wrote
 different colours to one bulb all run. The tell is in the read-back: `light_saturation` 0.512
@@ -1012,12 +1012,12 @@ remote is unavailable."* T32 (everything available after a restart) and T38 (eve
 by being right: `needs_repair` outranks `needs_credential`, worst wins. `controllersWithASleepingRemote()`
 excuses exactly that and names the remote.
 
-**What the pass cannot answer in this house, and now says so.** Every lamp in Studio and Garage is
+**What the pass cannot answer in this house, and now says so.** Every lamp in Office and Dining room is
 already driven by a Lightkeeper device the owner paired, and each room has only **three** lamps that
 do not share bulbs with each other. So T24 and T29 are asking whether a lamp holds a value two
 devices are writing. They passed on the final run; when they do not, the INFO line above is what
-makes the difference between a contest and a defect readable. Disabling the owner's own Garage or
-Studio devices for the length of a run is the only way to make those two lines unconditional.
+makes the difference between a contest and a defect readable. Disabling the owner's own Dining room or
+Office devices for the length of a run is the only way to make those two lines unconditional.
 
 Firmware is **13.5.0** proper now, up from the 13.5.0-rc.4 the pins were last justified against.
 Nothing in `docs/homey-platform.md` was re-derived this run.
@@ -1028,7 +1028,7 @@ the comparison against `docs/design/` was done in the design pass that produced 
 
 ### Last run — 13 September 2026 (evening), firmware 13.5.0, app 0.6.0 + the pairing rewrite
 
-Run **twice**, in **Studio** and then in **Garage**, because the pass takes its test lamps from one
+Run **twice**, in **Office** and then in **Dining room**, because the pass takes its test lamps from one
 room and the two rooms have different integrations behind them. Both runs: **72 OK, 1 failed,
 0 skipped.**
 
@@ -1063,7 +1063,7 @@ keeps both and reports the clash. A bare array also does not survive `emitPairin
 arrives as an object with numeric keys), so the schedule builder now sends `{ entries, days }`, the
 shape the screen sends. `POST /schedules/:id/entries` gained `days` and `overlaps` to match.
 
-**T60: 84.2 MB in Studio, 82.5 MB in Garage**, against the 100 MB ceiling and Homey's 30 MB
+**T60: 84.2 MB in Office, 82.5 MB in Dining room**, against the 100 MB ceiling and Homey's 30 MB
 guideline. In range of the 80.8 / 90.1 MB readings from this same house earlier the same day —
 compare a reading only with one from the same house.
 
@@ -1106,12 +1106,11 @@ documented and holding.
   person to set two lamps by hand. `dim` now goes last among the values. Replaying the same values in
   that order restored both bulbs exactly, which is the fix's own proof; `restorePlan()` is lifted out
   and unit-tested.
-- **It woke a Synology NAS it had already been told it could not switch off.** The device answered the
+- **It woke a NAS it had already been told it could not switch off.** The device answered the
   probe's off write with `Device is always-on`, was switched ON for the echo step, and then refused
   both writes that would have put it back. A device that refuses to be switched off is now never
   switched on — guarded in `write()`, where a fourth step cannot forget it — and says so as
-  `PROBE_ONE_WAY_POWER`. **The NAS is still on; the Homey integration cannot switch it off, so that
-  is a person's call rather than a script's.**
+  `PROBE_ONE_WAY_POWER`.
 - **Two reporting faults.** A one-lamp run against a device that refused every write published
   `PROBE_SUSPECT_CACHE` at critical — whose own text says to believe nothing else in the report —
   because its population counted lamps that had taken no write. And the headline count double-counted
@@ -1171,10 +1170,10 @@ Against the raw served file: none of nine device and zone names, nor the househo
 But the file **is** served without authentication (§17), so the cipher is load-bearing.
 
 **T104 is answered, and it settles the R1 question the plan asked to confirm.** The class rule excludes
-**18 of 58** `onoff` devices on this Homey, and every exclusion is right: a dishwasher, an air purifier,
-a Synology NAS, a freezer, an air-conditioner, seven plain sockets, and Lightkeeper's own four
-`class=service` devices. The one that settles it is **`Thomas's Tab A9+` — `class: other`, and it has
-`dim`** — a tablet that "onoff is the whole rule" would have offered as a dimmable light, so a curve
+**18 of 58** `onoff` devices on this Homey, and every exclusion is right: household
+appliances, a NAS, plain sockets, and Lightkeeper's own four
+`class=service` devices. The one that settles it is **a tablet — `class: other`, and it has
+`dim`** — that "onoff is the whole rule" would have offered as a dimmable light, so a curve
 pointed at that room would have been setting a tablet's screen brightness. The reversal is correct.
 
 **Also observed, incidentally.** T21 shows `light_mode` written alongside `light_temperature`, which
@@ -1207,8 +1206,8 @@ Worth remembering as a shape: a green pass is only as honest as the list the che
 
 **What this run established about the simplification work.** All five device types pair and all five
 repair with the shared pairing-session module (B1/B2) and the spliced views (C2b). Every default
-name came back as its own device type's — "Music Desk Lamp schedule", "Computer Desk Lamp curve",
-"Spot L | Studio daylight" — which is the `naming` parameter, the id prefix and the store key all
+name came back as its own device type's — "Desk lamp schedule", "Floor lamp curve",
+"Spot L | Office daylight" — which is the `naming` parameter, the id prefix and the store key all
 arriving correctly from one place. And the two pre-existing devices survived the
 `MigrationResult.value` → `.plan` rename, which was the single most consequential change in the
 whole pass and the one no test could settle.
@@ -1272,7 +1271,7 @@ What else the run confirmed that this release changed:
 reported `none of its lamp(s) is on, so there was nothing to write to` — and needing a person to
 flick a switch was the first problem. `askForALampOn` prompted, and returned false with no TTY, so
 an unattended run skipped rather than asked. `switchALampOn` now switches a target lamp on itself,
-names it in the report and puts it back; with every studio lamp OFF the same four lines run.
+names it in the report and puts it back; with every office lamp OFF the same four lines run.
 
 Then they failed, and the read-back was reading `homey-api`'s cache — `capabilityValue()` did not
 pass `$cache: false`, so it returned the value from before the write. That is why the 30 August pass

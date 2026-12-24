@@ -379,7 +379,7 @@ describe('the redacted report', () => {
     lights: [
       {
         ref: {
-          id: 'device-1', name: "Marie-Louise's Side", zoneId: 'zone-1', zoneName: 'Bedroom',
+          id: 'device-1', name: "Guest's side", zoneId: 'zone-1', zoneName: 'Bedroom',
           driverId: 'homey:app:nl.philips.hue:bulb', ownerName: 'Philips Hue',
           ownerUri: 'homey:app:nl.philips.hue', deviceClass: 'light',
         },
@@ -401,7 +401,7 @@ describe('the redacted report', () => {
   test('names, the address and the timezone are gone', () => {
     const { redacted } = redactReport(raw);
     const serialised = JSON.stringify(redacted);
-    assert.ok(!serialised.includes('Marie-Louise'));
+    assert.ok(!serialised.includes('Guest'));
     assert.ok(!serialised.includes('Bedroom'));
     assert.ok(!serialised.includes('192.168.1.20'));
     assert.ok(!serialised.includes('Europe/Copenhagen'));
@@ -466,8 +466,8 @@ describe('the command line', () => {
   });
 
   test('a lamp named like a flag value still parses', () => {
-    const parsed = parseArgs(['--light', 'Spot 1 | Activity room']);
-    assert.deepEqual(parsed.options['--light'], ['Spot 1 | Activity room']);
+    const parsed = parseArgs(['--light', 'Spot 1 | Living room']);
+    assert.deepEqual(parsed.options['--light'], ['Spot 1 | Living room']);
   });
 });
 
@@ -633,7 +633,7 @@ describe('refusesToSwitchOff', () => {
   /**
    * The guard that keeps the probe from waking something it cannot put back.
    *
-   * On 13 September 2026 a Synology NAS reported `onoff: false`, answered the
+   * On 13 September 2026 a NAS reported `onoff: false`, answered the
    * probe's off write with `Device is always-on`, was switched ON for the echo
    * step, and then refused both writes that would have switched it back. The
    * evidence that it could not be undone arrived one write before the damage.

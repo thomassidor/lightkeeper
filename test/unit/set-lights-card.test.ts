@@ -509,7 +509,7 @@ describe('the card\'s writer, torn down', () => {
 
 describe('the card leaves a light changed by hand alone', () => {
   /**
-   * The Activity Room case (26 November 2026): a motion Flow re-fired this card
+   * The living room case (26 November 2026): a motion Flow re-fired this card
    * every few seconds, and every time somebody set a lamp by hand the next
    * motion report put it back. The writer now watches what it set, and a
    * change nobody here wrote holds that lamp back until it is switched off,
@@ -710,7 +710,7 @@ describe('the card still sees a change by hand that no report delivered', () => 
    * gaps, one test group each — the card rewrote unchanged lamps on every run
    * and so held its own settle window open; a change set aside inside one of
    * the cache's windows was never looked at again, because the next run's live
-   * read made it the baseline; and the room's "Cieling Lamp" is a Homey GROUP,
+   * read made it the baseline; and the room's "Ceiling lamp" is a Homey GROUP,
    * which the card wrote and watched in place of the three spots in it.
    *
    * These lamps behave like lamps: a write moves the live value and echoes
@@ -731,7 +731,7 @@ describe('the card still sees a change by hand that no report delivered', () => 
     const lamp = (id: string, values: Record<string, unknown>, groupMembers?: string[]): CatalogDevice => {
       live.set(id, { ...values });
       return {
-        id, name: id, class: 'light', virtualClass: null, zone: 'z1', zoneName: 'Activity room',
+        id, name: id, class: 'light', virtualClass: null, zone: 'z1', zoneName: 'Living room',
         driverId: groupMembers ? 'homey:virtualdrivergroup:driver' : null,
         ownerUri: null, ownerName: 'Test', available: true,
         capabilities: ['onoff', 'dim', 'light_temperature'],

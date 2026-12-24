@@ -288,7 +288,7 @@ const TOLERANCE_EPSILON = 1e-9;
  * Everything that reaches the lamp promptly is already covered by
  * `OVERRIDE_SETTLE_MS` — the only transition that arm cannot see is one so slow
  * it outlives three seconds by minutes, and a transition that slow necessarily
- * arrives in many small steps. The Garage capture it was written against moved
+ * arrives in many small steps. The Dining room capture it was written against moved
  * a fortieth of its distance per report.
  *
  * Without it the arm forgives a JUMP that happens to land between where the
@@ -724,7 +724,7 @@ export class TargetStateCache {
    * the write and is fading to it slowly, whose every intermediate report is
    * both far from what we asked for and different from where it started.
    *
-   * From the capture this was written against — four Garage lamps, 17:32: all
+   * From the capture this was written against — four Dining room lamps, 17:32: all
    * four acked `light_temperature` 0.82, then reported 0.57 and crawled +0.01
    * every four minutes towards it. The first three steps sat within
    * `OVERRIDE_TOLERANCE` of the pre-write 0.57 and were forgiven as

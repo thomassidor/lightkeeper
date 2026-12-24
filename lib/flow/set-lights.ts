@@ -115,7 +115,7 @@ export function eligibleTargets(
  * value for it at all. Those cards were exactly the ones overwriting people —
  * a motion Flow re-firing every few seconds put a room back where the card
  * wanted it each time somebody reached for the Hue app, until the household
- * disabled the Flow (Activity Room, 26 November 2026). Reading the gap as
+ * disabled the Flow (Living room, 26 November 2026). Reading the gap as
  * `overrule` would keep that behaviour for everybody who never opens the card
  * again, which is everybody.
  *

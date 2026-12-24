@@ -405,7 +405,7 @@ of lights to set by hand.
 
 **The default scope is `HOMEY_TEST_ROOM`, and `--all` is deliberately typed rather than defaulted.**
 A corpus wants the whole house — one Hue bulb tells you about Hue, not about the Ikea driver in the
-hall — but a new destructive script should not reach a child's bedroom by accident. House-wide runs
+hall — but a new destructive script should not reach a bedroom by accident. House-wide runs
 outside 08:00-22:00 print a warning and carry on; a guard you have to defeat every evening becomes a
 `--force` that lives in your shell history.
 
@@ -427,7 +427,7 @@ and a bulb switched off at the wall look identical. Findings already emitted for
 is why: one unreachable Hue bulb produced both criticals and two of the three highs.
 
 **A device that refuses to be switched off is never switched on.** `PROBE_ONE_WAY_POWER`, and it is
-the only finding here about the RUN rather than about a lamp. A Synology NAS answered the off write
+the only finding here about the RUN rather than about a lamp. A NAS answered the off write
 with `Device is always-on`, was switched on one step later for the echo measurement, and then refused
 both writes that would have put it back — a one-way change to somebody's house, with the evidence
 that it could not be undone arriving one write earlier. The guard lives in the single function every

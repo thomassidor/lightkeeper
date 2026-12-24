@@ -873,7 +873,8 @@ rather than the fixture.
 
 **Never commit captures from a real Homey.** They carry device and zone names, the owner's display
 name and Athom user ID, and notification text from existing flows. `/test/fixtures/raw/` is
-gitignored. See `test/fixtures/README.md`.
+gitignored. See `test/fixtures/README.md`. The same goes for notes, comments, fixtures and run records
+written by hand: rooms, devices, people, ids and addresses in them are stand-ins, never the real ones.
 
 ## Safety properties worth preserving
 
@@ -969,7 +970,7 @@ Load-bearing product guarantees, not implementation details:
 - **A report on a lamp that is OFF is never an override, on any axis.** Either edge of `onoff`
   clears an override, so one raised on an off lamp protects nothing and only costs that lamp its
   pre-staging and a slot in the event log. It was `dim` only until a house-wide "Test my lights"
-  (23 September 2026) sent a colour to three off Studio spots and the household's own Studio curve,
+  (23 September 2026) sent a colour to three off Office spots and the household's own Office curve,
   which drives them, filed all three as a person within 200 ms — the same thing Repair does to the
   device being repaired, and two devices pre-staging shared lamps do to each other. `lamp_off` in
   `circadian-runtime.ts`; T173 is its hardware line.
@@ -1287,7 +1288,7 @@ Load-bearing product guarantees, not implementation details:
   cache's own `overrideSuppression()`, then within `OVERRIDE_TOLERANCE` of what the card sent) holds
   that lamp back until either edge of `onoff`, or `OVERRIDE_EXPIRY_MS` from the FIRST report. A
   motion Flow is why: a Hue sensor restates motion every few seconds, and without this a household
-  disabled the Flow to get its room back (Activity Room, 26 November 2026). The card's
+  disabled the Flow to get its room back (Living room, 26 November 2026). The card's
   `manual: 'overrule'` is the way past, and ends the record. **An absent argument means `respect`**
   (`manualChoiceOf`), because every card built before 1.1.1 has none and those were the cards
   overwriting people. The record is in memory and only covers lamps the card has set, and both
