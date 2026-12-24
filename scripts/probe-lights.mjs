@@ -785,7 +785,7 @@ export const FINDINGS = {
     title: 'the device refuses to be switched off, so it was never switched on',
     assumption: 'A fact about the RUN. Every step that needs a lit lamp switches it on, and the '
       + 'restore puts the power back the way it was found — which a device answering '
-      + '"Device is always-on" to an off write cannot do. Measured 13 September 2026: a Synology '
+      + '"Device is always-on" to an off write cannot do. Measured 13 September 2026: a '
       + 'NAS reported onoff:false, refused the off write, was switched ON for the echo step, and '
       + 'then refused the two writes that would have put it back. It is a light to '
       + 'lib/device-catalog.ts lightCandidates() because it has onoff, so it is in scope here too.',
@@ -1788,7 +1788,7 @@ async function write(light, capability, value) {
    * A device that answers an off write with `Device is always-on` has told us,
    * one write earlier, that the restore at the end cannot put its power back.
    * Switching it on anyway is a one-way change to somebody's house: on
-   * 13 September 2026 this woke a Synology NAS that had been shut down, and
+   * 13 September 2026 this woke a NAS that had been shut down, and
    * then failed to put it back twice.
    *
    * The guard sits in `write` rather than in the three steps that switch a lamp
@@ -1858,7 +1858,7 @@ async function write(light, capability, value) {
  * counter (`UNREACHABLE_AFTER`) stops the battery after three — and it will
  * reject the on write too, so nothing is lit by mistake either way.
  *
- * Measured wording, 13 September 2026: `Device is always-on`, from a Synology
+ * Measured wording, 13 September 2026: `Device is always-on`, from a
  * NAS. One sample is not a pattern, which is exactly why this matches by
  * exclusion rather than by that string.
  *
@@ -4644,7 +4644,7 @@ async function main() {
    * `room` is the DEFAULT scope, so it is only part of the selection when
    * nothing overrode it.
    *
-   * The first full run recorded `all: true` and `room: "Studio"` together and a
+   * The first full run recorded `all: true` and `room: "Office"` together and a
    * reader had to know the precedence rules to tell which one applied. A report
    * that describes a scope it did not use is worse than one that describes
    * none.

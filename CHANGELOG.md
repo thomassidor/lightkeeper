@@ -14,7 +14,7 @@ Reported from the same room as 1.1.1: once that was installed and running, the c
 lights back. Insights and the Flow itself (28 November) showed why, and each of these was enough on
 its own:
 
-- **The room's "Cieling Lamp" is a Homey group of three Hue spots**, and the card wrote and watched
+- **The room's "Ceiling lamp" is a Homey group of three Hue spots**, and the card wrote and watched
   the group. A spot turned up in the Hue app reports on the spot. A group is now expanded into the
   lamps in it, so each spot is watched, and one spot turned up does not stop the other two
   following. A room chosen as a zone, which offers the group and its spots, writes each spot once.

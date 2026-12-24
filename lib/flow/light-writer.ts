@@ -36,7 +36,7 @@ import {
  * argument above, and a motion Flow made that untenable: a Hue sensor restates
  * motion every few seconds while somebody is in the room, so whatever they set
  * by hand was put back within seconds, and the household's only way out was
- * disabling the Flow (Activity Room, 26 November 2026). So the writer keeps
+ * disabling the Flow (Living room, 26 November 2026). So the writer keeps
  * its OWN record, with the runtimes' rules: after the card sets a lamp it
  * watches it, a change nobody here wrote is a person, and the card leaves that
  * lamp alone until it is switched off or `OVERRIDE_EXPIRY_MS` has passed since
@@ -55,7 +55,7 @@ import {
  * later** (28 November 2026). Three gaps, each enough on its own for "it keeps
  * turning them down while I turn them up":
  *
- * - **A Homey group is three lamps, not one.** The room's "Cieling Lamp" is
+ * - **A Homey group is three lamps, not one.** The room's "Ceiling lamp" is
  *   `homey:virtualdrivergroup:driver` over three Hue spots, and the card both
  *   wrote and WATCHED the group. A spot turned up in the Hue app is a report on
  *   the spot. So a group is expanded into its members here (`expandGroups`),

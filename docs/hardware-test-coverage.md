@@ -295,8 +295,8 @@ assertion written against one lamp, one device or one moment, run in a real hous
 those is exclusive.** All three are fixed in `verify-hardware.mjs`, and each fix carries its own
 evidence in a docblock.
 
-**A Homey light GROUP is invisible overlap.** `Cieling Lamp (Studio)` is a group of Spot C, L and R;
-`Cieling Lamp (Garage)` is a group of Ceiling 1 and Ceiling 2. A group is an ordinary device with its
+**A Homey light GROUP is invisible overlap.** `Ceiling lamp (Office)` is a group of Spot C, L and R;
+`Ceiling lamp (Dining room)` is a group of Lamp 1 and Lamp 2. A group is an ordinary device with its
 own id, its own capabilities and its own row in `getDevices()`, and **nothing on it or on its members
 says they are the same bulbs** — the membership is in the group's `settings.deviceIds` and a caller
 that does not go and read it sees unrelated lights. `pickLights()` picked by index, so it handed the
@@ -329,7 +329,7 @@ exactly that case and names the remote, and only when the source device still EX
 remote is a different situation wearing the same state, and this is not the line that should be quiet
 about it.
 
-**What none of this fixes.** Every lamp in Studio and Garage is driven by a device the owner paired,
+**What none of this fixes.** Every lamp in Office and Dining room is driven by a device the owner paired,
 and each room holds only three lamps that do not share bulbs with each other — so T24 and T29 are
 asking whether a lamp holds a value two devices are writing. The pass now says that in an INFO line
 before it starts rather than leaving it to be rediscovered from a failure. The only way to make those
@@ -444,7 +444,7 @@ flag away from it. The plan line has the procedure.
 
 **T25 — RESOLVED on 2 September 2026, and the earlier explanation here was wrong.**
 
-This section used to say that both Studio lamps refuse an external `light_temperature` write, so the
+This section used to say that both Office lamps refuse an external `light_temperature` write, so the
 property could not be exercised and the line reported SKIPPED. The 30 August pass reached the same
 conclusion about T21 and T24 by a different route, blaming a Hue Bridge for echoing values back
 later than the script waits.

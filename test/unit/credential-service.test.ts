@@ -17,7 +17,7 @@ import {
  * all-`a` secret segment. A Homey API key is `<userId>:<sessionId>:<secret>`,
  * and the shape check is the first thing that rejects a truncated paste.
  */
-const VALID_KEY = '2d36cd94-0d54-4e5b-abb6-51b70b58ae07:4b0dd18f-0cb6-446c-9e56-a7fced78d31e:'
+const VALID_KEY = '22222222-3333-4444-5555-666666666666:77777777-8888-9999-aaaa-bbbbbbbbbbbb:'
   + 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 
 function harness() {

@@ -281,7 +281,7 @@ below) and the FIRST carries the value that was **requested**. The raw traces of
 group, both ends on six of them. The correction arrives **332-1391 ms** after the write.
 
 The middle of the axis is exact. 124 intermediate rungs echoed the written value back to the digit;
-the four that did not were all on the three Studio devices that the run listed in
+the four that did not were all on the three Office devices that the run listed in
 `conflicts.overlapping`, which is interference rather than the lamp. So this is endpoint clamping —
 a bulb's own mired limits mapped onto Homey's 0-1 — and not quantisation.
 
@@ -1644,9 +1644,9 @@ has to span). `insights.getLogEntries({ id, resolution })` returns
 | Sensor | min | p50 | p95 | max | distinct values / 288 | last reported |
 |---|---|---|---|---|---|---|
 | Kitchen motion | 1 | 174 | 1278 | 1289 | 194 | 2 min ago |
-| Activity room (Hue) | 1 | 4.2 | 64.5 | 164 | 172 | 2 min ago |
-| Utility room (Hue) | 1 | 1 | 1 | 1 | **1** | **52.6 days ago** |
-| Studio motion | 73.55 | 73.55 | 73.55 | 73.55 | **1** | **58.9 days ago** |
+| Living room (Hue) | 1 | 4.2 | 64.5 | 164 | 172 | 2 min ago |
+| Hall (Hue) | 1 | 1 | 1 | 1 | **1** | **52.6 days ago** |
+| Office motion | 73.55 | 73.55 | 73.55 | 73.55 | **1** | **58.9 days ago** |
 
 Two things follow, and both matter more than the numbers.
 
@@ -1657,7 +1657,7 @@ the app's rule was written for — "a sensor reading is never treated as stale,
 because many Zigbee sensors report only on change, so a quiet sensor in a stable
 room is telling the truth" — and it is now measured rather than hypothesised:
 the rule is right, and the age display is the only thing standing between a user
-and a Room-sensing Light that holds one brightness forever. Worse, the frozen Studio
+and a Room-sensing Light that holds one brightness forever. Worse, the frozen Office
 sensor is in the room whose lamps this household actually automates.
 
 **`brightLux = 500` suits a kitchen and almost nothing else.** Of the two LIVE
@@ -1698,18 +1698,18 @@ Three things worth not re-deriving:
 
 | Sensor | night | middle of the day | derived span | the shipped default |
 |---|---|---|---|---|
-| Hue motion, Utility room | 1 lx | 31 lx | **2 → 20** | 5 → 500 |
-| Hue motion, Activity room | 1 lx | 41 lx | **2 → 50** | 5 → 500 |
+| Hue motion, Hall | 1 lx | 31 lx | **2 → 20** | 5 → 500 |
+| Hue motion, Living room | 1 lx | 41 lx | **2 → 50** | 5 → 500 |
 | Motion sensor, Kitchen | 1 lx | 271 lx | **2 → 200** | 5 → 500 |
-| Motion sensor, Studio | 1 lx | 454 lx | **2 → 500** | 5 → 500 |
+| Motion sensor, Office | 1 lx | 454 lx | **2 → 500** | 5 → 500 |
 
 Only one of the four wants anything like 500, and it is the only one the default would have served.
-A response spanning 5 → 500 in the Utility room sits near its dark end all day and holds the lamps
+A response spanning 5 → 500 in the Hall sits near its dark end all day and holds the lamps
 near full — the failure §16 predicted from a 24-hour sample, now measured across a week on four
 sensors at once. **This is the argument for pre-filling both thresholds from the sensor rather than
 from a constant**, and it is why the pairing screen draws the week rather than asserting the numbers.
 
-One incidental correction to the table in the previous subsection: the Utility room and Studio
+One incidental correction to the table in the previous subsection: the Hall and Office
 sensors were recorded there as FROZEN, last reporting 52.6 and 58.9 days earlier. Both report
 normally now, so that reading was of two sensors that have since been replaced or re-paired — the
 frozen-sensor rule it motivated is unaffected, but the specific sensors are no longer examples of it.

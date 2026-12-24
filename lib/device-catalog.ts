@@ -199,7 +199,7 @@ export class DeviceCatalog {
    *
    * The picker is not even the dangerous half. `targetDeviceIds()` resolves a
    * ZONE by sweeping up every `onoff` device in it, so a user who chose "all
-   * lights in the Studio" never saw these offered and got them anyway.
+   * lights in the Office" never saw these offered and got them anyway.
    *
    * The probe script has excluded them from its own light list since it was
    * written (`scripts/probe-lights.mjs`, APP_ID); the app had not.

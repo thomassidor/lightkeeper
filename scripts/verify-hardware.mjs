@@ -430,7 +430,7 @@ function readConfig() {
      * A pass builds five devices and then switches their lamps on and off,
      * writes colours to them and power-cycles one. Doing that to whichever
      * lights happen to sort first across a whole house is antisocial: on this
-     * Homey it reached a bedroom and a child's room. Naming one room keeps the
+     * Homey it reached bedrooms. Naming one room keeps the
      * disruption where its owner put it.
      *
      * Empty means the whole house, which is the old behaviour and the right
@@ -858,8 +858,8 @@ async function lightkeeperDevices(api) {
  * and its members as unrelated lights.
  *
  * That blindness cost this pass two releases of confusing failures. In the
- * reference house "Cieling Lamp (Garage)" IS "Ceiling 1 | Garage" and
- * "Ceiling 2 | Garage", and "Cieling Lamp (Studio)" IS the three Studio spots —
+ * reference house "Ceiling lamp (Dining room)" IS "Lamp 1 | Dining room" and
+ * "Lamp 2 | Dining room", and "Ceiling lamp (Office)" IS the three Office spots —
  * so the chooser below handed the group to the circadian light and a member to
  * the Colour Curve Light, and the two then wrote different colours to one bulb
  * all run. T24 and T29 read back whatever the other one wrote last: measured 22
@@ -907,7 +907,7 @@ async function lampOverlaps(api) {
  * The pass builds its own devices over the household's real lamps, which is
  * unavoidable and documented. What is avoidable is pointing them at a lamp
  * somebody else's curve is also writing to — and in the reference house the
- * Studio holds a Colour Curve Light and a Room-sensing Light of the user's own
+ * Office holds a Colour Curve Light and a Room-sensing Light of the user's own
  * across five of its six lamps, so the pass landed on a contested one by
  * default.
  *
@@ -915,7 +915,7 @@ async function lampOverlaps(api) {
  * what the app wrote, and on a shared lamp the answer is "whichever device
  * wrote last": measured 22 September 2026, the pass wrote `light_saturation`
  * 0.512 at hue 0.11 and read back 0.400 at hue 0.36, which was the user's own
- * Studio curve a tick later. Twice, at different values, which is what a
+ * Office curve a tick later. Twice, at different values, which is what a
  * contest looks like and what a slow lamp does not.
  *
  * So it is a PREFERENCE, not a filter. A house where every lamp is already
@@ -925,7 +925,7 @@ async function lampOverlaps(api) {
  * `[verify]` devices are excluded: those are this pass's own, and a previous
  * run's leftovers must not make every lamp look busy.
  *
- * Expanded through `lampOverlaps`, because a device driving "Ceiling 1" is
+ * Expanded through `lampOverlaps`, because a device driving "Lamp 1" is
  * driving the group that contains it just as surely.
  *
  * @param {any} app
@@ -3863,8 +3863,8 @@ async function pickLights(session, room, busy, overlaps) {
  * Then five lamps that do not share bulbs with each other, in that priority,
  * falling back to sharing only when the room runs out. The old version was
  * `ordered[Math.min(index, length - 1)]`, which is index-based and therefore
- * blind to groups: in the Garage it handed "Cieling Lamp" to the circadian light
- * and "Ceiling 1 | Garage" to the Colour Curve Light, which are the same two
+ * blind to groups: in the Dining room it handed "Ceiling lamp" to the circadian light
+ * and "Lamp 1 | Dining room" to the Colour Curve Light, which are the same two
  * bulbs. Two of this pass's own devices then wrote different colours to one lamp
  * for the whole run, and T24 and T29 reported the app as unable to hold a value
  * it was holding perfectly. See `lampOverlaps`.
@@ -3890,7 +3890,7 @@ function chooseLamps(rooms, room, busy, overlaps) {
   }
 
   // Only lamps that DIM. The app's light picker also offers anything with
-  // `onoff` — on the reference Homey that is a plug feeding the Garage aircon,
+  // `onoff` — on the reference Homey that is a plug feeding an appliance,
   // which this pass handed to its remote and its Room-sensing Light on
   // 25 October 2026. Nothing was written to it that run, but the `bridge`
   // step switches the remote's lights, and an appliance is not a test lamp.
@@ -4637,7 +4637,7 @@ async function commandPairSpike(api) {
  * **It stays in `room` unless `--house` is typed.** It used to blink every
  * colour-capable lamp in the house, switching the ones that were ON off to test
  * them, while the plan told the reader that `room` was the containment. A
- * command that reaches a child's bedroom has to be asked to by name. With no
+ * command that reaches a bedroom has to be asked to by name. With no
  * `room` set and no `--house`, the house test is SKIPPED with the reason rather
  * than guessing which room was meant.
  *
@@ -4959,8 +4959,8 @@ async function testLamps(api, app, session, label, lamps) {
   const ids = lamps.map(lamp => String(lamp.id));
   // A Homey light group and its members are one set of bulbs behind several
   // ids, so a device driving a member drives the group too. Without this the
-  // Garage group "Cieling Lamp" read as not put back on 25 October 2026, when
-  // what moved it was Garage circadian taking its two members at switch-on.
+  // Dining room group "Ceiling lamp" read as not put back on 25 October 2026, when
+  // what moved it was Dining room circadian taking its two members at switch-on.
   const overlaps = await lampOverlaps(api);
   const before = await Promise.all(ids.map(id => snapshotLamp(api, id)));
   const lit = before.filter(lamp => lamp.values.onoff === true).length;

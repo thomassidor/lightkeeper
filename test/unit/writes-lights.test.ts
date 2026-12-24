@@ -131,7 +131,7 @@ describe('how many of a button\'s lamps another device drives', () => {
   });
 
   test('the case it was written for: the remote holds a group, the curve its members', () => {
-    // "Cieling Lamp" on the reference Homey: a group of three spots, driven by
+    // "Ceiling lamp" on the reference Homey: a group of three spots, driven by
     // the remote as one lamp and by a Colour Curve Light as three.
     const members = (id: string) => (id === 'ceiling' ? ['spotC', 'spotL', 'spotR'] : undefined);
     assert.equal(
@@ -148,7 +148,7 @@ describe('how many of a button\'s lamps another device drives', () => {
 
 describe('the source picker warns about a device that drives its own lights', () => {
   const device = (over: Partial<SourceDevice>): SourceDevice => ({
-    id: 'lk-1', name: 'Studio curve', subtitle: '', values: {}, ...over,
+    id: 'lk-1', name: 'Office curve', subtitle: '', values: {}, ...over,
   });
   const leaveAlone = { name: 'Leave it alone', subtitle: '' };
 

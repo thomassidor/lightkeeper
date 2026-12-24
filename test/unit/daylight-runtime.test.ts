@@ -1327,7 +1327,7 @@ describe('what the day-long capture found', () => {
     await sharedSettle(12);
 
     /**
-     * The Activity Room, where all five overrides in the capture were this: a
+     * The Living room, where all five overrides in the capture were this: a
      * `dim` report below what we wanted, 29.0-29.9 s before that lamp's own
      * `onoff: false`. `dim_zero` cannot catch it — the value is 0.11, not 0 —
      * and `lamp_off` cannot either, because `actualOn` is still true.
@@ -1414,7 +1414,7 @@ describe('what the day-long capture found', () => {
     const raisedAt = h.runtime.diagnostics().targets[0].override?.at;
 
     /**
-     * The Garage lamps from the capture: creeping a hundredth every couple of
+     * The Dining room lamps from the capture: creeping a hundredth every couple of
      * minutes, under something outside this app, each new value re-noting the
      * override that was already standing. An IDENTICAL repeat never gets this
      * far — `applyExternalChange` reports no change and the runtime is not
@@ -1440,7 +1440,7 @@ describe('what the day-long capture found', () => {
     await h.runtime.start();
     await sharedSettle(12);
 
-    // The Garage: four lamps on one bridge, reporting the levels they had been
+    // The Dining room: four lamps on one bridge, reporting the levels they had been
     // left at 4.4 s after the `onoff` edge — past the settle window, because the
     // pass had little to write and only an OPEN window is pushed out.
     h.advance(SETTLE_PAST);

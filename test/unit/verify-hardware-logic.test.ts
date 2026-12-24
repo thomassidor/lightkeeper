@@ -98,7 +98,7 @@ describe('which lamps the pass may touch', () => {
     const app = {
       get: async () => ({
         circadian: [
-          { name: 'Studio curve', targetIds: ['m1'] },
+          { name: 'Office curve', targetIds: ['m1'] },
           { name: markName('left over'), targetIds: ['p'] },
         ],
       }),
@@ -111,7 +111,7 @@ describe('which lamps the pass may touch', () => {
     const overlaps = await lampOverlaps(api);
     const rooms = [
       {
-        zoneName: 'Studio',
+        zoneName: 'Office',
         lights: [
           { id: 'g', name: 'Group', capabilities: ['onoff', 'dim', 'light_temperature'] },
           { id: 'm1', name: 'Spot 1', capabilities: ['onoff', 'dim', 'light_temperature'] },
@@ -119,13 +119,13 @@ describe('which lamps the pass may touch', () => {
           { id: 'p', name: 'Plug lamp', capabilities: ['onoff', 'dim'] },
           { id: 'x', name: 'Dead', capabilities: ['onoff', 'dim'], available: false },
           // The light picker offers anything with `onoff`; an appliance's plug is not a test lamp.
-          { id: 'ac', name: 'Aircon Plug', capabilities: ['onoff'] },
+          { id: 'ac', name: 'Wall plug', capabilities: ['onoff'] },
         ],
       },
       { zoneName: 'Hall', lights: [{ id: 'h', name: 'Hall', capabilities: ['onoff'] }] },
     ];
 
-    const free = chooseLamps(rooms, 'Studio', new Set(), overlaps);
+    const free = chooseLamps(rooms, 'Office', new Set(), overlaps);
     assert.ok(!('error' in free));
     if ('error' in free) return;
     assert.deepEqual(free.picks.map(l => l.id), ['g', 'p'], 'the group takes both of its members');
@@ -137,7 +137,7 @@ describe('which lamps the pass may touch', () => {
     assert.ok(!free.all.some(l => l.id === 'ac'), 'a device that cannot dim is never offered');
     assert.ok(!free.all.some(l => l.id === 'h'), 'another room is never offered');
 
-    const busy = chooseLamps(rooms, 'Studio', new Set(['g']), overlaps);
+    const busy = chooseLamps(rooms, 'Office', new Set(['g']), overlaps);
     if ('error' in busy) throw new Error(busy.error);
     assert.deepEqual(busy.picks.map(l => l.id), ['m1', 'p'],
       'a lamp nobody drives comes before the group the user drives');
@@ -161,8 +161,8 @@ describe('which lamps the pass may touch', () => {
   });
 
   test('"Test my lights" stays in the room unless --house is typed, and refuses with neither', () => {
-    assert.deepEqual(testScope({ room: 'Studio', house: false }), { room: 'Studio' });
-    assert.deepEqual(testScope({ room: 'Studio', house: true }), { room: '' });
+    assert.deepEqual(testScope({ room: 'Office', house: false }), { room: 'Office' });
+    assert.deepEqual(testScope({ room: 'Office', house: true }), { room: '' });
     const refused = testScope({ room: '', house: false });
     assert.ok('skip' in refused && /--house/.test(refused.skip) && /HOMEY_TEST_ROOM/.test(refused.skip));
   });

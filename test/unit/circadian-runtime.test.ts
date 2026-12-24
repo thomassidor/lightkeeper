@@ -651,7 +651,7 @@ describe('somebody changing a light by hand', () => {
 describe('a colour reported by a lamp that is OFF', () => {
   /**
    * Found on hardware, 23 September 2026: a house-wide "Test my lights" sent a
-   * colour to three OFF Studio spots, and the household's own Studio curve —
+   * colour to three OFF Office spots, and the household's own Office curve —
    * which drives them — filed all three as a person, at `light_hue` 0.1, within
    * 200 ms. The same test from Repair does it to the device being repaired, and
    * two devices pre-staging lamps they share do it to each other. An override on
@@ -1190,7 +1190,7 @@ describe('pre-staging that turns out to be unsafe', () => {
    *
    * "Each off-period re-tests once" is sound in a room somebody enters twice an
    * evening and worthless in one on a motion sensor. Measured on the reference
-   * Homey, 17 September 2026: an Activity Room switching every ~112 s, five
+   * Homey, 17 September 2026: a living room switching every ~112 s, five
    * lamps, every one of them refusing every colour it was ever offered — about
    * 326 deterministic failures a day, HALF that device's whole write volume, for
    * a fact re-derived from scratch every two minutes.
@@ -2526,7 +2526,7 @@ describe('the fade-out band, on a curve', () => {
 });
 
 /**
- * What the Garage capture found: a lamp can take an hour and a half to arrive.
+ * What the Dining room capture found: a lamp can take an hour and a half to arrive.
  *
  * Four lamps acked `light_temperature` 0.82, reported 0.57, and then crawled
  * +0.01 every four minutes towards it. The first three steps sat within

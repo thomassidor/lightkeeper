@@ -176,7 +176,7 @@ test('a quiet power transition is not extended by writes that never happened', (
 test('a lamp reporting the value it never left is an ignored write, not a person', () => {
   let now = 0;
   const cache = new TargetStateCache(() => now);
-  // The Garage lamps from the capture: sitting at 0.87, sent 0.82, reporting
+  // The Dining room lamps from the capture: sitting at 0.87, sent 0.82, reporting
   // 0.87 back. The delta is 0.05, well outside OVERRIDE_TOLERANCE, so the
   // tolerance alone can never forgive it.
   cache.initialise('lamp', { onoff: true, light_temperature: 0.87 });
@@ -282,7 +282,7 @@ test('forgetting a target drops what it was reporting before its last write', ()
 });
 
 /**
- * The Garage, from a 19.8-hour capture on the reference Homey. Four lamps on
+ * The Dining room, from a 19.8-hour capture on the reference Homey. Four lamps on
  * one bridge came on together and reported the levels they had been left at
  * 4.4 s later, within 0.4 s of each other — 80 ms after the power-settle window
  * had shut, because the pass had little to write and `finishWrite` only pushes
