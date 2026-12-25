@@ -98,8 +98,10 @@ room that reported it, with its own motion Flow, and are listed below the 1.1.1 
 
 **1.1.3 — a circadian or Colour Curve Light over lamps that can only dim.** The suite proves the
 state and the writes; T218 and T219 are the same on a real dim-only lamp, and are listed below the
-1.1.2 block. This release also carries **`homey-api` 3.21.3**, merged on green CI alone, so it owes
-the full pass on hardware before it is published.
+1.1.2 block. Both were run on 25 December 2026, on firmware 13.7.1-rc.5. This release also carries
+**`homey-api` 3.21.3**, and Thomas chose to upload it without the full pass: installed, every device
+came back in the state it was in and the stored key stayed valid, and that is all hardware has said
+about it. The next release still owes it the full pass.
 
 ### 1.1.0 — Check that lights came on
 
@@ -157,10 +159,10 @@ and how quickly a person reaches for the dimmer.
 
 On a lamp whose device in Homey has a brightness slider and no colour or temperature control.
 
-- [ ] **T218** **It is available, and it dims.** Pair a Circadian light over only that lamp, with
+- [x] **T218** **It is available, and it dims.** Pair a Circadian light over only that lamp, with
       the lamp on. The device is available, the lamp goes to the brightness its *Brightness now*
       shows, and the review screen offers two ways to control lights, not three.
-- [ ] **T219** **Brightness off is explained.** In Repair, turn *Set brightness too* off and save.
+- [x] **T219** **Brightness off is explained.** In Repair, turn *Set brightness too* off and save.
       The device is unavailable and says to turn that switch on. Turn it on again and save: it is
       available within a few seconds.
 
