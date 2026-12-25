@@ -180,7 +180,8 @@
     "noTimeCard": "Questo Homey non offre un trigger orario su cui Lightkeeper possa basarsi, quindi la programmazione non può essere creata. Segnalalo su github.com/thomassidor/lightkeeper/issues indicando la versione del firmware.",
     "noTimezone": "Lightkeeper non riesce a leggere il fuso orario di questo Homey, quindi l'illuminazione basata sull'orario è in pausa. Riavvia l'app e segnalalo se il problema persiste.",
     "noCurve": "Questa luce non ha alcuna configurazione. Riparala per configurarla di nuovo.",
-    "noWarmthTargets": "Nessuna delle luci di questo dispositivo può cambiare il proprio calore, quindi non ha nulla da fare.",
+    "noWarmthTargets": "Nessuna delle luci di questo dispositivo può cambiare il proprio calore o la propria luminosità, quindi non ha nulla da fare.",
+    "brightnessNotFollowed": "Le luci di questo dispositivo possono cambiare solo la luminosità, e questa opzione è disattivata. Apri Ripara e attiva “Imposta anche la luminosità”.",
     "noDaylight": "Questa luce non ha alcuna configurazione. Riparala per configurarla di nuovo.",
     "noDimTargets": "Nessuna delle luci di questo dispositivo può cambiare la propria luminosità, quindi non ha nulla da fare.",
     "daylightFeedback": "Queste luci illuminano il sensore che questo dispositivo legge, quindi continuano ad alzare la propria luminosità. Allontana il sensore dalla loro luce, o abbassa la luminosità dell'estremo luminoso.",
@@ -473,6 +474,7 @@
       "testNote": "Richiede circa 15 secondi. Ogni luce lampeggia una volta, poi torna com'era.",
       "passed": "Si accende con il colore giusto",
       "fallback": "Si è accesa quando è stata impostata, quindi viene aggiornata solo mentre è accesa",
+      "noColour": "Non può cambiare colore, quindi viene aggiornata solo mentre è accesa",
       "testedNow": {
         "one": "Testata proprio ora · la luce è tornata com'era",
         "many": "Testate proprio ora · __count__ luci tornate com'erano",

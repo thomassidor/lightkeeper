@@ -1,4 +1,4 @@
-import { targetDeviceIds } from './target-picker';
+import { resolveSummary, targetDeviceIds } from './target-picker';
 import type { HandlerRegistrar, PairSessionHost } from './pair-session';
 import { LocalisedError } from '../support/localised-error';
 import type { PreStageLampResult } from '../circadian/circadian-runtime';
@@ -40,6 +40,11 @@ import { keepsLightsUpdated, writesLightsField } from '../runtime/writes-lights'
  * so a test of "before" would fail on every lamp there is. `offerBefore: false`
  * removes the option, and `setControl` refuses it rather than trusting the
  * screen — pair sessions are a scriptable surface (platform §14).
+ *
+ * **So is a curve-driven device whose lamps can only dim**, for the same
+ * reason: see `takesNoColour()`. Here it is the lamps that decide and not the
+ * device type, so it is read per review, and nothing refuses "before" — chosen
+ * by a script it pre-stages no lamp, like any choice nobody tested.
  */
 
 export type ControlMode = 'after' | 'before' | 'none';
@@ -120,6 +125,22 @@ export function controlWarningKey(plan: ControlPlan): string | null {
   return (plan.preStageLights ?? []).length === 0 ? 'warnings.preStageUntested' : null;
 }
 
+/** One lamp's answer from this session's test. See `PreStageLampResult`. */
+export interface TestedLamp {
+  deviceId: string;
+  name: string;
+  ok: boolean;
+  /** Not tested, having no colour to set: the screen says so instead of "came on". */
+  noColour?: true;
+}
+
+/** The same answer as the review screen is sent it. */
+type DrawnLamp = Omit<TestedLamp, 'deviceId'>;
+
+function drawn({ name, ok, noColour }: DrawnLamp): DrawnLamp {
+  return { name, ok, ...(noColour ? { noColour } : {}) };
+}
+
 /** The slice of a driver's session state the choice moves. */
 export interface ControlState {
   /** Absent on a Room-sensing Light, which has nothing to pre-stage. */
@@ -128,7 +149,7 @@ export interface ControlState {
   preStageLights?: string[] | undefined;
   writesLights: boolean;
   /** This SESSION's test, with names, for the review to draw. Never stored. */
-  tested?: Array<{ deviceId: string; name: string; ok: boolean }> | undefined;
+  tested?: TestedLamp[] | undefined;
   target?: TargetSpec | undefined;
 }
 
@@ -194,10 +215,10 @@ export function registerControlHandlers(
 
   handler('testPreStage', async () => {
     const outcome = await probe();
-    state.tested = outcome.lights.map(lamp => ({ deviceId: lamp.deviceId, name: lamp.name, ok: lamp.ok }));
+    state.tested = outcome.lights.map(lamp => ({ deviceId: lamp.deviceId, ...drawn(lamp) }));
     state.preStageLights = outcome.lights.filter(lamp => lamp.ok).map(lamp => lamp.deviceId);
     return {
-      lights: state.tested.map(({ name, ok }) => ({ name, ok })),
+      lights: state.tested.map(drawn),
       restored: outcome.lights.filter(lamp => lamp.restored).length,
       ...(outcome.reason !== undefined ? { reason: outcome.reason } : {}),
     };
@@ -215,7 +236,22 @@ export interface ReviewControl {
    * the stored list read back against today's lamps. `fresh` says which, so the
    * screen can say "Tested just now" only when it was.
    */
-  tested?: { fresh: boolean; lights: Array<{ name: string; ok: boolean }> };
+  tested?: { fresh: boolean; lights: DrawnLamp[] };
+}
+
+/**
+ * Whether every lamp this session chose is there to be asked, and none of them
+ * takes a warmth or a colour.
+ *
+ * "There to be asked" matters: a lamp missing from the catalogue has no
+ * capabilities to read, and answering "none" for it would take the option away
+ * — and move a stored choice — over a lamp that is only gone for the moment.
+ */
+async function takesNoColour(host: PairSessionHost, target: TargetSpec | undefined): Promise<boolean> {
+  if (!target) return false;
+  const { count, support } = await resolveSummary(host.app.catalog, target);
+  return count > 0 && support.total === count
+    && support.light_temperature === 0 && support.light_hue === 0;
 }
 
 /**
@@ -225,12 +261,19 @@ export interface ReviewControl {
  * the lamps that passed last time — so those are read back against the lamps
  * the device drives today, a lamp added since reading as the fallback it is
  * until it is tested.
+ *
+ * Over lamps that can only dim there is nothing to set in advance, so "before"
+ * is not offered — and a session that arrives with it chosen is moved to
+ * "after", which is what it already does. Left alone, the saved device would go
+ * on asking for a test that no lamp of its can take (`controlWarningKey`).
  */
 export async function reviewControl(
   host: PairSessionHost,
   state: ControlState,
-  offerBefore: boolean,
+  canSetBefore: boolean,
 ): Promise<ReviewControl> {
+  const offerBefore = canSetBefore && !await takesNoColour(host, state.target);
+  if (canSetBefore && !offerBefore && controlModeOf(state) === 'before') applyControlMode(state, 'after');
   const modes: ControlMode[] = offerBefore ? ['after', 'before', 'none'] : ['after', 'none'];
   const ids = state.target ? await targetDeviceIds(host.app.catalog, state.target) : [];
   // A mode this device cannot offer reads as the default rather than as a
@@ -248,13 +291,16 @@ export async function reviewControl(
     && testedIds.size === ids.length && ids.every(id => testedIds.has(id));
 
   if (sameLamps) {
-    control.tested = { fresh: true, lights: state.tested!.map(({ name, ok }) => ({ name, ok })) };
+    control.tested = { fresh: true, lights: state.tested!.map(drawn) };
   } else if (state.preStageLights !== undefined && ids.length > 0) {
     const passed = new Set(state.preStageLights);
-    const lights: Array<{ name: string; ok: boolean }> = [];
+    const lights: DrawnLamp[] = [];
     for (const id of ids) {
       const device = await host.app.catalog.device(id);
-      lights.push({ name: device?.name ?? id, ok: passed.has(id) });
+      const ok = passed.has(id);
+      const noColour = !ok && device !== undefined
+        && !device.capabilities.some(c => c === 'light_temperature' || c === 'light_hue');
+      lights.push({ name: device?.name ?? id, ok, ...(noColour ? { noColour } : {}) });
     }
     control.tested = { fresh: false, lights };
   }

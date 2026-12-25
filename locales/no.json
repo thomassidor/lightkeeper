@@ -173,7 +173,8 @@
     "noTimeCard": "Denne Homey-en har ikke et tidskort som Lightkeeper kan bygge på, så tidsplanen kan ikke opprettes. Meld gjerne fra om dette på github.com/thomassidor/lightkeeper/issues, sammen med fastvareversjonen din.",
     "noTimezone": "Lightkeeper kan ikke lese tidssonen til denne Homey-en, så tidsstyrt lys er satt på pause. Start appen på nytt, og meld fra hvis det fortsetter.",
     "noCurve": "Dette lyset har ingen konfigurasjon. Reparer det for å sette det opp på nytt.",
-    "noWarmthTargets": "Ingen av lysene til denne enheten kan endre varmen, så det er ingenting for den å gjøre.",
+    "noWarmthTargets": "Ingen av lysene til denne enheten kan endre varmen eller lysstyrken, så det er ingenting for den å gjøre.",
+    "brightnessNotFollowed": "Lysene til denne enheten kan bare endre lysstyrken, og det er slått av. Åpne Reparer og slå på «Still inn lysstyrke også».",
     "noDaylight": "Dette lyset har ingen konfigurasjon. Reparer det for å sette det opp på nytt.",
     "noDimTargets": "Ingen av lysene til denne enheten kan endre lysstyrken, så det er ingenting for den å gjøre.",
     "daylightFeedback": "Disse lampene lyser på sensoren denne enheten leser, så de fortsetter å skru opp sin egen lysstyrke. Flytt sensoren bort fra lyset deres, eller senk lysstyrken i den lyse enden.",
@@ -452,6 +453,7 @@
       "testNote": "Tar omtrent 15 sekunder. Hvert lys blinker én gang og går så tilbake til slik det var.",
       "passed": "Slås på i riktig farge",
       "fallback": "Slo seg på da det ble stilt inn, så det oppdateres bare mens det er på",
+      "noColour": "Kan ikke endre farge, så det oppdateres bare mens det er på",
       "testedNow": {
         "one": "Testet akkurat nå · lyset er tilbake slik det var",
         "other": "Testet akkurat nå · __count__ lys er tilbake slik de var"

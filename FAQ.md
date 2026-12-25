@@ -122,6 +122,16 @@ want "warm at night, cool in the day". There is **no way to convert one into the
 no mechanism for changing a device's driver — but adding one is cheap, since neither needs an API
 key or writes any Flows.
 
+### Can I use a circadian light with bulbs that can only dim?
+
+Yes, and a Colour Curve Light too. A bulb with no colour and no colour temperature follows the
+**brightness** of the day and is sent nothing else, so keep **Set brightness too** on. With it off
+such a bulb has nothing to follow, and a device with only such bulbs says so. You can mix them with
+colour bulbs in one device: each light follows what it can do.
+
+They are updated while they are on. *Keep lights updated, even while off* is for colour only, because
+setting a brightness is what switches a light on.
+
 ### What does a Room-sensing Light do that a schedule cannot?
 
 A schedule happens **at a time**. A Room-sensing Light happens **all the time**.

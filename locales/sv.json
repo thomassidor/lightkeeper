@@ -173,7 +173,8 @@
     "noTimeCard": "Den här Homey erbjuder ingen tidsutlösare som Lightkeeper kan bygga på, så schemat kan inte skapas. Rapportera det på github.com/thomassidor/lightkeeper/issues och ange din firmwareversion.",
     "noTimezone": "Lightkeeper kan inte läsa den här Homeys tidszon, så tidsstyrd belysning är pausad. Starta om appen och rapportera det om det fortsätter.",
     "noCurve": "Det här ljuset har ingen konfiguration. Reparera det för att ställa in det igen.",
-    "noWarmthTargets": "Ingen av den här enhetens lampor kan ändra sin värme, så den har inget att göra.",
+    "noWarmthTargets": "Ingen av den här enhetens lampor kan ändra sin värme eller ljusstyrka, så den har inget att göra.",
+    "brightnessNotFollowed": "Den här enhetens lampor kan bara ändra sin ljusstyrka, och det är avstängt. Öppna Reparera och slå på ”Ställ in ljusstyrka också”.",
     "noDaylight": "Det här ljuset har ingen konfiguration. Reparera det för att ställa in det igen.",
     "noDimTargets": "Ingen av den här enhetens lampor kan ändra sin ljusstyrka, så den har inget att göra.",
     "daylightFeedback": "Lamporna lyser upp sensorn som den här enheten läser, så de fortsätter att höja sin egen ljusstyrka. Flytta sensorn bort från deras ljus eller sänk ljusstyrkan i den ljusa änden.",
@@ -452,6 +453,7 @@
       "testNote": "Tar ungefär 15 sekunder. Varje lampa blinkar en gång och återgår sedan till hur den var.",
       "passed": "Tänds i rätt färg",
       "fallback": "Tändes när den ställdes in, så den uppdateras bara medan den är tänd",
+      "noColour": "Kan inte ändra färg, så den uppdateras bara medan den är tänd",
       "testedNow": {
         "one": "Testad nyss · lampan är tillbaka som den var",
         "other": "Testade nyss · __count__ lampor tillbaka som de var"

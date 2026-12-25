@@ -7,6 +7,28 @@ already added working as you set it up. Anything that would need Homey's **Repai
 adding a device again, or losing a setting you chose arrives only as a new major version, and its
 entry here says exactly what. [More in the FAQ](FAQ.md#is-this-finished).
 
+## 1.1.3
+
+**A Circadian light or a Colour Curve Light over ordinary dimmable bulbs works.** Reported in the
+community thread: a circadian light whose bulbs have neither colour nor colour temperature was
+unavailable, saying none of its lights could change their warmth, however often the light test in
+Repair was run.
+
+- **Only the health check was wrong.** The curve already dimmed such bulbs, but `assessHealth()`
+  counted warmth and colour as the only things a curve can drive, and took the device offline when
+  no lamp had either. Brightness counts now, wherever the device sets it. An existing device comes
+  back by itself after the update. A bulb that can only dim is sent brightness and nothing else, and
+  only while it is on. Lights with warmth or colour are driven exactly as before.
+- **With *Set brightness too* off, such a device still has nothing to do**, and now says which switch
+  to turn on. Lights that can neither dim nor change warmth get a message that says that.
+- **The light test no longer says such a bulb "turned on when set".** It was never tested, having no
+  colour to set in advance, and the result says so.
+- **A device with only such bulbs is not offered *Keep lights updated, even while off*.** Setting a
+  brightness is what switches a light on, so there is nothing to do in advance. One that had it
+  chosen kept asking for a test that no light of its could pass; saving it in Repair now moves it to
+  *while they're on*, which is what it was doing already.
+- **`homey-api` 3.21.3** ships with this release (1.1.2 carried 3.21.0). No change you should notice.
+
 ## 1.1.2
 
 **The "Set lights the Lightkeeper way" card stops turning a light back down while you turn it up.**

@@ -320,6 +320,15 @@ async function applied(h: { runtime: { drain(): Promise<void> } }): Promise<void
   await settle();
 }
 
+/** A plan that sets brightness too, which is what a new circadian light stores. */
+const dimmed = () => plan({
+  adjustBrightness: true,
+  points: [
+    { id: 'day', anchor: { kind: 'clock', at: 12 * 60 }, warmth: 0.2, brightness: 0.8 },
+    { id: 'night', anchor: { kind: 'clock', at: 23 * 60 }, warmth: 1, brightness: 0.2 },
+  ],
+});
+
 interface Written { deviceId: string; capability: string; value: unknown }
 
 const temperatures = (writes: Written[]) =>
@@ -923,6 +932,8 @@ describe('pre-staging that turns out to be unsafe', () => {
     const outcome = await finish(h, h.runtime.probePreStageAll(0));
 
     assert.equal(outcome.lights[0]!.ok, false);
+    // What keeps the screen from saying it "turned on when set".
+    assert.equal(outcome.lights[0]!.noColour, true);
     assert.equal(h.writes.length, 0);
   });
 
@@ -1501,6 +1512,19 @@ describe('pre-staging that turns out to be unsafe', () => {
     assert.equal(h.runtime.currentState, 'needs_repair');
   });
 
+  test('the probe says so when no light takes a colour, rather than that they are on', async () => {
+    const h = harness({
+      plan: plan({ preStage: true, target: { kind: 'devices', deviceIds: ['l1'] } }),
+      devices: [light('l1', ['onoff', 'dim'], { onoff: false })],
+    });
+    await h.runtime.startIdle();
+
+    const outcome = await h.runtime.probePreStage(0);
+    assert.equal(outcome.deviceId, null);
+    assert.match(outcome.reason ?? '', /none of these lights takes a colour/);
+    assert.equal(h.writes.length, 0);
+  });
+
   test('the probe says so when every light is already on', async () => {
     const h = harness({ plan: plan({ preStage: true }) });
     await h.runtime.startIdle();
@@ -1530,7 +1554,59 @@ describe('health', () => {
     await h.runtime.start();
 
     assert.equal(h.runtime.currentState, 'needs_repair');
-    assert.equal((h.states.at(-1)?.detail as any)?.key, 'state.noWarmthTargets');
+    // One of the two dims and the plan leaves brightness alone, so the message
+    // names the switch that would make the device work.
+    assert.equal((h.states.at(-1)?.detail as any)?.key, 'state.brightnessNotFollowed');
+  });
+
+  test('a lamp that can only switch has nothing to follow, brightness or not', async () => {
+    for (const adjustBrightness of [true, false]) {
+      const h = harness({
+        plan: { ...dimmed(), adjustBrightness, target: { kind: 'devices', deviceIds: ['l1'] } },
+        devices: [light('l1', ['onoff'])],
+      });
+      await h.runtime.start();
+
+      assert.equal(h.runtime.currentState, 'needs_repair');
+      assert.equal((h.states.at(-1)?.detail as any)?.key, 'state.noWarmthTargets');
+    }
+  });
+
+  /**
+   * lk-001, from a real house: a circadian light over ordinary dimmable bulbs
+   * was unavailable for having no warmth to change, although the brightness
+   * half of its curve drives them.
+   */
+  test('dim-only lamps follow the brightness, and are sent nothing else', async () => {
+    const h = harness({
+      plan: dimmed(),
+      devices: [light('l1', ['onoff', 'dim']), light('l2', ['onoff', 'dim'], { onoff: false })],
+    });
+    await h.runtime.start();
+    await applied(h);
+
+    assert.equal(h.runtime.currentState, 'ready');
+    // Only the lamp that is on: a `dim` write would switch the other one on.
+    assert.deepEqual(h.writes.map(w => [w.deviceId, w.capability]), [['l1', 'dim']]);
+
+    h.report('l2', 'onoff', true);
+    await applied(h);
+    assert.deepEqual(
+      h.writes.map(w => [w.deviceId, w.capability]), [['l1', 'dim'], ['l2', 'dim']],
+      'and the other one as it comes on',
+    );
+    assert.equal(h.runtime.diagnostics().targets[0]!.canDim, true);
+  });
+
+  test('a dim-only lamp beside a warm one changes nothing for the warm one', async () => {
+    const h = harness({ plan: dimmed(), devices: [light('l1', ['onoff', 'dim']), light('l2')] });
+    await h.runtime.start();
+    await applied(h);
+
+    assert.equal(h.runtime.currentState, 'ready');
+    const sent = (id: string) => h.writes.filter(w => w.deviceId === id).map(w => w.capability).sort();
+    assert.deepEqual(sent('l1'), ['dim']);
+    assert.deepEqual(sent('l2'), ['dim', 'light_temperature']);
   });
 
   /**

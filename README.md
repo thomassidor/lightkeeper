@@ -71,7 +71,7 @@ blocks, and one switch on the tile pauses them all.
 
 Moves lights through the colours of the day. Set how warm **morning**, **midday** and **evening**
 should be; the boundaries follow your own sunrise and sunset through the year. Brightness is
-optional.
+optional, and it is what bulbs that can only dim follow.
 
 </td>
 </tr>
@@ -200,15 +200,16 @@ is shared only if you choose. [`docs/privacy.md`](docs/privacy.md) has the full 
 
 ## Changelog
 
-**1.1.2**
+**1.1.3**
 
-- **The *Set lights the Lightkeeper way* card no longer turns a light back down** that you turned
-  up right after it switched the light on.
-- **A Homey group counts as the lights in it**, so turning up one spot in a group is left alone too.
-- **It stops resending values a light already has**, which is what was hiding your changes.
+- **A Circadian light or Colour Curve Light works with bulbs that can only dim.** Their brightness
+  follows the day; a device with only such bulbs used to be unavailable.
+- **If brightness is switched off on such a device, it says which switch to turn on.**
+- **The light test on the last screen no longer says such a bulb "turned on when set".**
 
 | Version | What changed |
 |---|---|
+| **1.1.2** | The *Set lights* card no longer turns a light back down that you turned up right after it came on, and a Homey group counts as the lights in it |
 | **1.1.1** | The *Set lights* card leaves a light you changed by hand alone, with a choice to overrule it |
 | **1.1.0** | Light schedules can check that their lights came on, and say when one never did |
 | **1.0.0** | Out of early access, every brightness is Homey's own number, clearer names for how a device controls your lights |
