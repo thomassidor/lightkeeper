@@ -173,7 +173,8 @@
     "noTimeCard": "This Homey does not offer a time trigger Lightkeeper can build on, so the schedule cannot be created. Please report this at github.com/thomassidor/lightkeeper/issues with your firmware version.",
     "noTimezone": "Lightkeeper cannot read this Homey's timezone, so time-based lighting is paused. Restart the app and report this if it persists.",
     "noCurve": "This light has no configuration. Repair it to set it up again.",
-    "noWarmthTargets": "None of this device's lights can change their warmth, so there is nothing for it to do.",
+    "noWarmthTargets": "None of this device's lights can change their warmth or brightness, so there is nothing for it to do.",
+    "brightnessNotFollowed": "This device's lights can only change their brightness, and it is not set to do that. Open Repair and turn on “Set brightness too”.",
     "noDaylight": "This light has no configuration. Repair it to set it up again.",
     "noDimTargets": "None of this device's lights can change their brightness, so there is nothing for it to do.",
     "daylightFeedback": "These lamps are brightening the sensor this device reads, so they keep raising their own brightness. Move the sensor away from their light, or lower the brightness at the bright end.",
@@ -452,6 +453,7 @@
       "testNote": "Takes about 15 seconds. Each light blinks once, then goes back to how it was.",
       "passed": "Turns on in the right colour",
       "fallback": "Turned on when set, so it is only updated while on",
+      "noColour": "Cannot change colour, so it is only updated while on",
       "testedNow": {
         "one": "Tested just now · the light is back to how it was",
         "other": "Tested just now · __count__ lights back to how they were"

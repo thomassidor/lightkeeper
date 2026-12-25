@@ -297,6 +297,30 @@ describe('save and repair', () => {
     assert.equal(applied[0].transition, 'quick');
   });
 
+  test('a repair over lamps that only dim saves a device that asks for no test', async () => {
+    // lk-001: chosen "even while off", tested as often as Repair was opened, and
+    // still asking for the test.
+    const r = rig([{
+      id: 'l1', name: 'Ceiling bulb', zone: 'z-living', class: 'light', capabilities: { onoff: true, dim: 0.5 },
+    }]);
+    const session = new FakePairSession();
+    const applied: any[] = [];
+    await r.driver.onRepair(session, {
+      getStoreValue: () => ({
+        schemaVersion: 2, enabled: true, target: { kind: 'devices', deviceIds: ['l1'] },
+        zones: DEFAULT_ZONES, adjustBrightness: true, transition: 'balanced',
+        preStage: true, preStageLights: [],
+      }),
+      applyPlan: async (plan: unknown) => { applied.push(plan); },
+    });
+
+    const review = await session.call('getReview');
+    assert.deepEqual(review.control.modes, ['after', 'none']);
+    await session.call('save', '');
+    assert.equal(applied[0].preStage, false);
+    assert.equal(applied[0].adjustBrightness, true);
+  });
+
   test('a repair with nothing stored falls back to the defaults rather than throwing', async () => {
     const r = rig();
     const session = new FakePairSession();

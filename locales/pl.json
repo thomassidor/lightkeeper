@@ -187,7 +187,8 @@
     "noTimeCard": "Ten Homey nie oferuje wyzwalacza czasu, na którym Lightkeeper mógłby się oprzeć, więc nie da się utworzyć harmonogramu. Zgłoś to na github.com/thomassidor/lightkeeper/issues i podaj wersję oprogramowania.",
     "noTimezone": "Lightkeeper nie może odczytać strefy czasowej tego Homey, więc oświetlenie zależne od czasu jest wstrzymane. Uruchom aplikację ponownie i zgłoś problem, jeśli nie ustąpi.",
     "noCurve": "To światło nie ma konfiguracji. Napraw je, aby skonfigurować je ponownie.",
-    "noWarmthTargets": "Żadne ze świateł tego urządzenia nie potrafi zmieniać ciepła barwy, więc nie ma ono nic do zrobienia.",
+    "noWarmthTargets": "Żadne ze świateł tego urządzenia nie potrafi zmieniać ciepła barwy ani jasności, więc nie ma ono nic do zrobienia.",
+    "brightnessNotFollowed": "Światła tego urządzenia potrafią zmieniać tylko jasność, a to jest wyłączone. Otwórz „Napraw” i włącz „Ustaw też jasność”.",
     "noDaylight": "To światło nie ma konfiguracji. Napraw je, aby skonfigurować je ponownie.",
     "noDimTargets": "Żadne ze świateł tego urządzenia nie potrafi zmieniać jasności, więc nie ma ono nic do zrobienia.",
     "daylightFeedback": "Te lampy oświetlają czujnik, z którego korzysta to urządzenie, więc same podnoszą swoją jasność. Odsuń czujnik od ich światła albo zmniejsz jasność dla jasnego pomieszczenia.",
@@ -494,6 +495,7 @@
       "testNote": "Trwa około 15 sekund. Każde światło mignie raz, a potem wróci do poprzedniego stanu.",
       "passed": "Włącza się we właściwej barwie",
       "fallback": "Włączyło się przy ustawianiu, więc jest aktualizowane tylko, gdy jest włączone",
+      "noColour": "Nie potrafi zmieniać koloru, więc jest aktualizowane tylko, gdy jest włączone",
       "testedNow": {
         "one": "Przetestowano przed chwilą · światło wróciło do poprzedniego stanu",
         "few": "Przetestowano przed chwilą · __count__ światła wróciły do poprzedniego stanu",

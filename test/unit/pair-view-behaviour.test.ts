@@ -1185,6 +1185,24 @@ describe('the review screen', () => {
     assert.match(String(view.byId('rv-control')!.querySelector('.note')!.textContent), /testedNow/);
   });
 
+  test('a lamp with no colour is not said to have turned on when set', async () => {
+    const view = run({
+      control: {
+        ...THREE, selected: 'before',
+        tested: {
+          fresh: true,
+          lights: [{ name: 'Shelf strip', ok: false }, { name: 'Hall bulb', ok: false, noColour: true }],
+        },
+      },
+    });
+    await view.settle();
+
+    assert.deepEqual(
+      view.byId('rv-control')!.querySelectorAll('.sub').map(sub => sub.textContent),
+      ['review.control.fallback', 'review.control.noColour'],
+    );
+  });
+
   test('a repair reads back the last test and offers to run it again', async () => {
     const view = run({
       control: {

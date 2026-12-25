@@ -1088,8 +1088,9 @@ function __lkBootRv(Homey) {
       return;
     }
     el.controlBlock.style.display = '';
-    // A Room-sensing Light has no colour to change, so its first option says
-    // what it does change: the brightness.
+    // A Room-sensing Light has no colour to change, and nor does a device whose
+    // lamps can only dim, so the first option says what does change: the
+    // brightness.
     var brightnessOnly = control.modes.indexOf('before') === -1;
     for (var i = 0; i < control.modes.length; i++) {
       el.control.appendChild(renderMode(control.modes[i], brightnessOnly));
@@ -1137,8 +1138,11 @@ function __lkBootRv(Homey) {
       lamp.appendChild(node('span', 'dot'));
       var text = node('span', 'text');
       text.appendChild(node('div', 'name', tested.lights[i].name));
+      // A lamp with no colour was not tested, so it did not "turn on when set".
       text.appendChild(node('div', 'sub', lk.t(tested.lights[i].ok
-        ? 'review.control.passed' : 'review.control.fallback')));
+        ? 'review.control.passed'
+        : tested.lights[i].noColour
+          ? 'review.control.noColour' : 'review.control.fallback')));
       lamp.appendChild(text);
       list.appendChild(lamp);
     }

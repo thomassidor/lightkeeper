@@ -19,7 +19,7 @@ import { AXES_FOR_MODE } from '../../lib/outputs/intent-planner';
 import {
   registerIntroHandler, registerReviewHandler, transitionKey, warmthKey, warmthSwatch,
 } from '../../lib/pairing/flow-screens';
-import { registerControlHandlers, reviewControl } from '../../lib/pairing/control-choice';
+import { registerControlHandlers, reviewControl, type TestedLamp } from '../../lib/pairing/control-choice';
 import {
   curvePreStageProbe,
   handlerRegistrar,
@@ -61,7 +61,7 @@ interface SessionState {
   /** The lamps the review screen's test proved. Absent = never tested. */
   preStageLights?: string[] | undefined;
   /** This session's test, with names, for the review to draw back. */
-  tested?: Array<{ deviceId: string; name: string; ok: boolean }> | undefined;
+  tested?: TestedLamp[] | undefined;
   /** Keep the lights up to date all day, or only publish. See lib/runtime/writes-lights.ts. */
   writesLights: boolean;
   /**

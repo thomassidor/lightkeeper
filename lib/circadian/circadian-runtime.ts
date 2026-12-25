@@ -300,6 +300,13 @@ export interface PreStageLampResult {
   restored: boolean;
   /** Why not, in words a log can carry. Absent on a pass. */
   reason?: string;
+  /**
+   * It takes neither warmth nor this curve's colour, so it was not tested and
+   * did nothing wrong: at most its brightness follows, and never while it is
+   * off. Its own field because the screen says something else for it than for a
+   * lamp that came on.
+   */
+  noColour?: true;
 }
 
 /**
@@ -359,6 +366,8 @@ export interface CircadianDiagnostics extends ReturnType<ControlHistory<Circadia
     id: string;
     on: boolean | null;
     canWarm: boolean;
+    /** False here and on both colour axes is a lamp nothing can drive. */
+    canDim: boolean;
     /**
      * Whether this lamp takes the colour leg rather than the temperature one.
      *
@@ -1865,15 +1874,17 @@ export class CircadianRuntime {
      * test.
      */
     const wantsColour = value.color !== undefined;
+    const canPreSet = (id: string) => this.cache.supports(id, 'light_temperature')
+      || (wantsColour && this.cache.supports(id, 'light_hue'));
     const index = this.targetIds.findIndex(id =>
-      this.cache.state(id).actualOn !== true
-      && (this.cache.supports(id, 'light_temperature')
-        || (wantsColour && this.cache.supports(id, 'light_hue'))));
+      this.cache.state(id).actualOn !== true && canPreSet(id));
 
     if (index === -1) {
       return {
         deviceId: null, stayedOff: false, restored: false,
-        reason: 'every light is already on, so there is nothing to pre-set',
+        reason: this.targetIds.some(canPreSet)
+          ? 'every light is already on, so there is nothing to pre-set'
+          : 'none of these lights takes a colour or colour temperature, so there is nothing to pre-set',
       };
     }
 
@@ -2062,7 +2073,7 @@ export class CircadianRuntime {
     if (!onColour && !this.cache.supports(deviceId, 'light_temperature')) {
       // A brightness-only lamp has nothing to set in advance: a `dim` write is
       // what switches a lamp on (platform §12). Not a failure, just a fallback.
-      return result(false, true, 'takes no colour or colour temperature');
+      return { ...result(false, true, 'takes no colour or colour temperature'), noColour: true };
     }
 
     // The mode too, which `reportedValues` leaves out: the test's own write
@@ -2240,23 +2251,38 @@ export class CircadianRuntime {
      * 'partial' by way of assessTargets — a group where three of five lights can
      * change colour still works, and says so.
      *
-     * "Cannot drive" is both axes, not just temperature. `planWrites()` sends a
-     * palette colour to a lamp with `light_hue` and the point's warmth to one
+     * "Cannot drive" is every axis this plan writes, not just temperature.
+     * `planWrites()` sends a palette colour to a lamp with `light_hue` and the point's warmth to one
      * without, so a Colour Curve Light whose points carry colours drives a COLOUR-ONLY
      * lamp perfectly — and this reported it as "None of its lights can change
      * their warmth" and took the device offline. The pairing screen's own probe
      * tests such a lamp quite happily, so the two disagreed: pair it, watch the
      * test pass, save, and find it unavailable.
+     *
+     * Brightness is the third axis and was the next one missed, the same way:
+     * an ordinary dimmable bulb has neither colour axis, `planWrites()` dimmed
+     * it along the curve, and a device over nothing but such bulbs was taken
+     * offline (reported from a real house, December 2026).
      */
     const wantsColour = this.plan.points.some(point => point.color !== undefined);
-    const drivable = this.targetIds.filter(id =>
+    const drivable = this.targetIds.some(id =>
       this.cache.supports(id, 'light_temperature')
-      || (wantsColour && this.cache.supports(id, 'light_hue')));
-    if (this.targetIds.length > 0 && drivable.length === 0) {
-      this.setState('needs_repair', {
-        key: 'state.noWarmthTargets',
-        text: 'None of its lights can change their warmth.',
-      });
+      || (wantsColour && this.cache.supports(id, 'light_hue'))
+      || (this.plan.adjustBrightness && this.cache.supports(id, 'dim')));
+    if (this.targetIds.length > 0 && !drivable) {
+      // Lamps that dim, under a plan that leaves brightness alone, are one
+      // switch away from working — so say which switch.
+      const couldDim = !this.plan.adjustBrightness
+        && this.targetIds.some(id => this.cache.supports(id, 'dim'));
+      this.setState('needs_repair', couldDim
+        ? {
+          key: 'state.brightnessNotFollowed',
+          text: 'Its lights can only dim, and this plan does not set brightness.',
+        }
+        : {
+          key: 'state.noWarmthTargets',
+          text: 'None of its lights can change their warmth or brightness.',
+        });
       return;
     }
 
@@ -2449,6 +2475,7 @@ export class CircadianRuntime {
         id,
         on: this.cache.state(id).actualOn ?? null,
         canWarm: this.cache.supports(id, 'light_temperature'),
+        canDim: this.cache.supports(id, 'dim'),
         // `light_hue` and not `light_mode`, because that is the capability the
         // colour/temperature split itself tests — see planWrites.
         canColor: this.cache.supports(id, 'light_hue'),

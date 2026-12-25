@@ -173,7 +173,8 @@
     "noTimeCard": "Dieser Homey bietet keinen Zeit-Auslöser, auf dem Lightkeeper aufbauen kann, daher kann der Zeitplan nicht erstellt werden. Bitte melde das unter github.com/thomassidor/lightkeeper/issues mit deiner Firmware-Version.",
     "noTimezone": "Lightkeeper kann die Zeitzone dieses Homey nicht lesen, daher ist die zeitgesteuerte Beleuchtung pausiert. Starte die App neu und melde es, wenn es so bleibt.",
     "noCurve": "Dieses Licht hat keine Konfiguration. Repariere es, um es neu einzurichten.",
-    "noWarmthTargets": "Keines der Lichter dieses Geräts kann seine Wärme ändern, daher gibt es für das Gerät nichts zu tun.",
+    "noWarmthTargets": "Keines der Lichter dieses Geräts kann seine Wärme oder Helligkeit ändern, daher gibt es für das Gerät nichts zu tun.",
+    "brightnessNotFollowed": "Die Lichter dieses Geräts können nur ihre Helligkeit ändern, und das ist ausgeschaltet. Öffne Reparieren und schalte „Auch Helligkeit einstellen“ ein.",
     "noDaylight": "Dieses Licht hat keine Konfiguration. Repariere es, um es neu einzurichten.",
     "noDimTargets": "Keines der Lichter dieses Geräts kann seine Helligkeit ändern, daher gibt es für das Gerät nichts zu tun.",
     "daylightFeedback": "Diese Lampen beleuchten den Sensor, den dieses Gerät liest, und erhöhen so immer weiter ihre eigene Helligkeit. Stelle den Sensor außerhalb ihres Lichts auf oder senke die Helligkeit am hellen Ende.",
@@ -452,6 +453,7 @@
       "testNote": "Dauert etwa 15 Sekunden. Jedes Licht blinkt einmal und kehrt dann in seinen vorherigen Zustand zurück.",
       "passed": "Geht in der richtigen Farbe an",
       "fallback": "Hat sich beim Einstellen eingeschaltet, daher wird es nur angepasst, solange es an ist",
+      "noColour": "Kann die Farbe nicht ändern, daher wird es nur angepasst, solange es an ist",
       "testedNow": {
         "one": "Gerade getestet · das Licht ist wieder wie vorher",
         "other": "Gerade getestet · __count__ Lichter sind wieder wie vorher"

@@ -173,7 +173,8 @@
     "noTimeCard": "Deze Homey biedt geen tijdtrigger waarop Lightkeeper kan bouwen, dus het schema kan niet worden gemaakt. Meld dit op github.com/thomassidor/lightkeeper/issues met je firmwareversie.",
     "noTimezone": "Lightkeeper kan de tijdzone van deze Homey niet lezen, dus verlichting op basis van tijd is gepauzeerd. Herstart de app en meld het als het zo blijft.",
     "noCurve": "Deze lamp heeft geen configuratie. Repareer hem om hem opnieuw in te stellen.",
-    "noWarmthTargets": "Geen van de lampen van dit apparaat kan zijn warmte veranderen, dus er is niets voor te doen.",
+    "noWarmthTargets": "Geen van de lampen van dit apparaat kan zijn warmte of helderheid veranderen, dus er is niets voor te doen.",
+    "brightnessNotFollowed": "De lampen van dit apparaat kunnen alleen hun helderheid veranderen, en dat staat uit. Open Repareren en zet “Ook helderheid instellen” aan.",
     "noDaylight": "Deze lamp heeft geen configuratie. Repareer hem om hem opnieuw in te stellen.",
     "noDimTargets": "Geen van de lampen van dit apparaat kan zijn helderheid veranderen, dus er is niets voor te doen.",
     "daylightFeedback": "Deze lampen verlichten de sensor die dit apparaat leest, dus ze blijven hun eigen helderheid verhogen. Zet de sensor buiten hun licht, of verlaag de helderheid aan de heldere kant.",
@@ -452,6 +453,7 @@
       "testNote": "Duurt ongeveer 15 seconden. Elke lamp knippert één keer en gaat daarna terug naar hoe hij was.",
       "passed": "Gaat in de juiste kleur aan",
       "fallback": "Ging aan bij het instellen, dus hij wordt alleen bijgewerkt als hij aan is",
+      "noColour": "Kan niet van kleur veranderen, dus hij wordt alleen bijgewerkt als hij aan is",
       "testedNow": {
         "one": "Zojuist getest · de lamp staat weer zoals hij was",
         "other": "Zojuist getest · __count__ lampen staan weer zoals ze waren"

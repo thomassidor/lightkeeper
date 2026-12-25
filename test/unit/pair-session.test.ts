@@ -126,7 +126,15 @@ function rig(options: RigOptions = {}) {
         // The real predicates, reproduced: a light has `onoff` and is not ours.
         lightCandidates: async () => devices.filter(d => d.capabilities.includes('onoff')),
         lightsInZone: async () => devices.filter(d => d.capabilities.includes('onoff')),
-        capabilitySummary: async () => ({}),
+        capabilitySummary: async (ids: string[]) => {
+          const present = devices.filter(d => ids.includes(d.id));
+          const having = (capability: string) => present.filter(d => d.capabilities.includes(capability)).length;
+          return {
+            onoff: having('onoff'), dim: having('dim'),
+            light_temperature: having('light_temperature'), light_hue: having('light_hue'),
+            total: present.length,
+          };
+        },
         isOwnDevice: () => false,
       },
       daylight: {
@@ -586,8 +594,8 @@ describe('"How Lightkeeper controls your lights"', () => {
   test('a repair reads the stored list back against the lamps it drives today', async () => {
     const { host } = rig({
       devices: [
-        { id: 'lamp-1', name: 'Hall lamp', capabilities: ['onoff'] },
-        { id: 'lamp-2', name: 'Porch lamp', capabilities: ['onoff'] },
+        { id: 'lamp-1', name: 'Hall lamp', capabilities: ['onoff', 'light_temperature'] },
+        { id: 'lamp-2', name: 'Porch lamp', capabilities: ['onoff', 'light_temperature'] },
       ] as never,
     });
     // Nothing tested in THIS session: the list came from the store.
@@ -606,8 +614,8 @@ describe('"How Lightkeeper controls your lights"', () => {
     // be silent about the lamp that was never tested.
     const { host } = rig({
       devices: [
-        { id: 'lamp-1', name: 'Hall lamp', capabilities: ['onoff'] },
-        { id: 'lamp-2', name: 'Porch lamp', capabilities: ['onoff'] },
+        { id: 'lamp-1', name: 'Hall lamp', capabilities: ['onoff', 'light_temperature'] },
+        { id: 'lamp-2', name: 'Porch lamp', capabilities: ['onoff', 'light_temperature'] },
       ] as never,
     });
     const control = await reviewControl(host, state({
@@ -618,6 +626,53 @@ describe('"How Lightkeeper controls your lights"', () => {
 
     assert.equal(control.tested?.fresh, false);
     assert.equal(control.tested?.lights.length, 2);
+  });
+
+  /** Two lamps, and what the second one can do. */
+  const pairOf = (first: string[], second: string[]) => rig({
+    devices: [
+      { id: 'lamp-1', name: 'Hall lamp', capabilities: first },
+      { id: 'lamp-2', name: 'Porch lamp', capabilities: second },
+    ] as never,
+  }).host;
+
+  test('lamps that can only dim are offered two modes, and a chosen "before" is let go', async () => {
+    // Kept, it would leave the saved device asking for a test none of its
+    // lamps can take, however often Repair was opened to run it.
+    const session = state({ preStage: true, preStageLights: [] });
+    const control = await reviewControl(pairOf(['onoff', 'dim'], ['onoff', 'dim']), session, true);
+
+    assert.deepEqual(control.modes, ['after', 'none']);
+    assert.equal(control.selected, 'after');
+    assert.equal(session.preStage, false);
+    assert.equal(session.writesLights, true);
+  });
+
+  test('"don\'t change lights" stays chosen over lamps that can only dim', async () => {
+    const session = state({ writesLights: false });
+    const control = await reviewControl(pairOf(['onoff', 'dim'], ['onoff', 'dim']), session, true);
+    assert.equal(control.selected, 'none');
+    assert.equal(session.writesLights, false);
+  });
+
+  test('a lamp missing from the catalogue takes no option away', async () => {
+    const { host } = rig({
+      devices: [{ id: 'lamp-1', name: 'Hall lamp', capabilities: ['onoff', 'dim'] }] as never,
+    });
+    const session = state({ preStage: true, preStageLights: ['lamp-2'] });
+    const control = await reviewControl(host, session, true);
+    assert.equal(control.selected, 'before');
+    assert.equal(session.preStage, true);
+  });
+
+  test('a lamp with no colour is read back as that, not as one that came on', async () => {
+    const control = await reviewControl(
+      pairOf(['onoff', 'light_temperature'], ['onoff', 'dim']),
+      state({ preStage: true, preStageLights: ['lamp-1'] }), true,
+    );
+    assert.deepEqual(control.tested?.lights, [
+      { name: 'Hall lamp', ok: true }, { name: 'Porch lamp', ok: false, noColour: true },
+    ]);
   });
 
   test('a Room-sensing Light offers two modes and no test result', async () => {
