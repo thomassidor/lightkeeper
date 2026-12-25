@@ -1238,6 +1238,12 @@ Load-bearing product guarantees, not implementation details:
   towards a level nothing writes. A publish-only device subscribes to no lamp, because `noteOverride`
   files every report it has no write to compare with as an override. `preview` is the only way past
   the gate, and it is its own option because the switched-on pass is forced too.
+- **A curve-driven device is well when any lamp takes ANY axis its plan writes, brightness
+  included.** `assessHealth()` counted warmth, then warmth and colour, and each time took offline a
+  device whose writes were landing: a colour-only lamp first, then a house of ordinary dimmable
+  bulbs (1.1.3). When `planWrites()` learns an axis, that check learns it in the same change. A
+  device whose lamps take no colour at all is not offered "even while off" either: `reviewControl()`
+  reads that off the lamps, and only when every one of them is in the catalogue to be asked.
 - **A Room-sensing Light never switches a lamp on or off, and has no pre-stage option at all.** A
   `dim` write turns an off lamp on — measured, not suspected — so pre-staging is a colour-only idea
   and a brightness-only device type has nothing to pre-stage. It writes to lamps that are already

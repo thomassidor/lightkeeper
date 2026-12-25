@@ -96,6 +96,11 @@ listed below the 1.1.0 block.
 **1.1.2 — the same card, made to see what 1.1.1 missed.** No new setting. T215-T217 are run in the
 room that reported it, with its own motion Flow, and are listed below the 1.1.1 block.
 
+**1.1.3 — a circadian or Colour Curve Light over lamps that can only dim.** The suite proves the
+state and the writes; T218 and T219 are the same on a real dim-only lamp, and are listed below the
+1.1.2 block. This release also carries **`homey-api` 3.21.3**, merged on green CI alone, so it owes
+the full pass on hardware before it is published.
+
 ### 1.1.0 — Check that lights came on
 
 - [x] **T208** **Off by default, and an existing schedule is unchanged.** After the install, every
@@ -147,6 +152,17 @@ and how quickly a person reaches for the dimmer.
 - [ ] **T217** **Nothing to change, nothing written.** Leave the room alone and let motion fire
       twice in a minute. The second run's log reads `0 write(s)` with `already set`, and no lamp
       flickers.
+
+### 1.1.3 — Lamps that can only dim
+
+On a lamp whose device in Homey has a brightness slider and no colour or temperature control.
+
+- [ ] **T218** **It is available, and it dims.** Pair a Circadian light over only that lamp, with
+      the lamp on. The device is available, the lamp goes to the brightness its *Brightness now*
+      shows, and the review screen offers two ways to control lights, not three.
+- [ ] **T219** **Brightness off is explained.** In Repair, turn *Set brightness too* off and save.
+      The device is unavailable and says to turn that switch on. Turn it on again and save: it is
+      available within a few seconds.
 
 **1.0.0 — out of early access, the install, and the brightness scale gone.** Beyond the fixes in its
 changelog, 1.0.0 is 0.6.6's code with updated development tools and one product change: every
